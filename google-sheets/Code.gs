@@ -3,12 +3,11 @@
 // Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
 // Put the web app URL in the storymap's config.js as responsesEndpoint.
 
-const TEAM_NAME = "the W.E.A.V.E team";
 const STORY_TITLE = "W.E.A.V.E storymap";
 
 const SHEETS = {
   answers: ["Received", "Participant ID", "Event", "Section", "Question ID", "Question", "Answer", "Kind", "Role", "Affiliation", "Country", "Guide", "Anonymous"],
-  participants: ["Participant ID", "First seen", "Last update", "Name", "Email", "Affiliation", "Role", "Country", "Guide", "Anonymous", "Email copy", "Sections completed", "Sections skipped", "Ratings given", "Finished", "Copy emailed"],
+  participants: ["Participant ID", "First seen", "Last update", "Name", "Email", "Affiliation", "Role", "Country", "Guide", "Anonymous", "Sections completed", "Sections skipped", "Ratings given", "Finished"],
   ratings: ["Received", "Participant ID", "Statement", "Participants' average", "Their rating", "Role", "Country"]
 };
 
@@ -60,8 +59,7 @@ function doPost(e) {
     const rated = (d.ratings || []).filter(x => x.mine != null).length;
     const row = findRow_(ps, 1, String(d.participantId));
     const prev = row ? ps.getRange(row, 1, 1, SHEETS.participants.length).getValues()[0] : null;
-    let emailed = prev ? prev[15] : "";
-    const values = [String(d.participantId), prev ? prev[1] : now, now, anon ? "" : clip_(d.name), anon ? "" : clip_(d.email), clip_(d.affiliation), clip_(d.roleLabel), clip_(d.country), clip_(d.guide), anon, !!d.emailCopy, done.join(", "), skipped.join(", "), rated, !!d.finished, emailed];
+    const values = [String(d.participantId), prev ? prev[1] : now, now, anon ? "" : clip_(d.name), anon ? "" : clip_(d.email), clip_(d.affiliation), clip_(d.roleLabel), clip_(d.country), clip_(d.guide), anon, done.join(", "), skipped.join(", "), rated, !!d.finished];
     if (row) ps.getRange(row, 1, 1, values.length).setValues([values]);
     else ps.appendRow(values);
     return json_({ ok: true });
@@ -81,10 +79,10 @@ function metrics_(ss) {
     ["Participants", '=COUNTA(Participants!A2:A)'],
     ["With name or email", '=COUNTIF(Participants!J2:J,FALSE)'],
     ["Anonymous", '=COUNTIF(Participants!J2:J,TRUE)'],
-    ["Finished the story", '=COUNTIF(Participants!O2:O,TRUE)'],
+    ["Finished the story", '=COUNTIF(Participants!N2:N,TRUE)'],
     ["Completion rate", '=IFERROR(B6/B3,0)'],
     ["Answers received", '=COUNTA(Answers!A2:A)'],
-    ["People who rated WPS", '=COUNTIF(Participants!N2:N,">0")'],
+    ["People who rated WPS", '=COUNTIF(Participants!M2:M,">0")'],
     ["", ""],
     ["Participants by role", ""],
     ['=IFERROR(QUERY(Participants!G2:G,"select G, count(G) where G <> \'\' group by G order by count(G) desc label count(G) \'\'",0),"No data yet")', ""]
@@ -163,5 +161,4 @@ function clip_(v, max) {
   const t = s.slice(0, max || 500);
   return /^[=+\-@]/.test(t) ? "'" + t : t;
 }
-function valid_(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "")); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
