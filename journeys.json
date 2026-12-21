@@ -1,0 +1,268 @@
+{
+  "general": {
+    "name": "For all audiences",
+    "short": "Follow the story and learn as you go",
+    "for": "Anyone curious about how climate change shapes women's lives and safety in South Asia. No background needed.",
+    "time": "About 25 minutes, or one chapter at a time.",
+    "intro": "This story travels across eight countries, from the Himalaya to the Indian Ocean. It shows why floods, heat and drought hit women harder, and how women are leading the response. Here is how to get the most out of it.",
+    "howTo": [
+      "Look out for ? prompts: they are questions to think about. When you take part, they also appear in the Notes & polls panel.",
+      "Each card ends with links to where the information came from. Click them to read more."
+    ],
+    "lookFor": [
+      {
+        "title": "Nature ignores borders",
+        "text": "Rivers, monsoon rains and heatwaves cross borders. One country's flood is often its neighbour's flood too."
+      },
+      {
+        "title": "Who carries the load",
+        "text": "Watch for who fetches water, farms the land, looks after the family and passes on warnings. It is usually women."
+      },
+      {
+        "title": "Rights on paper and in real life",
+        "text": "A law can say women may own land or get a loan. Notice when that right doesn't reach women in practice."
+      },
+      {
+        "title": "Women acting, not only suffering",
+        "text": "The story shows women as first responders, organisers, farmers and inventors. Look for what they do, not only what happens to them."
+      },
+      {
+        "title": "Different women, different risks",
+        "text": "Age, disability, caste, being a widow or living far from a town all change how hard a disaster hits."
+      }
+    ],
+    "chapters": {
+      "n-5cwBxY": {
+        "focus": "Meet the people behind the story and see how it was put together.",
+        "questions": [
+          "What do you already know about climate change in South Asia?",
+          "What does \"security\" mean to you: safety from war, or something wider, like water, food and a safe home?"
+        ]
+      },
+      "n-QxDnrn": {
+        "focus": "See how mountains, rivers and monsoons tie eight countries together, and how floods and heat are getting worse.",
+        "questions": [
+          "Which climate threat in this chapter surprised you most?",
+          "Why might a flood in one country become a problem for its neighbours?"
+        ]
+      },
+      "n-UEdkAY": {
+        "focus": "Travel country by country to see why the same flood or heatwave hits women harder.",
+        "questions": [
+          "Which everyday things make the difference between coping and not coping: land, loans, time, or being free to travel?",
+          "Which story stayed with you, and why?"
+        ]
+      },
+      "n-pMNR0a": {
+        "focus": "Meet women who warn, rescue, rebuild and invent, from 1730 to today.",
+        "questions": [
+          "Which of these women's ideas could work in your own community?",
+          "What would help them do more: money, training, safety, or a say in decisions?"
+        ]
+      },
+      "n-GUaxey": {
+        "focus": "Find out what governments have promised for women's safety and peace, and where the gaps are.",
+        "questions": [
+          "Does your country have a plan for women, peace and security? Check the timeline.",
+          "If you could ask a leader one question after reading this, what would it be?"
+        ]
+      },
+      "n-2acae2": {
+        "focus": "See how new data tools can keep track of what is changing, and hear the closing message.",
+        "questions": [
+          "What would you want to keep track of where you live?",
+          "What is one thing you could share or do after reading this story?"
+        ]
+      }
+    },
+    "closingTitle": "Take it further",
+    "closing": [
+      "Share one story from the story explorer with a friend, with its source link.",
+      "Find out whether your country has a National Action Plan on Women, Peace and Security.",
+      "Look for a local women's group that works on climate or disaster preparedness, and see how they ask for support.",
+      "Talk about one of the ? questions with someone else. Did you see it the same way?"
+    ],
+    "glossaryTitle": "Words you will meet",
+    "glossary": [
+      {
+        "term": "Women, Peace and Security (WPS)",
+        "text": "A set of UN Security Council decisions, starting in 2000, which say that women must be protected in conflicts and crises and must have a real say in making and keeping peace."
+      },
+      {
+        "term": "National Action Plan (NAP)",
+        "text": "A government's plan for putting the WPS commitments into practice in its own country."
+      },
+      {
+        "term": "Climate, peace and security",
+        "text": "How changes in the climate, like floods, drought and heat, can lead to hunger, displacement, tension or violence."
+      },
+      {
+        "term": "Human security",
+        "text": "Being safe in everyday life: having water, food, a home, an income and a voice, not only being safe from war."
+      },
+      {
+        "term": "Early warning",
+        "text": "Getting news of a coming flood, storm or heatwave to people in time for them to act."
+      },
+      {
+        "term": "Gender-based violence (GBV)",
+        "text": "Harm done to someone because of their gender, which often rises after disasters."
+      },
+      {
+        "term": "Nationally Determined Contribution (NDC)",
+        "text": "Each country's climate plan under the Paris Agreement."
+      }
+    ]
+  },
+  "policy": {
+    "name": "For policymakers and practitioners",
+    "short": "For policy and practice",
+    "for": "Officials, parliamentarians, advisers, donors, UN and civil society practitioners working on peace and security, climate, disaster risk or gender equality.",
+    "time": "About 40 minutes for a full read. Each chapter also stands alone as a briefing.",
+    "intro": "This story makes the case that climate change in South Asia is a human security issue whose costs fall disproportionately on women, for reasons that are political and economic rather than natural, and that women's leadership is an under-resourced asset for prevention and resilience. Read it as evidence for integrating the Women, Peace and Security (WPS) agenda with climate, peace and security (CPS) policy.",
+    "howTo": [
+      "Use the chapter guides as a briefing structure. Each sets out the analytical lens, the evidence to note and questions for your institution.",
+      "Check the source links at the end of each card. Evidence ranges from UN agency analysis and academic research to investigative journalism and local reporting; weigh and date each figure before citing it.",
+      "Use the story explorer table as a catalogue of locally led practice that may be adapted, noting the story's caution that one model will not work everywhere.",
+      "Chapter 4 brings together the regional policy picture: National Action Plan status, a 2026 practitioner survey and five recommendations."
+    ],
+    "frameworksTitle": "Frameworks this story speaks to",
+    "frameworks": [
+      {
+        "title": "UN Security Council resolution 1325 (2000) and its nine follow-up resolutions",
+        "text": "The WPS agenda, organised around four pillars: participation, protection, prevention, and relief and recovery. Resolution 2242 (2015) recognises the changing global context of peace and security, including the impacts of climate change."
+      },
+      {
+        "title": "CEDAW General Recommendations No. 30 (2013) and No. 37 (2018)",
+        "text": "No. 30 covers women in conflict prevention, conflict and post-conflict situations; No. 37 covers the gender-related dimensions of disaster risk reduction in a changing climate."
+      },
+      {
+        "title": "Paris Agreement and the UNFCCC gender commitments",
+        "text": "Nationally Determined Contributions (NDCs), National Adaptation Plans, and the Lima Work Programme on Gender with its Gender Action Plan."
+      },
+      {
+        "title": "Sendai Framework for Disaster Risk Reduction 2015–2030",
+        "text": "Calls for women's leadership in disaster risk reduction and for sex-, age- and disability-disaggregated data."
+      },
+      {
+        "title": "Beijing Declaration and Platform for Action",
+        "text": "Critical areas of concern E (women and armed conflict) and K (women and the environment)."
+      },
+      {
+        "title": "2030 Agenda for Sustainable Development",
+        "text": "SDG 5 (gender equality), SDG 13 (climate action) and SDG 16 (peaceful, just and inclusive societies)."
+      }
+    ],
+    "principlesTitle": "Principles to apply as you read",
+    "principles": [
+      {
+        "title": "Meaningful participation",
+        "text": "Women's leadership in decisions on risk, relief and resources, not consultation after the fact."
+      },
+      {
+        "title": "Intersectionality and leaving no one behind",
+        "text": "Age, disability, caste, ethnicity, Indigenous identity, marital status, displacement and remoteness shape exposure and access."
+      },
+      {
+        "title": "Do no harm and conflict sensitivity",
+        "text": "Interventions shift power, resources and risk. Women organisers, responders and defenders can face backlash."
+      },
+      {
+        "title": "Localisation",
+        "text": "Direct, flexible, multi-year funding for women-led and women's rights organisations, not only large intermediaries."
+      },
+      {
+        "title": "Evidence and accountability",
+        "text": "Sex-, age- and disability-disaggregated data, gender analysis in climate security risk assessments, and costed, monitored plans."
+      }
+    ],
+    "lookFor": [
+      {
+        "title": "Transboundary risk",
+        "text": "Glacial melt, river floods, extreme heat and El Niño cross borders. Consider regional cooperation, shared early warning and joint learning."
+      },
+      {
+        "title": "Pathways from climate shock to insecurity",
+        "text": "Lost livelihoods lead to debt, displacement, migration, child marriage and gender-based violence. Identify where policy can interrupt each pathway."
+      },
+      {
+        "title": "Structural drivers of differential impact",
+        "text": "Land tenure, access to credit and social protection, documentation, mobility restrictions and unpaid care determine who bears the cost, more than the hazard itself."
+      },
+      {
+        "title": "De jure versus de facto",
+        "text": "Formal entitlements, such as discounted land registration fees in Nepal, may not translate into decision-making power or access to inputs."
+      },
+      {
+        "title": "Women's agency as a prevention asset",
+        "text": "Early warning, first response, natural resource stewardship and community organising are often unpaid, unequipped and unprotected."
+      },
+      {
+        "title": "Policy coherence",
+        "text": "Entry points span WPS National Action Plans, NDCs, National Adaptation Plans, disaster risk reduction strategies and sector policy for agriculture, water, energy and social protection."
+      }
+    ],
+    "chapters": {
+      "n-5cwBxY": {
+        "lens": "Framing: where the WPS and climate, peace and security agendas meet, with human security as the organising concept.",
+        "note": "The story draws heavily on local-language reporting, which can reach places that formal data does not. Note how it complements official statistics.",
+        "questions": [
+          "Where does your institution locate climate risk today: in security, development, humanitarian or environment portfolios? Who coordinates across them?",
+          "Which sources of local, community-level evidence inform your analysis?"
+        ]
+      },
+      "n-QxDnrn": {
+        "lens": "Prevention pillar; transboundary climate security risk.",
+        "note": "Evidence to note: shifting monsoons and landslides, the 2022 floods that submerged a third of Pakistan, 2025 flood losses, rising extreme heat and the WMO El Niño outlook.",
+        "questions": [
+          "Do national and regional risk assessments and early warning systems include gender analysis, and do warnings reach women directly?",
+          "Which transboundary mechanisms, such as river basin cooperation or regional disaster arrangements, could carry WPS commitments?"
+        ]
+      },
+      "n-UEdkAY": {
+        "lens": "Protection and prevention pillars; differential impact through structural inequality (CEDAW General Recommendation No. 37).",
+        "note": "Evidence to note: feminisation of agriculture and time poverty in Nepal; predatory microfinance and debt in Sri Lanka; rights restrictions compounding hazards in Afghanistan; child marriage after floods in Pakistan; heat, water and health in India; widows excluded from compensation in the Sundarbans.",
+        "questions": [
+          "Which of these pathways (debt, displacement, child marriage, gender-based violence, migration) does your context monitor, and with what disaggregated data?",
+          "Do social protection, compensation and financial regulation reach women without land titles or documentation?",
+          "How are gender-based violence prevention and response services built into disaster preparedness and response?"
+        ]
+      },
+      "n-pMNR0a": {
+        "lens": "Participation, and relief and recovery pillars; women's leadership as an asset for prevention and resilience; localisation.",
+        "note": "Evidence to note: women as early warning, first responders, resource stewards, innovators and organisers. The story explorer lists 28 locally led initiatives, 19 of them from Living Signals reporting, and the chapter closes on what these women lack: direct funding, recognition, a seat at decision-making tables and protection.",
+        "questions": [
+          "Is women's early warning and first-response work formally recognised, paid, equipped and protected in official systems?",
+          "What share of climate and peacebuilding finance in your portfolio reaches women-led organisations directly, and on what terms?",
+          "How are women environmental and human rights defenders protected from backlash?"
+        ]
+      },
+      "n-GUaxey": {
+        "lens": "Accountability and policy coherence across WPS National Action Plans, NDCs and sector policy.",
+        "note": "Evidence to note: four of eight countries have adopted a WPS NAP at some point, with one active in 2026. Practitioners surveyed in 2026 rated protection the weakest pillar (1.9 of 5) and saw climate as the strongest opportunity for the agenda (4.0 of 5). The chapter ends with five recommendations.",
+        "questions": [
+          "Does your country's WPS NAP address climate and disaster risk? Does its NDC or National Adaptation Plan address women's participation and protection?",
+          "Are these plans costed, budgeted and monitored with shared indicators?",
+          "Which of the five recommendations could your institution act on within the next budget or planning cycle?"
+        ]
+      },
+      "n-2acae2": {
+        "lens": "Data and early warning for WPS: near-real-time, local-language evidence.",
+        "note": "Apply data governance safeguards: consent, privacy, verification and do-no-harm in reporting on women and communities.",
+        "questions": [
+          "Which indicators would tell you early that women's security is improving or eroding in your context?",
+          "How will data be shared with women's organisations and communities, not only collected about them?"
+        ]
+      }
+    },
+    "closingTitle": "Policy takeaways",
+    "closing": [
+      "Integrate gender analysis into climate security risk assessments and early warning, and climate and disaster risk into WPS National Action Plans.",
+      "Fund women-led and women's rights organisations directly, with flexible, multi-year support.",
+      "Guarantee women's meaningful participation in disaster committees, climate planning and peace processes, from village to regional level.",
+      "Protect women responders, organisers and defenders, and build gender-based violence services into preparedness and response.",
+      "Close the data gap with sex-, age- and disability-disaggregated data and local-language evidence.",
+      "Align budgets and indicators across WPS National Action Plans, NDCs, National Adaptation Plans and disaster risk reduction strategies."
+    ]
+  }
+}

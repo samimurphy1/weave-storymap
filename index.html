@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>W.E.A.V.E storymap</title>
+<meta name="claude:search" content="A scrolling story map about women's leadership on climate, peace and security across South Asia, with chapters of text, photographs, narrated videos with transcripts, and interactive maps of the region's countries, ecoregions, rivers and heat. Readers choose a reading guide for the general public or for policymakers, listen to any section read aloud, answer prompts along the way and open stories in an expandable table. An open-source, self-hostable educational story map.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top-bar">
+  <a id="home" href="#cover">W.E.A.V.E</a>
+  <nav id="chapters" class="scroll" aria-label="Chapters"></nav>
+  <div id="tools">
+    <button id="guide-btn" type="button" class="tool"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5"/></svg><span>Guide</span></button>
+    <button id="sound-btn" type="button" class="tool" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7"/></svg><span>Sound off</span></button>
+  </div>
+</header>
+<dialog id="guide-dlg" aria-labelledby="guide-title">
+  <div class="g-top">
+    <h2 id="guide-title">Reading guide</h2>
+    <button type="button" class="g-close" aria-label="Close the guide">×</button>
+  </div>
+  <div class="g-tabs" role="tablist" aria-label="Choose a guide"></div>
+  <div class="g-content"></div>
+  <div class="g-foot">
+    <button type="button" class="g-use j-go">Use this guide while I read</button>
+    <button type="button" class="g-off j-go ghost">Turn guides off</button>
+  </div>
+</dialog>
+<main id="story">
+  <section id="loading" class="band">
+    <h1>W.E.A.V.E: Women's Ecosystem Advocacy, Voice, and Engagement</h1>
+    <p>Stories of women's leadership on climate, peace and security across South Asia.</p>
+    <p id="load-status">Loading the story…</p>
+  </section>
+</main>
+<footer id="site-footer" class="band">
+  <p>This is a self-hosted copy of the ArcGIS StoryMap “W.E.A.V.E”, rebuilt with open-source software (<a href="https://maplibre.org/">MapLibre GL JS</a>, BSD-3-Clause). Story text, photographs and videos belong to their original authors and credited sources.</p>
+  <p>Map data: Natural Earth / country boundaries; RESOLVE Ecoregions 2017 (CC BY 4.0); OpenStreetMap contributors (ODbL) and India-WRIS rivers; NASA Blue Marble shaded relief and MODIS land surface temperature via NASA GIBS. See README.md for the full list.</p>
+</footer>
+<script src="lib/maplibre-gl.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="module.js"></script>
+<script src="cites.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+{
+ "https://news.mongabay.com/2026/09/in-nepal-women-seek-ownership-rights-to-the-lands-they-tend/": {
+  "match": "article",
+  "outlet": "Mongabay",
+  "based": "United States (reporters across 40+ countries)",
+  "language": "English",
+  "owner": "Mongabay.org, an independent US nonprofit",
+  "published": "24 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Nepal. Its factual claims were extracted, dated and mapped on 26 Sept 2026.",
+  "note": "International environmental outlet that works with local journalists."
+ },
+ "https://theclimatewatch.com/coastal-women-in-shyamnagar-turn-hardship-into-a-force-for-resilience/": {
+  "match": "article",
+  "outlet": "The Climate Watch",
+  "based": "Bangladesh",
+  "language": "English",
+  "owner": "Not confirmed. Founded by Bangladeshi environmental journalist Shamsuddin Illius",
+  "published": "22 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 23 Sept 2026.",
+  "note": "Local climate desk reporting from the coast: the kind of source international coverage seldom reaches."
+ },
+ "https://africaneyereport.com/when-baigas-roads-in-india-closed-during-covid-19-permagardens-started-growing/": {
+  "match": "article",
+  "outlet": "African Eye Report",
+  "based": "Not confirmed",
+  "language": "English",
+  "owner": "Not confirmed",
+  "published": "10 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 11 Sept 2026.",
+  "note": "An Africa-focused site that ran this India story; Ghana Business News carried it too."
+ },
+ "https://swn.af/women-in-jowzjan-strive-to-adapt-to-climate-change/": {
+  "match": "article",
+  "outlet": "Salam Watandar",
+  "based": "Afghanistan (Kabul)",
+  "language": "Dari (local-language)",
+  "owner": "Independent Afghan radio network, founded with support from the media NGO Internews",
+  "published": "7 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 8 Sept 2026.",
+  "note": "Local-language reporting from northern Afghanistan, where few international outlets report."
+ },
+ "https://organiser.org/2026/09/29/383371/bharat/tribal-women-turn-coffee-seedling-production-into-enterprise-in-odishas-lamtaput/": {
+  "match": "article",
+  "outlet": "Organiser",
+  "based": "India (New Delhi)",
+  "language": "English",
+  "owner": "Bharat Prakashan (Delhi) Ltd; widely described as aligned with the RSS",
+  "published": "29 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 2 Oct 2026.",
+  "note": "National weekly with a stated political orientation; read it alongside other sources."
+ },
+ "https://www.sachkahoon.com/state/punjab/farmers-front-continues-protest-march-taken-out-in-the-city/article-91238": {
+  "match": "article",
+  "outlet": "Sach Kahoon (Sunam edition)",
+  "based": "India (Sirsa, Haryana)",
+  "language": "Hindi (local-language)",
+  "owner": "Daily associated with the Dera Sacha Sauda religious organisation",
+  "published": "16 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 17 Sept 2026.",
+  "note": "Regional Hindi reporting on a local protest that national English media rarely cover."
+ },
+ "https://www.bbs.bt/247041/": {
+  "match": "article",
+  "outlet": "Bhutan Broadcasting Service (BBS)",
+  "based": "Bhutan (Thimphu)",
+  "language": "Dzongkha and English",
+  "owner": "State-owned corporation (Ministry of Finance)",
+  "published": "5 Oct 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 5 Oct 2026.",
+  "note": "National broadcaster. Bhutan Mirror ran the same story."
+ },
+ "https://businessbhutan.bt/a-forest-delicacy-now-in-khatoeds-backyards/": {
+  "match": "article",
+  "outlet": "Business Bhutan",
+  "based": "Bhutan",
+  "language": "English",
+  "owner": "Business Bhutan Private Limited, a private company",
+  "published": "24 Nov 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 24 Nov 2026.",
+  "note": "Bhutan's first financial newspaper, founded in 2009."
+ },
+ "https://www.bbs.bt/246568/": {
+  "match": "article",
+  "outlet": "Bhutan Broadcasting Service (BBS)",
+  "based": "Bhutan (Thimphu)",
+  "language": "Dzongkha and English",
+  "owner": "State-owned corporation (Ministry of Finance)",
+  "published": "23 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 24 Sept 2026.",
+  "note": "Bhutan's national broadcaster, with reporters in rural districts."
+ },
+ "https://www.bbs.bt/247063/": {
+  "match": "article",
+  "outlet": "Bhutan Broadcasting Service (BBS)",
+  "based": "Bhutan (Thimphu)",
+  "language": "Dzongkha and English",
+  "owner": "State-owned corporation (Ministry of Finance)",
+  "published": "5 Oct 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 6 Oct 2026.",
+  "note": "Bhutan's national broadcaster, with reporters in rural districts."
+ },
+ "https://www.bbs.bt/247980/": {
+  "match": "article",
+  "outlet": "Bhutan Broadcasting Service (BBS)",
+  "based": "Bhutan (Thimphu)",
+  "language": "Dzongkha and English",
+  "owner": "State-owned corporation (Ministry of Finance)",
+  "published": "26 Oct 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 29 Oct 2026.",
+  "note": "Bhutan's national broadcaster, with reporters in rural districts."
+ },
+ "https://corporatemaldives.com/maldives-climate-plan-targets-womens-access-to-finance-and-decision-making/": {
+  "match": "article",
+  "outlet": "Corporate Maldives",
+  "based": "Maldives (Malé)",
+  "language": "English",
+  "owner": "Orca Media Group, a private Maldivian media company",
+  "published": "18 Oct 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about the Maldives. Its factual claims were extracted, dated and mapped on 19 Oct 2026.",
+  "note": "Business news site, founded in 2016."
+ },
+ "https://cir.lk/patriarchy-social-norms-are-failing-the-rising-rung-of-female-farmers-in-south-asia/": {
+  "match": "article",
+  "outlet": "Center for Investigative Reporting (CIR) Sri Lanka",
+  "based": "Sri Lanka",
+  "language": "English, with some Sinhala and Tamil",
+  "owner": "Not confirmed. Part of the Asian Dispatch network",
+  "published": "16 Nov 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Sri Lanka. Its factual claims were extracted, dated and mapped on 17 Nov 2026.",
+  "note": "Republished from a regional investigation by Asian Dispatch."
+ },
+ "https://cir.lk/training-on-natural-disaster-safety-for-women-journalists/": {
+  "match": "article",
+  "outlet": "Center for Investigative Reporting (CIR) Sri Lanka",
+  "based": "Sri Lanka",
+  "language": "English, with some Sinhala and Tamil",
+  "owner": "Not confirmed. Part of the Asian Dispatch network",
+  "published": "14 Nov 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Sri Lanka. Its factual claims were extracted, dated and mapped on 16 Nov 2026.",
+  "note": "CIR ran the workshop it reports on."
+ },
+ "https://timesofkarachi.pk/100867-economic-pressures-reshape-women-work-karachi-coastal-settlements/": {
+  "match": "article",
+  "outlet": "Times of Karachi",
+  "based": "Pakistan (Karachi)",
+  "language": "English",
+  "owner": "Not confirmed. A private limited company that does not name its owners",
+  "published": "15 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Pakistan. Its factual claims were extracted, dated and mapped on 16 Dec 2026.",
+  "note": "Local news site covering Karachi."
+ },
+ "https://thefinancialdaily.com/sindh-housing-unpaid-care/": {
+  "match": "article",
+  "outlet": "The Financial Daily",
+  "based": "Pakistan (Karachi, Lahore, Islamabad)",
+  "language": "English",
+  "owner": "Not confirmed",
+  "published": "11 Nov 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Pakistan. Its factual claims were extracted, dated and mapped on 12 Nov 2026.",
+  "note": "An opinion column in a business newspaper."
+ },
+ "https://www.zantvnetwork.com/post/50-women-farmers-in-balkh-gain-income-generating-opportunities": {
+  "match": "article",
+  "outlet": "Zan TV",
+  "based": "Founded in Kabul in 2017; works from outside Afghanistan since 2021",
+  "language": "Dari and English",
+  "owner": "Not confirmed. Its founder and CEO is Hamid Samar",
+  "published": "8 Nov 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 9 Nov 2026.",
+  "note": "An Afghan outlet set up to be run by and for women."
+ },
+ "https://radiancenews.com/afghan-farmers-adopt-climate-resilient-innovations-to-improve-food-security/": {
+  "match": "article",
+  "outlet": "Radiance News",
+  "based": "India (New Delhi)",
+  "language": "English",
+  "owner": "Not confirmed",
+  "published": "17 Oct 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 21 Oct 2026.",
+  "note": "An Indian news magazine retelling an Ariana News report based on FAO's figures."
+ },
+ "https://zarintv.com/2026101762790": {
+  "match": "article",
+  "outlet": "Zarin TV",
+  "based": "Not confirmed",
+  "language": "Dari, Pashto, Uzbek and English",
+  "owner": "Not confirmed",
+  "published": "17 Oct 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 21 Oct 2026.",
+  "note": "Afghan broadcaster for audiences worldwide. This was one item in a video news bulletin."
+ },
+ "https://en.sarabangla.net/bangladesh/post-61294/crab-farming-empowers-coastal-women-in-satkhira/": {
+  "match": "article",
+  "outlet": "Sarabangla (English edition)",
+  "based": "Bangladesh (Dhaka)",
+  "language": "English edition of a Bangla news site",
+  "owner": "Not confirmed. Its editor and publisher is Saiful Islam Siddique",
+  "published": "13 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 13 Dec 2026.",
+  "note": "Bangladeshi news site, launched in 2017."
+ },
+ "https://theclimatewatch.com/coastal-women-stage-half-day-climate-strike-demanding-safe-drinking-water/": {
+  "match": "article",
+  "outlet": "The Climate Watch",
+  "based": "Bangladesh",
+  "language": "English",
+  "owner": "Not confirmed. Founded by Bangladeshi environmental journalist Shamsuddin Illius",
+  "published": "13 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 14 Dec 2026.",
+  "note": "Local climate desk reporting from the coast."
+ },
+ "https://todaysomoysangbad.com/archives/30447": {
+  "match": "article",
+  "outlet": "Today Somoy Sangbad",
+  "based": "Bangladesh (Dhaka)",
+  "language": "Bengali",
+  "owner": "Not confirmed",
+  "published": "5 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 6 Dec 2026.",
+  "note": "Small Bengali-language news portal."
+ },
+ "https://www.onlinekhabar.com/2026/12/2070543/empty-limi-women-are-saving-the-land-while-battling-the-disaster": {
+  "match": "article",
+  "outlet": "Onlinekhabar",
+  "based": "Nepal (Kathmandu)",
+  "language": "Nepali",
+  "owner": "Not confirmed. Its chairman and managing director is Dharma Raj Bhusal",
+  "published": "5 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Nepal. Its factual claims were extracted, dated and mapped on 5 Dec 2026.",
+  "note": "Nepali-language news site with a reporter in Humla."
+ },
+ "https://english.nepalnews.com/s/nation/women-in-buffer-zone-turning-self-reliant-with-nature-conservation/": {
+  "match": "article",
+  "outlet": "Nepal News",
+  "based": "Nepal (Kathmandu)",
+  "language": "English",
+  "owner": "Nepal News Pvt. Ltd., which says it is owned and managed by journalists",
+  "published": "12 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Nepal. Its factual claims were extracted, dated and mapped on 12 Dec 2026.",
+  "note": ""
+ },
+ "https://navbharattimes.indiatimes.com/good-news/good-news-maithili-from-odishas-debrigarh-eco-tourism-initiative-inspires-tribal-women-to-earn-livelihoods-while-protecting-forests-and-wildlife/articleshow/135039453.cms": {
+  "match": "article",
+  "outlet": "Navbharat Times",
+  "based": "India (Delhi and Mumbai)",
+  "language": "Hindi",
+  "owner": "Bennett, Coleman & Co. Ltd. (the Times Group)",
+  "published": "19 Oct 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 29 Oct 2026.",
+  "note": "Hindi daily. The story ran in its Good News section."
+ }
+}

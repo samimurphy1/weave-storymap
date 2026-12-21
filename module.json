@@ -1,0 +1,65 @@
+{
+  "roles": [
+    { "value": "government", "label": "Government or policymaker", "guide": "policy" },
+    { "value": "parliament", "label": "Parliamentarian or adviser", "guide": "policy" },
+    { "value": "un", "label": "UN or multilateral organisation", "guide": "policy" },
+    { "value": "ngo", "label": "Civil society or NGO", "guide": "policy" },
+    { "value": "donor", "label": "Donor or funder", "guide": "policy" },
+    { "value": "research", "label": "Researcher or academic", "guide": "policy" },
+    { "value": "media", "label": "Journalist or media", "guide": "general" },
+    { "value": "student", "label": "Student", "guide": "general" },
+    { "value": "community", "label": "Community member or general public", "guide": "general" },
+    { "value": "other", "label": "Other", "guide": "general" }
+  ],
+  "sections": [
+    {
+      "id": "n-5cwBxY",
+      "title": "Telling the story",
+      "polls": [
+        { "id": "familiar", "type": "single", "q": "How familiar are you with the Women, Peace and Security (WPS) agenda?", "options": ["Not at all", "A little", "Quite familiar", "Very familiar"] },
+        { "id": "security", "type": "multi", "q": "What does \"security\" mean to you? Choose any.", "options": ["Safety from conflict and violence", "Enough food and water", "A safe home", "A steady income", "Health and care", "A say in decisions"] }
+      ]
+    },
+    {
+      "id": "n-QxDnrn",
+      "title": "1. Shared Climate Risks",
+      "polls": [
+        { "id": "threats", "type": "multi", "q": "Which climate threats affect your country or community most? Choose any.", "options": ["Floods", "Extreme heat", "Drought", "Landslides and glacial melt", "Cyclones and storms", "Rising seas and salt water"] },
+        { "id": "prepared", "type": "scale", "q": "How prepared is your community for the next climate disaster?", "low": "Not at all prepared", "high": "Very well prepared" }
+      ]
+    },
+    {
+      "id": "n-UEdkAY",
+      "title": "2. Gender & Climate",
+      "polls": [
+        { "id": "barrier", "type": "single", "q": "Which barrier most shapes how hard a disaster hits women where you are?", "options": ["Land and property rights", "Access to loans and savings", "Unpaid care work and time", "Freedom to travel", "Safety and violence", "Getting warnings and information"] }
+      ]
+    },
+    {
+      "id": "n-pMNR0a",
+      "title": "3. Women at the Heart",
+      "polls": [
+        { "id": "support", "type": "single", "q": "What would most help women's climate leadership go further?", "options": ["Direct, flexible funding", "Recognition in plans, budgets and data", "A seat where decisions are made", "Protection for women who speak out"] },
+        { "id": "example", "type": "text", "q": "Share an example of women's climate leadership from where you are." }
+      ]
+    },
+    {
+      "id": "n-GUaxey",
+      "title": "4. Political Action",
+      "ratings": "n-7xuyjw",
+      "polls": [
+        { "id": "nap", "type": "single", "q": "Does your country's WPS National Action Plan address climate change?", "options": ["Yes", "No", "My country has no plan", "Not sure"] },
+        { "id": "pillar", "type": "single", "q": "Which WPS pillar most needs attention where you are?", "options": ["Participation", "Protection", "Prevention", "Relief and recovery"] }
+      ]
+    },
+    {
+      "id": "n-2acae2",
+      "title": "5. Future Horizons",
+      "polls": [
+        { "id": "track", "type": "text", "q": "What would you most want to keep track of where you live?" },
+        { "id": "useful", "type": "scale", "q": "How useful was this story for you?", "low": "Not useful", "high": "Very useful" },
+        { "id": "next", "type": "single", "q": "What will you do next?", "options": ["Share it with others", "Use it in my work", "Find out more", "Talk about it in my community", "Nothing for now"] }
+      ]
+    }
+  ]
+}
