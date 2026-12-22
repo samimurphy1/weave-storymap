@@ -691,3 +691,5 @@ figure.std figcaption{border-left:2px solid var(--mustard);padding-left:10px}
 .ls-flag{background:var(--forest-l);border-color:var(--forest-l);color:var(--forest);font-family:"IBM Plex Mono",ui-monospace,monospace}
 .ls-flag:hover,.ls-flag[aria-expanded=true]{background:var(--forest);color:#fff}
 .lead-in,.c-theme1{color:var(--brown)}
+
+#story h4{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:2em 0 .5em}

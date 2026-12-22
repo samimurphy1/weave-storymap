@@ -24,7 +24,9 @@ function clean(html) {
       if (c.nodeType !== 1) { c.remove(); continue; }
       if (!ALLOWED.has(c.tagName)) { walk(c); c.replaceWith(...c.childNodes); continue; }
       for (const a of [...c.attributes]) {
-        const keep = (a.name === "href" && /^(https?:|mailto:|#)/i.test(a.value.trim())) || a.name === "class";
+        const localFile = /^data\/[\w.-]+\.csv$/;
+        const keep = (a.name === "href" && (/^(https?:|mailto:|#)/i.test(a.value.trim()) || localFile.test(a.value.trim()))) || a.name === "class"
+          || (a.name === "download" && localFile.test(c.getAttribute("href") || ""));
         if (!keep) c.removeAttribute(a.name);
       }
       if (c.tagName === "A") {
