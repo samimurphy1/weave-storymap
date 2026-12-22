@@ -440,7 +440,11 @@ function image(m, size) {
   img.src = m.src; img.alt = decode(m.alt || ""); img.loading = "lazy";
   if (m.link) { const a = el("a"); a.href = m.link; a.target = "_blank"; a.rel = "noopener"; a.append(img); fig.append(a); } else fig.append(img);
   const fc = caption(m); if (fc) fig.append(fc);
-  if (m.longdesc) fig.append(details("Text in this graphic", m.longdesc.replace(/\*\*/g, ""), "longdesc"));
+  if (m.longdesc) {
+    // Screen readers still get the graphic's full text; sighted readers see only the graphic.
+    const d = el("div", "sr-only", m.longdesc.replace(/\*\*/g, ""));
+    d.id = m.id + "-desc"; img.setAttribute("aria-describedby", d.id); fig.append(d);
+  }
   return fig;
 }
 

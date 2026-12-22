@@ -130,6 +130,12 @@ function buildJoin(editing) {
 
   inner.append(el("p", "join-kicker", "Optional · about 2 minutes"));
   inner.append(el("h2", null, "Take part as you read"));
+  const forWho = el("div", "join-for");
+  for (const [h, t] of [
+    ["For policymakers", "WEAVE brings into view work that has mostly gone unseen in policy. It can help ministries and institutions spot gaps, make the case for action, and bring women into the conversation, as partners in designing solutions together and not only as people affected."],
+    ["For everyone", "Anyone can use WEAVE to explore how South Asia is woven together by shared rivers, mountains and climate risks, and by women's resilience, solutions and leadership."]
+  ]) { const c = el("div", "jfor"); c.append(el("h3", "jfor-h", h), el("p", null, t)); forWho.append(c); }
+  inner.append(forWho);
   inner.append(el("p", "join-lead", "Short polls for each chapter appear in a side panel as you scroll. Answer as many as you like."));
 
   const form = el("form", "join-form");
