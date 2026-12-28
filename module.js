@@ -132,8 +132,8 @@ function buildJoin(editing) {
   inner.append(el("h2", null, "Take part as you read"));
   const forWho = el("div", "join-for");
   for (const [h, t] of [
-    ["For policymakers", "WEAVE brings into view work that has mostly gone unseen in policy. It can help ministries and institutions spot gaps, make the case for action, and bring women into the conversation, as partners in designing solutions together and not only as people affected."],
-    ["For everyone", "Anyone can use WEAVE to explore how South Asia is woven together by shared rivers, mountains and climate risks, and by women's resilience, solutions and leadership."]
+    ["For policymakers", "W.E.A.V.E brings into view work that has mostly gone unseen in policy. It can help ministries and institutions spot gaps, make the case for action, and bring women into the conversation, as partners in designing solutions together and not only as people affected."],
+    ["For everyone", "Anyone can use W.E.A.V.E to explore how South Asia is woven together by shared rivers, mountains and climate risks, and by women's resilience, solutions and leadership."]
   ]) { const c = el("div", "jfor"); c.append(el("h3", "jfor-h", h), el("p", null, t)); forWho.append(c); }
   inner.append(forWho);
   inner.append(el("p", "join-lead", "Short polls for each chapter appear in a side panel as you scroll. Answer as many as you like."));
@@ -203,6 +203,35 @@ function buildJoin(editing) {
   acts.append(start, read);
   form.append(err, acts);
   inner.append(form);
+  // Keep the band short: the form opens only when the reader chooses to take part.
+  const head = el("div", "join-head");
+  const hl = el("div", "join-hl");
+  const pre = el("div", "join-actions join-pre");
+  const open = el("button", "j-btn", "Take part"); open.type = "button";
+  const skip = el("button", "j-btn link", "Just read, no polls"); skip.type = "button";
+  pre.append(open, skip);
+  hl.append(...[".join-kicker", "h2", ".join-lead"].map(s => inner.querySelector(s)).filter(Boolean), pre);
+  head.append(hl);
+  const fw = inner.querySelector(".join-for"); if (fw) head.append(fw);
+  form.hidden = !editing;
+  pre.hidden = !!editing;
+  inner.replaceChildren(head, form);
+  // "Take part" is the band's only open/close control: it drops the form down and closes it again.
+  const chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  open.classList.add("join-cta");
+  form.id = form.id || "join-form";
+  open.setAttribute("aria-controls", form.id);
+  pre.hidden = false;
+  const setOpen = o => {
+    form.hidden = !o;
+    open.setAttribute("aria-expanded", String(o));
+    open.innerHTML = (o ? "Close" : "Take part") + " " + chev;
+    open.classList.toggle("is-open", o);
+  };
+  setOpen(!!editing);
+  open.addEventListener("click", () => { const o = form.hidden; setOpen(o); if (o) name.focus(); });
+  read.remove();
+  skip.addEventListener("click", () => read.click());
   const label = () => { start.textContent = name.value.trim() || email.value.trim() ? "Start with my details" : "Start"; };
   name.addEventListener("input", label); email.addEventListener("input", label); label();
 

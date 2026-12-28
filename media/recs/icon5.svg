@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#fbf3ea"/>
+  <g stroke="#4a2a20" stroke-width="3" stroke-linecap="round" fill="none">
+    <line x1="58" y1="140" x2="142" y2="140"/>
+  </g>
+  <rect x="62" y="112" width="15" height="28" rx="2" fill="#e8c9a8" stroke="#4a2a20" stroke-width="2.5"/>
+  <rect x="83" y="96" width="15" height="44" rx="2" fill="#c97a50" stroke="#4a2a20" stroke-width="2.5"/>
+  <rect x="104" y="80" width="15" height="60" rx="2" fill="#8e3a24" stroke="#4a2a20" stroke-width="2.5"/>
+  <g stroke="#8e3a24" stroke-width="3" stroke-linecap="round">
+    <line x1="111" y1="66" x2="132" y2="56"/>
+    <line x1="132" y1="56" x2="140" y2="80"/>
+    <line x1="132" y1="56" x2="124" y2="38"/>
+    <line x1="140" y1="80" x2="111" y2="66"/>
+  </g>
+  <circle cx="111" cy="66" r="7" fill="#c97a50" stroke="#4a2a20" stroke-width="2.5"/>
+  <circle cx="132" cy="56" r="9" fill="#8e3a24" stroke="#4a2a20" stroke-width="2.5"/>
+  <circle cx="140" cy="80" r="6" fill="#e8c9a8" stroke="#4a2a20" stroke-width="2.5"/>
+  <circle cx="124" cy="38" r="5.5" fill="#e8c9a8" stroke="#4a2a20" stroke-width="2.5"/>
+  <path d="M76 52 L79.5 64 L91 67.5 L79.5 71 L76 83 L72.5 71 L61 67.5 L72.5 64 Z" fill="#8e3a24"/>
+  <path d="M93 42 L94.6 47.4 L100 49 L94.6 50.6 L93 56 L91.4 50.6 L86 49 L91.4 47.4 Z" fill="#c97a50"/>
+</svg>

@@ -248,7 +248,7 @@ function ratings(b) {
   tabs.setAttribute("aria-label", "Show a group of statements");
   const names = ["All", ...b.groups.map(g => g.name)];
   const tabBtns = names.map((n, i) => { const t = el("button", "rt-tab", n); t.type = "button"; t.setAttribute("aria-pressed", String(i === 0)); tabs.append(t); return t; });
-  const youBtn = el("button", "rt-you", "Submit your own responses");
+  const youBtn = el("button", "rt-you", "Add your own ratings");
   youBtn.type = "button";
   youBtn.setAttribute("aria-pressed", "false");
   controls.append(tabs, youBtn);
@@ -277,6 +277,8 @@ function ratings(b) {
       num.setAttribute("aria-label", "participants' average " + r.value.toFixed(1) + " out of 5");
       top.append(icon, num);
       const lab = el("div", "rt-label");
+      lab.dataset.tip = "Participants' average: " + r.value.toFixed(1) + " out of 5 (" + (r.value > 3 ? "above" : r.value < 3 ? "below" : "at") + " the midpoint)" + (r.note ? ". " + r.note : "");
+      lab.tabIndex = 0;
       const name = el("strong", null, r.label);
       if (r.flag) name.append(" ", el("span", "rt-flag", r.flag));
       lab.append(name, el("span", "rt-statement", r.statement));
@@ -355,7 +357,7 @@ function ratings(b) {
     const on = !sec.classList.contains("you-on");
     sec.classList.toggle("you-on", on);
     youBtn.setAttribute("aria-pressed", String(on));
-    youBtn.textContent = on ? "Hide my responses" : "Submit your own responses";
+    youBtn.textContent = on ? "Hide my ratings" : "Add your own ratings";
     for (const x of rowsAll) { x.yourRow.hidden = !on; x.update(); }
     submitRow.hidden = !on;
     summary();
@@ -368,8 +370,61 @@ function ratings(b) {
   return sec;
 }
 
+// Grouped open-ended survey answers: each theme is one compact row, its words in a tooltip and on click.
+function themes(b) {
+  const sec = el("section", "themes");
+  sec.id = b.id;
+  const head = el("div", "th-head");
+  const t = el("div", "th-titles");
+  t.append(el("p", "th-kicker", b.kicker), el("h3", null, b.title));
+  if (b.sub) t.append(el("p", "th-sub", b.sub));
+  head.append(t);
+  const lb = listenBtn(sec, "this chart"); if (lb) head.append(lb);
+  sec.append(head);
+  const grid = el("div", "th-grid");
+  for (const side of b.sides) {
+    const col = el("div", "th-col th-" + side.key);
+    const ch = el("div", "th-colhead");
+    const band = el("div", "th-band"); band.append(el("span", "th-band-ic", side.key === "up" ? "\u2713" : "\u2715"), el("h4", null, side.name));
+    ch.append(band, el("p", null, side.ask));
+    col.append(ch);
+    for (const [gi, it] of side.items.entries()) {
+      const g = el("div", "th-group");
+      const gh = el("h5", "th-gname"); gh.append(el("span", "th-gnum", String(gi + 1)), document.createTextNode(it.name));
+      g.append(gh);
+      const words = el("ul", "th-words");
+      for (const w of it.terms) words.append(el("li", null, w));
+      g.append(words);
+      col.append(g);
+      continue;
+      const d = el("details", "th-item");
+      const s = el("summary");
+      s.dataset.tip = it.terms.join(" · ");
+      const dots = el("span", "th-dots");
+      dots.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < it.n; i++) dots.append(el("i"));
+      s.append(el("span", "th-name", it.name), dots, el("span", "th-n", it.n + (it.n === 1 ? " mention" : " mentions")));
+      const chips = el("ul", "th-chips");
+      for (const w of it.terms) chips.append(el("li", null, w));
+      d.append(s, chips);
+      col.append(d);
+    }
+    grid.append(col);
+  }
+  sec.append(grid);
+  if (b.how) sec.append(el("p", "th-how", b.how));
+  sec.append(el("p", "rt-source", b.source));
+  return sec;
+}
+
 function text(b) {
   if (b.style === "needs") return needs(b);
+  if (b.style === "pbintro") {
+    const box = el("div", "pbintro"); box.id = b.id;
+    if (b.facts) { const row = el("p", "pbi-facts"); b.facts.forEach(x => row.append(el("span", null, x))); box.append(row); }
+    box.append(rich("p", "pbi-p", b.html));
+    return box;
+  }
   if (b.style === "lead") { const p = rich("p", "lead-in", b.html); p.id = b.id; return p; }
   if (b.style === "reflect") {
     const box = el("div", "reflect");
@@ -397,6 +452,8 @@ function text(b) {
     p.append(g, el("span", "sr", kind === "ask" ? "Think about it: " : "Try this: "), body);
     return p;
   }
+  if (b.kind === "cue") { const p = el("p", "cue"); p.id = b.id; const ic = el("span", "cue-ic", "→"); ic.setAttribute("aria-hidden", "true"); const t = el("span"); t.innerHTML = clean(b.html); p.append(ic, t); return p; }
+  if (b.kind === "next") { const a = el("a", "next-ch"); a.id = b.id; a.href = b.href; a.append(el("span", "next-k", "Next"), el("span", "next-t", decode(b.html)), el("span", "next-ar", "↓")); return a; }
   const tags = { h2: "h2", h3: "h3", h4: "h4", paragraph: "p", quote: "blockquote", "bullet-list": "ul", "numbered-list": "ol" };
   const tag = tags[b.kind] || "p";
   let html = b.html;
@@ -438,7 +495,17 @@ function image(m, size) {
   fig.id = m.id;
   const img = el("img");
   img.src = m.src; img.alt = decode(m.alt || ""); img.loading = "lazy";
-  if (m.link) { const a = el("a"); a.href = m.link; a.target = "_blank"; a.rel = "noopener"; a.append(img); fig.append(a); } else fig.append(img);
+  if (m.link) { const a = el("a"); a.href = m.link; a.target = "_blank"; a.rel = "noopener"; a.append(img); fig.append(a); }
+  else if (m.hotspots) {
+    const box = el("div", "hs-box"); box.append(img);
+    for (const h of m.hotspots) {
+      const a = el("a", "hs"); a.href = h.href; a.setAttribute("aria-label", "Go to " + h.label); a.title = h.label;
+      Object.assign(a.style, { left: h.x + "%", top: h.y + "%", width: h.w + "%", height: h.h + "%" });
+      a.append(el("span", "hs-go", "Go to chapter ↓"));
+      box.append(a);
+    }
+    fig.append(box);
+  } else fig.append(img);
   const fc = caption(m); if (fc) fig.append(fc);
   if (m.longdesc) {
     // Screen readers still get the graphic's full text; sighted readers see only the graphic.
@@ -460,15 +527,24 @@ function videoEl(m, background) {
 }
 
 function video(m) {
-  const fig = el("figure", "std");
+  const fig = el("figure", m.watch ? "std watch" : "std");
   fig.id = m.id;
+  if (m.watch) {
+    const w = m.watch, hd = el("div", "w-head");
+    const k = el("p", "w-kicker"); k.append(el("span", "w-play", "▶"), document.createTextNode(" Watch · " + w.kicker + " · " + w.length));
+    hd.append(k, el("p", "w-name", w.name), el("p", "w-role", w.role));
+    if (w.line && !w.lineBelow) hd.append(el("p", "w-line", w.line));
+    if (!w.role) hd.querySelector(".w-role")?.remove();
+    fig.append(hd);
+  }
   const v = videoEl(m, false);
   if (m.autoplay && !reduceMotion) { v.autoplay = true; }
   const wrap = el("div", "v-wrap");
   wrap.append(v);
-  if (m.autoplay) wrap.append(soundChip(v)); else wrap.append(playOverlay(v));
+  if (m.autoplay) wrap.append(soundChip(v)); else if (reduceMotion) wrap.append(playOverlay(v)); else { autoInView(v); wrap.append(talkChip(v)); }
   fig.append(wrap);
-  const fc = caption(m) || (m.label ? el("figcaption", null, m.label) : null);
+  if (m.watch && m.watch.line && m.watch.lineBelow) fig.append(el("p", "w-below", m.watch.line));
+  const fc = caption(m) || (m.label && !m.watch ? el("figcaption", null, m.label) : null);
   if (fc) fig.append(fc);
   if (m.transcript) fig.append(details("Transcript", m.transcript, "transcript"));
   return fig;
@@ -533,6 +609,9 @@ function makeMap(container, opts = {}) {
   });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  // MapLibre opens the compact attribution on wide maps; keep the credit behind its "i" until clicked.
+  const closeAttrib = () => container.querySelectorAll(".maplibregl-ctrl-attrib.maplibregl-compact-show").forEach(n => { n.classList.remove("maplibregl-compact-show"); n.removeAttribute("open"); });
+  map.once("load", closeAttrib); map.once("idle", closeAttrib);
   return map;
 }
 
@@ -642,14 +721,24 @@ function swipe(item, m) {
   const w = el("div", "swipe");
   const l = el("img"); l.src = m.left.src; l.alt = decode(m.left.alt);
   const r = el("img", "right"); r.src = m.right.src; r.alt = decode(m.right.alt);
+  const lt = m.leftLabel || "Before", rt = m.rightLabel || "After";
   const range = el("input"); range.type = "range"; range.min = 0; range.max = 100; range.value = 50; range.id = m.id + "-range";
-  range.setAttribute("aria-label", "Drag to compare the two images");
-  range.addEventListener("input", () => { r.style.clipPath = `inset(0 0 0 ${range.value}%)`; });
-  const capL = el("div", "cap", "Before: " + decode(m.left.alt).replace(/^Satellite map showing /, "")); capL.style.left = "12px";
-  const capR = el("div", "cap", "After"); capR.style.right = "12px";
-  w.append(l, r, range, capL, capR);
+  range.setAttribute("aria-label", "Compare " + lt + " (left) with " + rt + " (right). Use the arrow keys or drag.");
+  const line = el("div", "sw-line"); line.setAttribute("aria-hidden", "true");
+  const knob = el("div", "sw-knob");
+  knob.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const tip = el("div", "sw-tip", m.tip || "Drag to compare " + lt + " and " + rt);
+  line.append(knob, tip);
+  const set = v => { r.style.clipPath = `inset(0 0 0 ${v}%)`; line.style.left = v + "%"; };
+  range.addEventListener("input", () => { set(range.value); w.classList.add("used"); });
+  const capL = el("div", "cap sw-l"); capL.append(el("strong", null, lt), m.leftNote ? el("span", null, m.leftNote) : "");
+  const capR = el("div", "cap sw-r"); capR.append(el("strong", null, rt), m.rightNote ? el("span", null, m.rightNote) : "");
+  w.append(l, r, line, capL, capR, range);
+  set(50);
+  // a short nudge the first time the slider scrolls into view, so it reads as something to drag
+  if (!reduceMotion) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => w.classList.add("nudge"), 400); } }, { threshold: .6 }).observe(w);
   item.append(w);
-  if (m.left.attribution || m.right.attribution) { const n = el("div", "media-note"); n.append(el("div", null, "Imagery: " + decode(m.left.attribution || m.right.attribution))); item.append(n); }
+  if (m.left.attribution || m.right.attribution) { const n = el("div", "media-note"); n.append(el("div", null, "Imagery: " + decode(m.left.attribution || m.right.attribution) + (m.credit ? " · " + m.credit : ""))); item.append(n); }
 }
 
 function slideMedia(m, item, story) {
@@ -667,6 +756,7 @@ function slideMedia(m, item, story) {
   }
   if (m.t === "video") {
     const v = videoEl(m, true);
+    if (m.fit) { v.style.objectFit = m.fit; item.classList.add("sc-fill"); }
     item.append(v, soundChip(v));
     return { enter: () => { if (!reduceMotion) v.play().catch(() => {}); }, leave: () => v.pause() };
   }
@@ -693,6 +783,7 @@ function scrolly(host, slides, cls, onActivate) {
   const pick = () => {
     queued = false;
     const box = host.getBoundingClientRect();
+    if (!host.isConnected || !host.getClientRects().length) return;
     if (box.bottom < 0 || box.top > innerHeight) return;
     const mid = innerHeight * 0.55;
     let i = 0;
@@ -712,8 +803,14 @@ function sidecar(b, story) {
   const media = el("div", "sc-media");
   sec.append(media);
   let mapItem = null, mapCtl = null;
+  const timeMaps = {};
   const items = b.slides.map(s => {
     const m = s.media;
+    if (m && m.t === "timemap") {
+      if (!timeMaps[m.id]) { const it = el("div", "sc-item"); media.append(it); timeMaps[m.id] = { item: it, ctl: timeMap(it, m) }; }
+      const T = timeMaps[m.id];
+      return { item: T.item, enter: () => T.ctl.go(m.step) };
+    }
     if (m && m.t === "webmap") {
       if (!mapItem) { mapItem = el("div", "sc-item"); media.append(mapItem); mapCtl = viewMap(mapItem, story); }
       return { item: mapItem, enter: () => mapCtl.show(m.map, m) };
@@ -724,7 +821,10 @@ function sidecar(b, story) {
   });
   const slides = b.slides.map(s => ({
     fill: c => {
+      if (s.year) { const y = el("div", "tm-yr"); y.append(el("span", "tm-yr-n", s.year)); if (s.where) y.append(el("span", "tm-yr-w", s.where)); c.append(y); c.classList.add("tm-card"); }
       for (const x of s.panel) { const n = inline(x); if (n) c.append(n); }
+      if (s.timeline) c.append(tlList(s.timeline));
+      for (const p of c.querySelectorAll(":scope > p.t-p")) { const b = p.querySelector("strong,b"); if (b && b.textContent.trim() === p.textContent.trim()) p.classList.add("t-lead"); }
       const m = s.media;
       if (m && (m.t === "video" || m.t === "audio") && m.transcript) c.append(details("Transcript: " + (m.label || "video"), m.transcript, "transcript"));
       if (m && m.t === "image" && m.longdesc) c.append(details("Text in this graphic", m.longdesc.replace(/\*\*/g, ""), "longdesc"));
@@ -964,7 +1064,7 @@ function animatedSummary(text) {
 
 // The cover video is 1280x960 and drawn with object-fit: cover; the woven map sits in a fixed
 // region of that frame, so the overlay copies the same cover box and is masked to the map's traced shape.
-function weaveFx(sec) {
+function weaveFx(sec, vid) {
   const FW = 1280, FH = 960, X0 = 330, X1 = 920, Y0 = 135, Y1 = 645, S = 0.5;
   const box = el("div", "weave-fx");
   box.setAttribute("aria-hidden", "true");
@@ -984,13 +1084,23 @@ function weaveFx(sec) {
   const COLORS = [[255, 238, 210], [176, 48, 34], [222, 172, 96], [255, 238, 210], [120, 30, 22]];
   const GAP = 11, DASH = 22;
   const rows = Math.floor((Y1 - Y0) / GAP);
-  let visible = true, last = 0;
+  let visible = true, last = 0, paused = false;
+  const SPEED = reduceMotion ? 0.5 : 1;
+  // Country anchors in the cover frame's pixel space (the map spans X0..X1, Y0..Y1); threads run between neighbours.
+  const P = { AF: [473, 189], PK: [470, 274], IN: [625, 398], NP: [723, 294], BT: [790, 297], BD: [802, 354], LK: [639, 616], MV: [560, 630] };
+  const LINKS = [["AF", "PK"], ["PK", "IN"], ["IN", "NP"], ["NP", "BT"], ["BT", "BD"], ["BD", "IN"], ["IN", "LK"], ["LK", "MV"], ["MV", "IN"], ["AF", "IN"], ["PK", "NP"]];
+  const btn = el("button", "cover-pause"); btn.type = "button";
+  const setP = p => { paused = p; btn.setAttribute("aria-pressed", String(p)); btn.innerHTML = p ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Play animation</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span>Pause animation</span>'; sec.classList.toggle("is-paused", p); if (vid) { if (p) vid.pause(); else vid.play().catch(() => {}); } };
+  btn.addEventListener("click", () => setP(!paused));
+  setP(false);
+  queueMicrotask(() => sec.append(btn));
   if (window.IntersectionObserver) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(sec);
   const frame = now => {
     requestAnimationFrame(frame);
-    if (!visible || document.hidden || now - last < 33) return;
+    if (!visible || document.hidden || paused || now - last < 33) return;
     last = now;
-    const t = now / 1000;
+    const t = now / 1000 * SPEED;
+    const breathe = 0.5 + 0.5 * Math.sin(t * 1.4);
     ctx.setTransform(S, 0, 0, S, 0, 0);
     ctx.clearRect(X0, Y0, X1 - X0, Y1 - Y0);
     ctx.lineCap = "round";
@@ -1039,6 +1149,31 @@ function weaveFx(sec) {
         ctx.beginPath(); ctx.arc(xb, y, 26, 0, Math.PI * 2); ctx.fill();
       }
     }
+    // live fabric: glowing threads run country to country, and each country's knot pulses as a thread arrives
+    ctx.lineCap = "round";
+    LINKS.forEach(([a1, b1], i) => {
+      const [ax, ay] = P[a1], [bx, by] = P[b1];
+      const mx = (ax + bx) / 2 + (by - ay) * 0.18, my = (ay + by) / 2 - (bx - ax) * 0.18;
+      ctx.strokeStyle = "rgba(255,236,200," + (0.35 + 0.3 * breathe) + ")";
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx, my, bx, by); ctx.stroke();
+      const u = ((t * 0.35 + i * 0.37) % 1);
+      const q = s => [(1 - s) * (1 - s) * ax + 2 * (1 - s) * s * mx + s * s * bx, (1 - s) * (1 - s) * ay + 2 * (1 - s) * s * my + s * s * by];
+      ctx.strokeStyle = "rgba(255,250,238,1)";
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      for (let s = Math.max(0, u - 0.22); s <= u; s += 0.02) { const [x, y] = q(s); s === Math.max(0, u - 0.22) ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.stroke();
+    });
+    Object.values(P).forEach(([x, y], i) => {
+      const pulse = 0.5 + 0.5 * Math.sin(t * 2.2 + i * 0.9);
+      const r = 22 + 26 * pulse;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, "rgba(255,248,230," + (0.75 + 0.25 * pulse) + ")");
+      g.addColorStop(1, "rgba(222,172,96,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    });
     const sx = X0 - 300 + ((t * 70) % (X1 - X0 + 600));
     const sheen = ctx.createLinearGradient(sx - 120, Y0, sx + 120, Y1);
     sheen.addColorStop(0, "rgba(255,245,225,0)");
@@ -1059,9 +1194,14 @@ function cover(b) {
     const v = el("video"); v.src = m.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
     if (m.poster) v.poster = m.poster;
     v.setAttribute("aria-hidden", "true");
-    if (!reduceMotion) v.autoplay = true;
-    sec.append(v);
-    if (!reduceMotion && /Oaw9gWrIejPykUM3wRrgS/.test(m.src)) sec.append(weaveFx(sec));
+    // The woven map is the storymap's signature, so it moves for everyone, gently, with a pause button
+    // (and the reduced-motion setting slows it further) rather than being switched off.
+    v.autoplay = true;
+    // One stage holds the video and the weave overlay so the slow drift moves them together and the threads stay on the map.
+    const stage = el("div", "cover-stage");
+    stage.append(v);
+    sec.append(stage);
+    if (/Oaw9gWrIejPykUM3wRrgS/.test(m.src)) stage.append(weaveFx(sec, v));
   } else if (m && m.t === "image") { const i = el("img"); i.src = m.src; i.alt = ""; sec.append(i); }
   const w = el("div", "words");
   w.append(animatedTitle(decode(b.title)), animatedSummary(decode(b.summary)), el("p", "by", decode(b.byline)));
@@ -1231,7 +1371,7 @@ function render(story) {
   };
   const block = node => { flow = null; mod = null; main.append(node); };
   for (const b of story.blocks) {
-    if (b.t === "cover") { block(cover(b)); if (JOURNEYS) block(window.WEAVE_JOIN ? window.WEAVE_JOIN() : journeyBand()); }
+    if (b.t === "cover") { block(cover(b)); const ib = story.blocks.find(x => x.t === "intro"); if (ib) block(introBand(ib)); if (JOURNEYS) block(window.WEAVE_JOIN ? window.WEAVE_JOIN() : journeyBand()); }
     else if (b.t === "nav") chapters(b);
     else if (b.t === "text") put(text(b));
     else if (b.t === "image") {
@@ -1241,13 +1381,24 @@ function render(story) {
         block(f);
       } else put(image(b, b.size));
     }
+    else if (b.t === "accordion") put(accordion(b));
+    else if (b.t === "pair") block(pairBand(b));
+    else if (b.t === "chapterbreak") block(chapterBreak(b));
     else if (b.t === "ratings") block(ratings(b));
+    else if (b.t === "themes") block(themes(b));
     else if (b.t === "video") put(video(b));
     else if (b.t === "audio") put(audio(b));
     else if (b.t === "embed") put(embed(b));
     else if (b.t === "carousel") put(carousel(b));
     else if (b.t === "sep") { const hr = el("hr", "sep"); hr.id = b.id; block(hr); }
     else if (b.t === "sidecar") block(sidecar(b, story));
+    else if (b.t === "countrytour") block(countryTour(b, story));
+    else if (b.t === "napmap") block(napMap(b));
+    else if (b.t === "seclens") block(secLens(b));
+    else if (b.t === "briefshelf") block(briefShelf(b));
+    else if (b.t === "beyond") block(beyondMap(b));
+    else if (b.t === "recs") block(recsTiles(b));
+    else if (b.t === "naptimeline") block(napTimeline(b));
     else if (b.t === "tour") block(b.subtype && b.subtype.startsWith("explorer") ? explorer(b) : guidedTour(b));
   }
   const end = el("aside", "band journey-end");
@@ -1299,6 +1450,685 @@ document.addEventListener("click", e => {
   t.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 });
 
+function accordion(b) {
+  const box = el("div", "acc");
+  box.id = b.id;
+  if (b.title) box.append(el("h3", "acc-title", b.title));
+  for (const it of b.items) {
+    const d = el("details", "acc-item");
+    const sm = el("summary");
+    const txt = el("span", "acc-txt");
+    txt.append(el("span", "acc-h", it.title));
+    if (it.teaser) txt.append(el("span", "acc-teaser", it.teaser));
+    sm.append(txt, el("span", "acc-ic", "+"));
+    d.append(sm);
+    const body = el("div", "acc-body");
+    for (const x of it.blocks) { const n = inline(x); if (n) body.append(n); }
+    d.append(body);
+    box.append(d);
+  }
+  return box;
+}
+
+function chapterBreak(b) {
+  const sec = el("div", "ch-break");
+  sec.id = b.id;
+  const a = el("a", "chb-link");
+  a.href = b.href;
+  a.append(el("span", "chb-t", "Start Chapter " + b.n + ": " + b.title));
+  const arrow = el("span", "chb-arrow");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  a.append(arrow);
+  sec.append(el("span", "chb-line"), a, el("span", "chb-line"));
+  return sec;
+}
+
+function pairBand(b) {
+  const sec = el("section", "pair-band");
+  sec.id = b.id;
+  const inner = el("div", "pb-inner");
+  // A chapter that opens with a pair carries its heading here so it lines up with the pair's left edge.
+  if (b.title) { const h = text(b.title); if (h) { h.classList.add("pb-title"); inner.append(h); } }
+  const words = el("div", "pb-words");
+  // rich holds formatted copy we write ourselves (lists, steps, a quote); text blocks are the fallback.
+  if (b.rich) { words.classList.add("pw"); words.innerHTML = b.rich; }
+  else for (const t of b.text) { const n = text(t); if (n) words.append(n); }
+  if (b.pillars) words.append(pillarsGraphic(b.pillars));
+  const side = el("div", "pb-video");
+  const v = video(b.video); if (v) side.append(v);
+  for (const t of b.after || []) { const n = text(t); if (n) side.append(n); }
+  if (b.sideRich) { const r = el("div", "pw pb-side"); r.innerHTML = b.sideRich; side.append(r); }
+  if (b.cta) {
+    const c = el("a", "pb-cta"); c.href = b.cta.href;
+    c.append(el("span", null, b.cta.text));
+    const ic = el("span", "pb-cta-ic"); ic.setAttribute("aria-hidden", "true");
+    ic.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    c.append(ic); (b.ctaSide ? side : words).append(c);
+  }
+  if (b.flip) { sec.classList.add("pb-flip"); if (b.sideRight) inner.append(words, side); else inner.append(side, words); } else inner.append(words, side);
+  sec.append(inner);
+  return sec;
+}
+
+function introBand(b) {
+  const sec = el("section", "intro-band");
+  sec.id = b.id;
+  const inner = el("div", "ib-inner");
+  const top = el("div", "ib-top");
+  const words = el("div", "ib-words");
+  b.text.forEach((t, i) => { const p = rich("p", i ? "ib-p" : "ib-lead", t.html); p.id = t.id; if (t.box) p.classList.add("ib-box"); words.append(p); });
+  if (b.more) { const m = accordion({ id: b.id + "-more", items: b.more }); m.classList.add("ib-more"); words.append(m); }
+  top.append(words);
+  const vid = el("div", "ib-video");
+  const v = video(b.video); if (v) vid.append(v);
+  if (b.videoHead && v) { const card = v.matches("figure") ? v : v.querySelector("figure") || v; const q = el("p", "ib-vq", b.videoHead); const vw = card.querySelector(".v-wrap") || card.querySelector("video"); if (vw) vw.after(q); else card.append(q); }
+  if (b.prompt) { const p = text(b.prompt); if (p) vid.append(p); }
+  top.append(vid);
+  inner.append(top);
+  const row = el("nav", "ib-chapters");
+  row.setAttribute("aria-label", "Chapters");
+  row.append(el("p", "ib-row-k", "Follow the thread across 5 chapters"));
+  const list = el("div", "ib-row");
+  for (const c of b.chapters) {
+    const a = el("a", "ib-ch"); a.href = c.href;
+    const i = el("img"); i.src = c.img; i.alt = ""; i.loading = "lazy";
+    const cap = el("span", "ib-ch-t"); cap.append(el("span", "ib-ch-n", String(c.n).padStart(2, "0")), el("span", null, c.title));
+    if (c.desc) { a.title = c.desc; a.setAttribute("aria-label", "Chapter " + c.n + ": " + c.title + ". " + c.desc); const d = el("span", "ib-ch-d"); d.append(el("span", "ib-ch-n", String(c.n).padStart(2, "0") + " · " + c.title), el("span", null, c.desc)); a.append(i, cap, d); } else a.append(i, cap);
+    list.append(a);
+  }
+  row.append(list);
+  inner.append(row);
+  sec.append(inner);
+  return sec;
+}
+
+// Page width without the scrollbar, so headings can step out of the reading column to the same edge as the wide bands.
+const setPageWidth = () => document.documentElement.style.setProperty("--pw", document.documentElement.clientWidth + "px");
+setPageWidth();
+addEventListener("resize", setPageWidth);
+
+function napMap(b) {
+  const NS = "http://www.w3.org/2000/svg";
+  const sec = el("section", "napmap"); sec.id = b.id;
+  const head = el("div", "nm-head");
+  head.append(el("p", "nm-kicker", "WPS National Action Plans and climate commitments, " + b.asOf), el("p", "nm-how", "Choose a country to see where its WPS plan stands, and the climate plans it sits alongside."));
+  const legend = el("div", "nm-legend");
+  for (const s of b.statuses) { const i = el("span", "nm-key"); const sw = el("i"); sw.style.background = s.color; i.append(sw, document.createTextNode(s.label)); legend.append(i); }
+  head.append(legend);
+  const body = el("div", "nm-body");
+  const mapBox = el("div", "nm-map");
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 640 640"); svg.setAttribute("class", "nm-svg"); svg.setAttribute("role", "group"); svg.setAttribute("aria-label", "Map of South Asia. Choose a country.");
+  const gC = document.createElementNS(NS, "g"), gL = document.createElementNS(NS, "g");
+  svg.append(gC, gL);
+  mapBox.append(svg);
+  const panel = el("div", "nm-panel"); panel.setAttribute("aria-live", "polite");
+  const line = document.createElementNS(NS, "svg"); line.setAttribute("class", "nm-line"); line.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(NS, "path"), dot = document.createElementNS(NS, "circle"), end = document.createElementNS(NS, "circle");
+  dot.setAttribute("r", "6"); end.setAttribute("r", "4"); line.append(path, dot, end);
+  body.append(mapBox, panel, line);
+  const pills = el("div", "nm-pills");
+  sec.append(head, body);
+
+  const R = 6378137, mx = l => l * Math.PI / 180 * R, my = a => R * Math.log(Math.tan(Math.PI / 4 + a * Math.PI / 360));
+  const X0 = mx(59.5), X1 = mx(98.5), Y0 = my(38.8), Y1 = my(-1);
+  const K = Math.min(620 / (X1 - X0), 620 / (Y0 - Y1)), OX = (640 - (X1 - X0) * K) / 2, OY = (640 - (Y0 - Y1) * K) / 2;
+  const P = (lon, lat) => [OX + (mx(lon) - X0) * K, OY + (Y0 - my(lat)) * K];
+  const ANCHOR = { Afghanistan: [66, 33.8], Pakistan: [69.4, 29.6], India: [78.6, 22], Nepal: [84.2, 28.3], Bhutan: [90.4, 27.45], Bangladesh: [90.2, 23.7], "Sri Lanka": [80.7, 7.6], Maldives: [73.4, 3.6] };
+  const C = Object.fromEntries(b.countries.map(c => [c.name, c]));
+  const ST = Object.fromEntries(b.statuses.map(s => [s.key, s]));
+  const shapes = {}, pillBtn = {};
+  let cur = null;
+  const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.append(e); return e; };
+  const pick = name => {
+    cur = name;
+    for (const [n, els] of Object.entries(shapes)) els.forEach(e => { e.classList.toggle("on", n === name); });
+    for (const [n, p] of Object.entries(pillBtn)) p.setAttribute("aria-pressed", String(n === name));
+    const c = C[name], s = ST[c.status];
+    panel.replaceChildren();
+    const chip = el("span", "nm-chip", s.label); chip.style.background = s.color; chip.style.color = s.ink || "#fff";
+    panel.append(chip, el("h3", "nm-name", name));
+    if (c.when) panel.append(el("p", "nm-when", c.when));
+    const p = el("p", "nm-text");
+    c.text.split(/(\[\d+\](?:\[\d+\])*)/).forEach(part => {
+      const m = part.match(/\d+/g);
+      if (!/^\[\d/.test(part) || !m) { p.append(part); return; }
+      const sup = el("sup", "nm-cites");
+      [...new Set(m)].forEach(n => { const a = el("a", "nm-cite", n); a.href = "#" + b.id + "-" + name.replace(/\W/g, "") + "-" + n; a.addEventListener("click", e => { e.preventDefault(); const sd = panel.querySelector(".nm-srcbox"); if (sd) sd.open = true; const li = panel.querySelector('[data-n="' + n + '"]'); if (li) { li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); } }); sup.append(a); });
+      p.append(sup);
+    });
+    panel.append(p);
+    const ol = el("ol", "nm-srcs");
+    for (const sObj of c.sources) {
+      const li = el("li"); li.dataset.n = sObj.n; li.id = b.id + "-" + name.replace(/\W/g, "") + "-" + sObj.n;
+      const t = sObj.url ? el("a", null, sObj.title) : el("span", null, sObj.title);
+      if (sObj.url) { t.href = sObj.url; t.target = "_blank"; t.rel = "noopener noreferrer"; }
+      li.append(el("b", null, sObj.n + " "), t, document.createTextNode([sObj.publisher, sObj.year].filter(Boolean).map(String).join(", ").replace(/^/, " · ")));
+      ol.append(li);
+    }
+    if (c.climate) {
+      const cb = el("details", "nm-clim");
+      const ICO = { yes: "\u2713", part: "\u2026", no: "\u2013" }, LBL = { yes: "In place", part: "In preparation", no: "None found" };
+      const sm = el("summary", "nm-clim-k");
+      sm.append(el("span", "nm-clim-t", "Climate commitments alongside it"));
+      const mini = el("span", "nm-clim-mini");
+      for (const r of c.climate.rows) { const m = el("span", "nm-mini " + r.state, ICO[r.state] + " " + r.name.replace(/\s*\(.*\)/, "")); m.title = LBL[r.state]; mini.append(m); }
+      sm.append(mini); cb.append(sm);
+      const ul = el("ul");
+      for (const r of c.climate.rows) {
+        const li = el("li", "nm-cr " + r.state);
+        const ic = el("span", "nm-cr-ic", ICO[r.state]); ic.setAttribute("aria-label", LBL[r.state]);
+        const tx = el("span", "nm-cr-tx"); tx.append(el("strong", null, r.name));
+        const t = el("span", null, r.text + " "); tx.append(t);
+        if (r.url) { const a = el("a", "nm-cr-src", "Source"); a.href = r.url; a.target = "_blank"; a.rel = "noopener noreferrer"; tx.append(a); }
+        li.append(ic, tx); ul.append(li);
+      }
+      cb.append(ul);
+      if (c.climate.cps) {
+        const k = el("p", "nm-cps"); k.append(el("strong", null, "WPS\u2013climate link: "), document.createTextNode(c.climate.cps.text + " "));
+        if (c.climate.cps.url) { const a = el("a", "nm-cr-src", "Source"); a.href = c.climate.cps.url; a.target = "_blank"; a.rel = "noopener noreferrer"; k.append(a); }
+        cb.append(k);
+      }
+      if (c.climate.note) cb.append(el("p", "nm-clim-note", c.climate.note));
+      if (b.climateNote) cb.append(el("p", "nm-clim-note", b.climateNote));
+      panel.append(cb);
+    }
+    if (c.sources && c.sources.length) {
+      const sd = el("details", "nm-srcbox");
+      sd.append(el("summary", null, "Sources (" + c.sources.length + ")"), ol);
+      panel.append(sd);
+    }
+    drawLine();
+  };
+  // The leader runs from the chosen country to the top-left corner of the panel; it is redrawn whenever the layout changes.
+  function drawLine() {
+    if (!cur) return;
+    const bb = body.getBoundingClientRect();
+    line.setAttribute("width", bb.width); line.setAttribute("height", bb.height);
+    const [ax, ay] = P(...ANCHOR[cur]);
+    const sb = svg.getBoundingClientRect(), k = sb.width / 640;
+    const x1 = sb.left - bb.left + ax * k, y1 = sb.top - bb.top + ay * k;
+    const pb = panel.getBoundingClientRect();
+    const stacked = pb.top >= sb.bottom - 4;
+    const x2 = stacked ? Math.min(Math.max(x1, pb.left - bb.left + 24), pb.right - bb.left - 24) : pb.left - bb.left, y2 = stacked ? pb.top - bb.top : pb.top - bb.top + 34;
+    const mxp = stacked ? x1 : (x1 + x2) / 2;
+    path.setAttribute("d", stacked ? "M" + x1 + "," + y1 + " L" + x2 + "," + y2 : "M" + x1 + "," + y1 + " C" + mxp + "," + y1 + " " + mxp + "," + y2 + " " + x2 + "," + y2);
+    dot.setAttribute("cx", x1); dot.setAttribute("cy", y1); end.setAttribute("cx", x2); end.setAttribute("cy", y2);
+    const len = path.getTotalLength();
+    path.style.transition = "none"; path.style.strokeDasharray = len; path.style.strokeDashoffset = reduceMotion ? 0 : len;
+    void path.getBoundingClientRect();
+    path.style.transition = "stroke-dashoffset .6s ease"; path.style.strokeDashoffset = 0;
+  }
+  new ResizeObserver(() => { if (cur) { const len = path.getTotalLength(); drawLine(); } }).observe(body);
+
+  loadJSON("data/countries.geojson").then(g => {
+    for (const f of g.features) {
+      const name = f.properties.name; if (!C[name]) continue;
+      const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+      const d = polys.map(p => p.map(r => r.map((c, i) => (i ? "L" : "M") + P(c[0], c[1]).map(v => v.toFixed(1)).join(",")).join("") + "Z").join("")).join("");
+      const s = ST[C[name].status];
+      const e = mk("path", { d, class: "nm-c", tabindex: "0", role: "button", "aria-label": name + ": " + s.label, fill: s.color }, gC);
+      shapes[name] = [e];
+    }
+    const [mxx, myy] = P(73.4, 3.6);
+    const mv = mk("circle", { cx: mxx, cy: myy, r: 18, class: "nm-c nm-mv", tabindex: "0", role: "button", "aria-label": "Maldives: " + ST[C.Maldives.status].label, fill: ST[C.Maldives.status].color }, gC);
+    shapes.Maldives = [mv];
+    for (const [name, els] of Object.entries(shapes)) {
+      els.forEach(e => { e.addEventListener("click", () => pick(name)); e.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(name); } }); });
+      const [x, y] = P(...ANCHOR[name]);
+      const small = ["Bhutan", "Bangladesh", "Sri Lanka", "Maldives", "Nepal"].includes(name);
+      const off = { Nepal: [-8, -16], Bhutan: [30, -10], Bangladesh: [34, 22], "Sri Lanka": [34, 6], Maldives: [-30, 34] }[name] || [0, 0];
+      const t = mk("text", { x: x + off[0], y: y + off[1], "text-anchor": small ? (off[0] > 0 ? "start" : off[0] < 0 ? "end" : "middle") : "middle", class: "nm-lbl" + (small ? " sm" : "") }, gL);
+      t.textContent = name;
+    }
+    for (const c of (false ? b.countries : [])) {
+      const bt = el("button", "nm-pill"); bt.type = "button"; bt.setAttribute("aria-pressed", "false");
+      const sw = el("i"); sw.style.background = ST[c.status].color; bt.append(sw, document.createTextNode(c.name));
+      bt.addEventListener("click", () => pick(c.name)); pills.append(bt); pillBtn[c.name] = bt;
+    }
+    pick(b.start || b.countries[0].name);
+  });
+  sec.weavePick = name => { if (C[name]) pick(name); };
+  return sec;
+}
+
+function countryTour(b, story) {
+  const ex = story.blocks.find(x => x.id === b.explorer);
+  const byId = Object.fromEntries((ex ? ex.places : []).map(p => [p.id, p]));
+  const C = Object.fromEntries(b.countries.map(c => [c.name, c]));
+  const NS = "http://www.w3.org/2000/svg";
+  const sec = el("section", "cbc");
+  sec.id = b.id;
+
+  const head = el("div", "cbc-head");
+  if (b.label) head.append(el("p", "ct-kicker", b.label));
+  if (b.intro && b.intro.title) { const h = text(b.intro.title); if (h) { h.classList.add("cbc-sub"); head.append(h); } }
+
+  sec.append(head);
+  const ORDER = ["Afghanistan", "Pakistan", "India", "Nepal", "Bhutan", "Bangladesh", "Sri Lanka", "Maldives"];
+  const tabs = el("div", "cbc-tabs");
+  tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-label", "Countries");
+  const tabBtn = {};
+  for (const n of ORDER.filter(n => C[n]).concat(b.countries.map(c => c.name).filter(n => !ORDER.includes(n)))) {
+    const t = el("button", "cbc-tab", n); t.type = "button"; t.setAttribute("role", "tab");
+    t.addEventListener("click", () => { select(n); tourPanels.scrollTop = 0; const y = tourWrap.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .5) tabs.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); });
+    tabs.append(t); tabBtn[n] = t;
+  }
+
+  const grid = el("div", "cbc-grid");
+  const left = el("div", "cbc-left");
+  const mapCard = el("div", "cbc-mapcard");
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 640 640"); svg.setAttribute("class", "cbc-svg"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Map of South Asia. Choose a country.");
+  const gC = document.createElementNS(NS, "g"), gD = document.createElementNS(NS, "g"), gL = document.createElementNS(NS, "g");
+  svg.append(gC, gD, gL);
+  const legend = el("div", "cbc-legend");
+  legend.innerHTML = '<span><i class="lg-stop"></i>Map tour stop</span><span><i class="lg-ls"></i>Living Signals story</span>';
+  mapCard.append(svg, legend);
+  const summary = el("div", "cbc-summary");
+  left.append(mapCard);
+  grid.append(left, summary);
+
+  const tourWrap = el("div", "cbc-tourwrap");
+  const tourBox = el("div", "cbc-tour");
+  const tourMap = el("div", "map");
+  const tourPanels = el("div", "cbc-panels");
+  const hint = el("div", "cbc-hint");
+  hint.setAttribute("aria-hidden", "true");
+  hint.innerHTML = '<span class="cbc-hint-mouse"><i></i></span><span>Scroll to follow the tour</span>';
+  tourBox.append(tourMap, tourPanels, hint);
+  tourWrap.append(tourBox);
+  const tiles = el("div", "cbc-tiles");
+  sec.append(tabs, tourWrap);
+  // The tour map is a fixed backdrop: the wheel advances the tour cards instead of zooming, and hands back to the page at either end.
+  tourBox.addEventListener("wheel", e => {
+    const p = tourPanels, down = e.deltaY > 0;
+    const can = down ? p.scrollTop + p.clientHeight < p.scrollHeight - 2 : p.scrollTop > 0;
+    if (can) { e.preventDefault(); p.scrollTop += e.deltaY; }
+  }, { passive: false });
+  tourPanels.addEventListener("scroll", () => { if (tourPanels.scrollTop > 60) hint.classList.add("gone"); }, { passive: true });
+  const padL = () => Math.min(tourPanels.clientWidth * 0.5, ((tourPanels.querySelector(".cbc-stop") || {}).offsetWidth || 0) + 50);
+
+  const dlg = el("dialog", "cbc-dlg");
+  sec.append(dlg);
+
+  const R = 6378137, mx = l => l * Math.PI / 180 * R, my = a => R * Math.log(Math.tan(Math.PI / 4 + a * Math.PI / 360));
+  const X0 = mx(59.5), X1 = mx(98.5), Y0 = my(38.8), Y1 = my(-1);
+  const K = Math.min(620 / (X1 - X0), 620 / (Y0 - Y1)), OX = (640 - (X1 - X0) * K) / 2, OY = (640 - (Y0 - Y1) * K) / 2;
+  const P = (lon, lat) => [OX + (mx(lon) - X0) * K, OY + (Y0 - my(lat)) * K];
+  const LBL = { Afghanistan: [66, 33.8], Pakistan: [69.6, 29.4], India: [78.6, 22], Nepal: [84.2, 28.9], Bhutan: [90.4, 27.9], Bangladesh: [90.2, 23.6], "Sri Lanka": [80.7, 6.6], Maldives: [73.5, 2.2] };
+  const shapes = {};
+  const mkS = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.append(e); return e; };
+
+  loadJSON("data/countries.geojson").then(g => {
+    for (const f of g.features) {
+      const name = f.properties.name;
+      const all = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).flat(2);
+      BOUNDS[name] = [[Math.min(...all.map(c => c[0])), Math.min(...all.map(c => c[1]))], [Math.max(...all.map(c => c[0])), Math.max(...all.map(c => c[1]))]];
+      const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+      const d = polys.map(p => p.map(r => r.map((c, i) => (i ? "L" : "M") + P(c[0], c[1]).map(v => v.toFixed(1)).join(",")).join("") + "Z").join("")).join("");
+      const path = mkS("path", { d, class: "cbc-c", tabindex: "0", role: "button", "aria-label": name }, gC);
+      path.addEventListener("click", () => select(name));
+      path.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(name); } });
+      shapes[name] = [path];
+      const [x, y] = P(...(LBL[name] || [0, 0]));
+      const t = mkS("text", { x, y, "text-anchor": "middle", class: "cbc-lbl" }, gL); t.textContent = name;
+    }
+    const [x, y] = P(73.4, 3.8);
+    const mv = mkS("circle", { cx: x, cy: y, r: 16, class: "cbc-c cbc-mv" }, gC);
+    mv.addEventListener("click", () => select("Maldives"));
+    (shapes.Maldives = shapes.Maldives || []).push(mv);
+    select(ORDER.find(n => C[n]) || b.countries[0].name, true);
+  });
+  const BOUNDS = { Maldives: [[72.6, -0.8], [73.8, 7.2]] };
+
+  let map = null, mapReady = false, mks = [], stops = [], active = -1, cur = null;
+  const ensureMap = () => {
+    if (map) return;
+    map = makeMap(tourMap, { cooperative: false });
+    for (const h of ["scrollZoom", "boxZoom", "doubleClickZoom", "touchZoomRotate", "dragPan", "keyboard"]) map[h].disable();
+    map.on("load", () => {
+      map.resize();
+      map.addSource("countries", { type: "geojson", data: "data/countries.geojson" });
+      map.addLayer({ id: "c-line", type: "line", source: "countries", paint: { "line-color": "#d5b58c", "line-width": 1.4 } });
+      map.addLayer({ id: "c-on-glow", type: "line", source: "countries", filter: ["==", ["get", "name"], cur ? cur.name : ""], layout: { "line-join": "round" }, paint: { "line-color": "#f3c46b", "line-width": 9, "line-opacity": 0.28, "line-blur": 4 } });
+      map.addLayer({ id: "c-on", type: "line", source: "countries", filter: ["==", ["get", "name"], cur ? cur.name : ""], layout: { "line-join": "round" }, paint: { "line-color": "#f3c46b", "line-width": 3 } });
+      // The satellite image ends at its own edges; never let the camera show past them.
+      map.setMaxBounds([[toLng(B[0]), toLat(B[1])], [toLng(B[2]), toLat(B[3])]]);
+      mapReady = true;
+      placeLens();
+      placeTour();
+      requestAnimationFrame(pick);
+    });
+  };
+  const bboxOf = name => {
+    const pts = [];
+    const p = (shapes[name] || [])[0];
+    return p ? p.getBBox() : null;
+  };
+  const unproject = (x, y) => {
+    const lon = ((x - OX) / K + X0) / R * 180 / Math.PI;
+    const lat = (2 * Math.atan(Math.exp((Y0 - (y - OY) / K) / R)) - Math.PI / 2) * 180 / Math.PI;
+    return [lon, lat];
+  };
+  // Each move is a flight: the camera lifts out to regional height, glides across and settles on the next place.
+  // It runs even when the system asks for reduced motion (as the cover does), with a lower, slower arc.
+  const travel = (center, zoom) => {
+    const from = map.getCenter(), z0 = map.getZoom();
+    const km = from.distanceTo(maplibregl.LngLat.convert(center)) / 1000;
+    const peak = Math.max(4.4, zFloor(), Math.min(z0, zoom) - (km > 300 ? 2.6 : km > 60 ? 1.8 : 0.9) * (reduceMotion ? 0.6 : 1));
+    map.flyTo({ center, zoom, minZoom: peak, padding: { left: padL(), top: 0, right: 0, bottom: 0 },
+      duration: Math.round(Math.min(5200, 2600 + km * 2.2) * (reduceMotion ? 1.25 : 1)), curve: 1.5, essential: true,
+      easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 });
+  };
+  // Lowest zoom at which the image still covers the whole map box, so a flight never shows its edges.
+  const zFloor = () => {
+    const w = tourMap.clientWidth || innerWidth, h = tourMap.clientHeight || innerHeight, W = 2 * Math.PI * R;
+    return Math.log2(Math.max(w / ((B[2] - B[0]) / W), h / ((B[3] - B[1]) / W)) / 512) + 0.05;
+  };
+  const fitCountry = () => {
+    const bb = BOUNDS[cur.name]; if (!bb || !mapReady) return;
+    const cam = map.cameraForBounds(bb, { padding: { top: 60, bottom: 60, left: padL(), right: 60 }, maxZoom: 6.5 });
+    if (cam) travel(cam.center, cam.zoom);
+  };
+  const fly = i => {
+    if (!mapReady) return;
+    const s = stops[i];
+    mks.forEach((m, j) => m.classList.toggle("on", j === i));
+    if (!s && lens && cur.video && cur.video.cam) { lensFly(); return; }
+    if (!s) return fitCountry();
+    travel([s.lng, s.lat], Math.min(s.zoom ?? 7, MAX_ZOOM));
+  };
+  function placeTour() {
+    if (!mapReady || !cur) return;
+    mks.forEach(m => m.remove()); mks = [];
+    stops.forEach((s, i) => {
+      if (!s) { mks.push(el("span")); return; }
+      const mk = el("button", "marker", String(i)); mk.type = "button";
+      mk.addEventListener("click", ev => { ev.stopPropagation(); const c = tourPanels.querySelectorAll(".cbc-stop")[i]; if (c) tourPanels.scrollTo({ top: c.offsetTop - tourPanels.clientHeight * 0.3, behavior: reduceMotion ? "auto" : "smooth" }); });
+      new maplibregl.Marker({ element: mk }).setLngLat([s.lng, s.lat]).addTo(map);
+      mks.push(mk);
+    });
+    active = -1;
+    if (stops.length) fly(0); else fitCountry();
+  }
+  function pick() {
+    const cards = [...tourPanels.querySelectorAll(".cbc-stop")];
+    if (!cards.length) return;
+    const mid = tourPanels.getBoundingClientRect().top + tourPanels.clientHeight * 0.5;
+    let i = 0;
+    cards.forEach((c, j) => { if (c.getBoundingClientRect().top < mid) i = j; });
+    if (i !== active) { active = i; cards.forEach((c, j) => c.classList.toggle("on", j === i)); fly(i); clipSync(); if (lens) lens.classList.toggle("show", i === 0); }
+  }
+  let q = false;
+  tourPanels.addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; pick(); }); } }, { passive: true });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ensureMap(); io.disconnect(); } }, { rootMargin: "300px" });
+  io.observe(tourBox);
+
+  function dots(c) {
+    gD.replaceChildren();
+    for (const p of c.places) { const [x, y] = P(p.lng, p.lat); mkS("circle", { cx: x, cy: y, r: 6, class: "cbc-pt-stop" }, gD); }
+    for (const id of c.signals) { const p = byId[id]; if (!p) continue; const [x, y] = P(p.lng, p.lat); mkS("circle", { cx: x, cy: y, r: 5, class: "cbc-pt-ls" }, gD); }
+  }
+
+  function openStory(p) {
+    const { what, where } = splitTitle(p.title.html);
+    dlg.replaceChildren();
+    const x = el("button", "cbc-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", () => dlg.close());
+    dlg.append(x);
+    const img = ((p.media && p.media.items) || [p.media]).find(m => m && m.t === "image");
+    if (img) { const f = el("figure", "cbc-dimg"); const i = el("img"); i.src = img.src; i.alt = decode(img.alt || ""); f.append(i); if (img.attribution) f.append(el("figcaption", null, "Photo: " + decode(img.attribution))); dlg.append(f); }
+    const body = el("div", "cbc-dbody");
+    body.append(el("span", "ct-flag", "Living Signals"), el("h3", null, what), el("p", "ct-where", where));
+    for (const blk of p.blocks || []) { const n = text(blk); if (n) { if (blk.id.endsWith("-src")) n.classList.add("ct-src"); body.append(n); } }
+    const pp = pillarPills(p.pillar); if (pp) body.append(pp);
+    dlg.append(body);
+    dlg.showModal();
+  }
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  const KIND = { "living-signals": "Living Signals", "library": "Reference library", "web": "Published source" };
+  function cited(cls, label, txt, c) {
+    const box = el("div", "cbc-prow " + cls);
+    box.append(el("p", "cbc-plabel", label));
+    const p = el("p", "cbc-ptext");
+    const srcs = c.profile.sources;
+    txt.split(/(\[\d+\](?:\[\d+\])*)/).forEach(part => {
+      const m = part.match(/\d+/g);
+      if (!/^\[\d/.test(part) || !m) { p.append(part); return; }
+      const sup = el("sup", "cbc-cites");
+      m.forEach(n => {
+        const s = srcs.find(x => String(x.n) === n);
+        const b = el("button", "cbc-cite", n);
+        b.type = "button";
+        if (s) { b.dataset.tip = (s.publisher ? s.publisher + ": " : "") + s.title + (s.year ? " (" + s.year + ")" : ""); b.setAttribute("aria-label", "Source " + n + ": " + b.dataset.tip); }
+        b.addEventListener("click", () => {
+          const d = b.closest(".cbc-profile").querySelector(".cbc-srcs"); d.open = true;
+          const li = d.querySelector('[data-n="' + n + '"]');
+          if (li) { li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); li.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); }
+        });
+        sup.append(b);
+      });
+      p.append(sup);
+    });
+    box.append(p);
+    return box;
+  }
+  function profile(c, box = summary) {
+    const P = c.profile;
+    box.append(cited("is-climate", "Climate challenges", P.overview, c));
+    box.append(cited("is-links", "Women, peace and security links", P.links, c));
+    if (P.ask) { const q = el("p", "cbc-pask"); q.append(el("span", null, "Consider"), document.createTextNode(P.ask)); box.append(q); }
+    const d = el("details", "cbc-srcs");
+    const used = new Set(((P.overview || "") + (P.links || "")).match(/\d+(?=\])|(?<=\[)\d+/g) || []);
+    const srcs = P.sources.filter(s => used.has(String(s.n)));
+    const kinds = [...new Set(srcs.map(s => KIND[s.kind] || s.kind))];
+    d.append(el("summary", null, "Sources (" + srcs.length + "): " + kinds.join(", ")));
+    const ol = el("ol");
+    for (const s of srcs) {
+      const li = el("li"); li.dataset.n = s.n;
+      li.append(el("span", "cbc-skind k-" + s.kind, KIND[s.kind] || s.kind));
+      const t = s.url ? el("a", null, s.title) : el("span", null, s.title);
+      if (s.url) { t.href = s.url; t.target = "_blank"; t.rel = "noopener noreferrer"; }
+      li.append(t, document.createTextNode([s.publisher, s.year, s.page].filter(Boolean).map(String).join(", ").replace(/^/, " · ")));
+      ol.append(li);
+    }
+    d.append(ol);
+    box.append(d);
+  }
+
+  function clipPlayer(c) {
+    const box = el("div", "clip");
+    const v = el("video", "clip-v");
+    Object.assign(v, { src: c.video.src, poster: c.video.poster || "", muted: true, playsInline: true, preload: "metadata" });
+    v.setAttribute("aria-label", c.video.alt || (c.name + ": an animated overview"));
+    const bar = el("div", "clip-bar");
+    const pb = el("button", "clip-btn clip-play"); pb.type = "button";
+    const rb = el("button", "clip-btn clip-replay"); rb.type = "button"; rb.setAttribute("aria-label", "Back to the start");
+    rb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3 3v6h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const sk = el("input", "clip-seek"); Object.assign(sk, { type: "range", min: 0, max: 1000, step: 1, value: 0 });
+    sk.setAttribute("aria-label", "Move through the " + c.name + " overview");
+    const tm = el("span", "clip-time", "0:00");
+    const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+    const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>' };
+    const sync = () => {
+      const on = !v.paused && !v.ended;
+      pb.innerHTML = on ? ICON.pause : ICON.play;
+      pb.setAttribute("aria-label", (on ? "Pause" : "Play") + " the " + c.name + " overview");
+      const d = v.duration || 0;
+      if (!seeking && d) sk.value = Math.round(v.currentTime / d * 1000);
+      sk.style.setProperty("--p", (sk.value / 10) + "%");
+      tm.textContent = fmt(v.currentTime) + " / " + fmt(d);
+    };
+    let seeking = false;
+    pb.addEventListener("click", () => { if (v.paused || v.ended) { if (v.ended) v.currentTime = 0; v.play().catch(() => {}); box.dataset.user = "1"; } else { v.pause(); box.dataset.user = "0"; } });
+    rb.addEventListener("click", () => { v.currentTime = 0; v.play().catch(() => {}); box.dataset.user = "1"; });
+    sk.addEventListener("input", () => { seeking = true; const d = v.duration || 0; if (d) v.currentTime = sk.value / 1000 * d; sync(); });
+    sk.addEventListener("change", () => { seeking = false; });
+    v.addEventListener("click", () => pb.click());
+    ["play", "pause", "ended", "timeupdate", "loadedmetadata", "seeked"].forEach(e => v.addEventListener(e, sync));
+    bar.append(pb, rb, sk, tm);
+    box.append(v, bar);
+    sync();
+    return box;
+  }
+  let tourSeen = false, lens = null;
+  // The overview clip uses the same satellite base as the tour map, so on wide screens it sits over the country like a magnifier.
+  function placeLens() {
+    if (!lens || !cur || !cur.video || !cur.video.cam) return;
+    const w = tourBox.clientWidth, h = tourBox.clientHeight, left0 = padL() + 24;
+    const size = Math.max(240, Math.min(440, h * 0.62, (w - left0) * 0.72));
+    const x = left0 + Math.max(0, (w - left0 - size) / 2), y = Math.max(24, (h - size - 64) / 2);
+    const [lx, ly] = lensKeep(size, x, y);
+    Object.assign(lens.style, { width: size + "px", left: lx + "px", top: ly + "px" });
+    lens.querySelector(".cbc-lens-handle").style.top = (size * 0.86) + "px";
+    lensAlign();
+  }
+  // A country near the satellite image's edge (Afghanistan) cannot be brought under a lens on the right without the
+  // map showing past the image, so the lens moves to wherever the map can line up with the clip at every camera key.
+  function lensKeep(size, x, y) {
+    const k = cur.video.cam, W = 2 * Math.PI * R, mPer = (k.bounds[2] - k.bounds[0]) / k.iw, inner = size - 14, half = k.stage / 2;
+    const mw = tourMap.clientWidth, mh = tourMap.clientHeight;
+    const tb = tourBox.getBoundingClientRect(), tm = tourMap.getBoundingClientRect();
+    const ox = tm.left - tb.left + mw / 2 - size / 2, oy = tm.top - tb.top + mh / 2 - size / 2;
+    let x0 = -1e9, x1 = 1e9, y0 = -1e9, y1 = 1e9;
+    for (const K of k.keys) {
+      const s = K[3], X = k.bounds[0] + (K[1] + (half - k.ox) / s) * mPer, Y = k.bounds[3] - (K[2] + (half - k.oy) / s) * mPer;
+      const z = Math.log2(s * inner / k.stage / mPer * W / 512); if (z < zFloor()) continue;
+      const ppm = 512 * Math.pow(2, z) / W;
+      x1 = Math.min(x1, ox + (X - B[0]) * ppm - mw / 2 - 2); x0 = Math.max(x0, ox + (X - B[2]) * ppm + mw / 2 + 2);
+      y1 = Math.min(y1, oy + (B[3] - Y) * ppm - mh / 2 - 2); y0 = Math.max(y0, oy + (B[1] - Y) * ppm + mh / 2 + 2);
+    }
+    return [Math.min(Math.max(x, x0), x1), Math.min(Math.max(y, y0), y1)];
+  }
+  // Where the map must sit so that what the clip shows at time t lies exactly under the frame. Before the clip reaches
+  // Nepal it is zoomed out wider than the map can go without showing the image's edge, so for those first seconds the
+  // frame magnifies the map instead (same centre, closer view).
+  function lensCam(t) {
+    const k = cur && cur.video && cur.video.cam; if (!k || !lens) return null;
+    const K = k.keys; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+    const a = K[i], b2 = K[i + 1], u = Math.max(0, Math.min(1, (t - a[0]) / (b2[0] - a[0]))), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const cx = a[1] + (b2[1] - a[1]) * e, cy = a[2] + (b2[2] - a[2]) * e, s = Math.exp(Math.log(a[3]) + (Math.log(b2[3]) - Math.log(a[3])) * e);
+    const size = parseFloat(lens.style.width) || 0; if (!size) return null;
+    const inner = size - 14, half = k.stage / 2;
+    const gx = cx + (half - k.ox) / s, gy = cy + (half - k.oy) / s;
+    const X = k.bounds[0] + gx * (k.bounds[2] - k.bounds[0]) / k.iw, Y = k.bounds[3] - gy * (k.bounds[3] - k.bounds[1]) / k.ih;
+    const mPerGrid = (k.bounds[2] - k.bounds[0]) / k.iw, W = 2 * Math.PI * R;
+    const z = Math.max(Math.log2(s * inner / k.stage / mPerGrid * W / 512), zFloor());
+    const ppm = 512 * Math.pow(2, z) / W;
+    const tb = tourBox.getBoundingClientRect(), tm = tourMap.getBoundingClientRect();
+    const dx = tb.left + parseFloat(lens.style.left) + size / 2 - (tm.left + tm.width / 2);
+    const dy = tb.top + parseFloat(lens.style.top) + size / 2 - (tm.top + tm.height / 2);
+    return { center: [toLng(X - dx / ppm), toLat(Y + dy / ppm)], zoom: z, padding: { left: 0, top: 0, right: 0, bottom: 0 } };
+  }
+  let lensFlying = false;
+  function lensAlign() {
+    if (!mapReady || !lens || active !== 0 || lensFlying) return;
+    const v = lens.querySelector("video"), c = lensCam(v ? v.currentTime : 0);
+    if (c) map.jumpTo(c);
+  }
+  function lensFly() {
+    const v = lens.querySelector("video"), c = lensCam(v ? v.currentTime : 0); if (!c) return;
+    lensFlying = true;
+    map.once("moveend", () => { lensFlying = false; lensAlign(); });
+    map.flyTo({ ...c, duration: reduceMotion ? 1600 : 2600, curve: 1.5, essential: true });
+  }
+  function lensLoop() { const v = lens && lens.querySelector("video"); if (!v || v.paused) return; lensAlign(); requestAnimationFrame(lensLoop); }
+  const pin = el("span", "cbc-lens-pin"); pin.setAttribute("aria-hidden", "true");
+  function clipSync() {
+    const v = tourBox.querySelector(".clip-v"); if (!v) return;
+    const box = v.parentElement, on = active === 0 && tourSeen;
+    if (on && box.dataset.user !== "0" && !(reduceMotion && box.dataset.user !== "1") && !v.ended) v.play().catch(() => {});
+    if (!on) v.pause();
+  }
+  new IntersectionObserver(es => { tourSeen = es.some(e => e.intersectionRatio > 0.5); clipSync(); }, { threshold: [0, 0.5, 1] }).observe(tourBox);
+
+  function select(name, first) {
+    const c = C[name]; if (!c) return;
+    cur = c;
+    if (mapReady && map.getLayer("c-on")) for (const id of ["c-on", "c-on-glow"]) map.setFilter(id, ["==", ["get", "name"], name]);
+    for (const [n, els] of Object.entries(shapes)) els.forEach(e => { e.classList.toggle("on", n === name); e.classList.toggle("dim", n !== name); });
+    dots(c);
+    summary.replaceChildren();
+    summary.append(el("h3", "ct-name", c.name));
+    if (c.profile) profile(c);
+    else summary.append(el("p", "ct-nap", c.nap));
+    const nLs = c.signals.filter(id => byId[id]).length;
+    summary.append(el("p", "cbc-sumcount", c.places.length + (c.places.length === 1 ? " map tour stop" : " map tour stops") + " · " + nLs + (nLs === 1 ? " Living Signals story" : " Living Signals stories")));
+    if (c.brief) { const bl = el("p", "cbc-brief"); const a = el("a", null, "Read the " + c.name + " country brief"); a.href = c.brief.html; a.target = "_blank"; a.rel = "noopener"; const pd = el("a", "cbc-brief-pdf", "PDF"); pd.href = c.brief.pdf; pd.setAttribute("download", ""); bl.append(a, " \u00b7 ", pd); summary.append(bl); }
+    summary.append(el("p", "cbc-sumhint", "Choose another country on the map to switch."));
+    hint.classList.remove("gone");
+    for (const [n, t] of Object.entries(tabBtn)) { t.setAttribute("aria-selected", String(n === name)); t.classList.toggle("on", n === name); }
+
+    stops = [null, ...c.places];
+    tourPanels.replaceChildren();
+    tourPanels.scrollTop = 0;
+    const ov = el("div", "card cbc-stop cbc-profile");
+    ov.append(el("p", "cbc-ovk", c.name + " at a glance"));
+    if (lens) { lens.remove(); lens = null; } pin.remove();
+    if (c.video && innerWidth > 760) {
+      ov.classList.add("cbc-lenscard");
+      lens = el("div", "cbc-lens");
+      const fr = el("div", "cbc-lens-frame"); fr.append(clipPlayer(c));
+      lens.append(fr, el("span", "cbc-lens-handle"));
+      tourBox.append(pin, lens);
+      ov.append(el("p", "cbc-lens-lead", "Watch the 45-second overview in the magnifier on the map, then scroll to follow the tour."));
+      const more = el("details", "cbc-vidmore");
+      more.append(el("summary", null, "Read the text and sources"));
+      if (c.profile) profile(c, more);
+      more.addEventListener("toggle", () => { if (more.open) lens.querySelector("video").pause(); });
+      ov.append(more);
+      const lv = lens.querySelector("video");
+      lv.addEventListener("play", () => requestAnimationFrame(lensLoop));
+      for (const ev of ["seeked", "timeupdate", "pause"]) lv.addEventListener(ev, lensAlign);
+      requestAnimationFrame(placeLens);
+    } else if (c.video) {
+      ov.classList.add("cbc-vidcard");
+      ov.append(clipPlayer(c));
+      // The clip carries no citations; the same cited text stays one click away.
+      const more = el("details", "cbc-vidmore");
+      more.append(el("summary", null, "Read the text and sources"));
+      if (c.profile) profile(c, more);
+      more.addEventListener("toggle", () => { if (more.open) ov.querySelector("video").pause(); });
+      ov.append(more);
+    } else if (c.profile) profile(c, ov);
+    tourPanels.append(ov);
+    for (const p of c.places) {
+      const card = el("div", "card cbc-stop");
+      if (p.ls) card.append(el("span", "ct-flag", "Living Signals"));
+      const h = p.title && text(p.title); if (h) card.append(h);
+      for (const x of p.blocks || []) { const n = inline(x); if (n) card.append(n); }
+      const m = inline(p.media); if (m) card.append(m);
+      tourPanels.append(card);
+    }
+    tourPanels.append(el("div", "cbc-pad"));
+    if (lens) new ResizeObserver(placeLens).observe(tourBox);
+    active = -1;
+    placeTour();
+    requestAnimationFrame(pick);
+
+    tiles.replaceChildren();
+    const ls = c.signals.map(id => byId[id]).filter(Boolean);
+    const th = el("div", "cbc-tiles-h"); th.append(el("p", "cbc-label", "Recent examples from Living Signals"), el("span", "ct-count", ls.length + (ls.length === 1 ? " story" : " stories") + " · open one to read it"));
+    tiles.append(th);
+    const row = el("div", "cbc-tilegrid");
+    for (const p of ls) {
+      const { what, where } = splitTitle(p.title.html);
+      const t = el("button", "cbc-tile"); t.type = "button";
+      const img = ((p.media && p.media.items) || [p.media]).find(m => m && m.t === "image");
+      if (img) { const i = el("img"); i.src = img.src; i.alt = ""; i.loading = "lazy"; t.append(i); }
+      const cap = el("span", "cbc-tile-t"); cap.append(el("span", "cbc-tile-w", where), el("span", "cbc-tile-h", what));
+      t.append(cap);
+      t.addEventListener("click", () => openStory(p));
+      row.append(t);
+    }
+    tiles.append(row);
+  }
+  return sec;
+}
+
 window.WEAVE = { el, store, listenBtn, stopReading, applyJourney, openGuide, reduceMotion, journeys: () => JOURNEYS, guide: () => journey };
 header();
 Promise.all([
@@ -1307,4 +2137,511 @@ Promise.all([
 ]).then(([story, j]) => { JOURNEYS = j; render(story); }).catch(err => {
   document.getElementById("load-status").textContent = "The story could not load (" + err.message + "). If you opened index.html straight from disk, serve the folder over http instead; see README.md.";
 });
+
+
+function secLens(b) {
+  const NS = "http://www.w3.org/2000/svg";
+  const sec = el("section", "seclens"); sec.id = b.id;
+  const head = el("div", "sl-head");
+  head.append(el("p", "sl-kicker", b.kicker), el("h3", "sl-title", b.title));
+  if (b.lead) head.append(el("p", "sl-lead", b.lead));
+  const tl = el("div", "sl-tl"); tl.setAttribute("role", "tablist"); tl.setAttribute("aria-label", "How thinking about security changed");
+  const track = el("div", "sl-track"); track.append(el("span", "sl-track-fill"));
+  tl.append(track);
+  const stepBtns = b.steps.map((s, i) => {
+    const bt = el("button", "sl-step"); bt.type = "button"; bt.setAttribute("role", "tab");
+    bt.append(el("span", "sl-dot"), el("span", "sl-yr", s.year), el("span", "sl-st", s.title));
+    bt.addEventListener("click", () => setStep(i));
+    tl.append(bt); return bt;
+  });
+  const note = el("div", "sl-note"); note.setAttribute("aria-live", "polite");
+  const body = el("div", "sl-body");
+  const dia = el("div", "sl-dia");
+  const ring = document.createElementNS(NS, "svg"); ring.setAttribute("viewBox", "0 0 100 100"); ring.setAttribute("class", "sl-ring"); ring.setAttribute("aria-hidden", "true");
+  ring.innerHTML = '<defs><path id="' + b.id + '-arcR" d="M93.3,27 A49 49 0 0 1 93.3,73"/><path id="' + b.id + '-arcL" d="M6.7,73 A49 49 0 0 1 6.7,27"/></defs><circle class="sl-r-glow" cx="50" cy="50" r="49"/><circle class="sl-r-line" cx="50" cy="50" r="49"/><text class="sl-r-lbl" dy="-1.2"><textPath href="#' + b.id + '-arcR" startOffset="50%" text-anchor="middle">CLIMATE CHANGE</textPath></text><text class="sl-r-lbl" dy="-1.2"><textPath href="#' + b.id + '-arcL" startOffset="50%" text-anchor="middle">MULTIPLIES EVERY RISK</textPath></text>';
+  const spokes = document.createElementNS(NS, "g"); spokes.setAttribute("class", "sl-spokes"); ring.append(spokes);
+  dia.append(ring);
+  const centre = el("div", "sl-centre"); centre.append(el("span", null, b.centre)); dia.append(centre);
+  const N = b.facets.length, tiles = {};
+  b.facets.forEach((fc, i) => {
+    const ang = (-90 + i * 360 / N) * Math.PI / 180, x = 50 + 32 * Math.cos(ang), y = 50 + 32 * Math.sin(ang);
+    const ln = document.createElementNS(NS, "line"); ln.setAttribute("x1", 50); ln.setAttribute("y1", 50); ln.setAttribute("x2", x); ln.setAttribute("y2", y); spokes.append(ln);
+    const t = el("button", "sl-tile"); t.type = "button"; t.style.left = x + "%"; t.style.top = y + "%";
+    t.setAttribute("aria-label", fc.label);
+    const ph = el("span", "sl-ph"); const im = el("img"); im.src = fc.img; im.alt = ""; im.loading = "lazy"; if (fc.pos) im.style.objectPosition = fc.pos; ph.append(im);
+    const badge = el("span", "sl-x", "\u00d7"); badge.setAttribute("aria-hidden", "true");
+    t.append(ph, badge, el("span", "sl-lbl", fc.short || fc.label));
+    t.addEventListener("click", () => pickFacet(fc.key));
+    dia.append(t); tiles[fc.key] = t;
+  });
+  const panel = el("div", "sl-panel"); panel.setAttribute("aria-live", "polite");
+  const tog = el("label", "sl-tog");
+  const cb = el("input"); cb.type = "checkbox";
+  tog.append(cb, el("span", "sl-sw"), el("span", null, "Show climate change as a force multiplier"));
+  cb.addEventListener("change", () => { multi = cb.checked; render(); });
+  body.append(dia, panel);
+  const take = el("div", "sl-take");
+  for (const t of b.takeaways) { const c = el("div", "sl-tk"); c.append(el("h4", null, t.h), rich("p", null, t.p)); take.append(c); }
+  const pil = el("div", "sp");
+  const pilChips = {};
+  if (b.pillars) {
+    const ph = el("div", "sp-head"); ph.append(el("p", "sp-k", b.pillars.label), el("p", "sp-intro", b.pillars.intro));
+    const row = el("ul", "sp-row");
+    for (const p of b.pillars.items) {
+      const li = el("li", "sp-chip sp-" + p.k);
+      const ic = el("span", "sp-ic"); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + WPS_ICON[p.k] + '</svg>';
+      const tx = el("span", "sp-tx"); tx.append(el("strong", null, p.name), el("span", null, p.text));
+      li.append(ic, tx); row.append(li); pilChips[p.k] = li;
+    }
+    pil.append(ph, row);
+    const tk3 = take.children[2];
+    if (tk3) {
+      const more = el("details", "sl-tk-more");
+      more.append(el("summary", null, "See the four pillars of WPS"), pil);
+      tk3.append(more); tk3.classList.add("sl-tk-x");
+    }
+  }
+  const defs = el("div", "sl-defs");
+  const dh = el("div", "sl-defs-h"); dh.append(el("p", "sl-defs-k", b.defsLabel || "How the meaning of security changed"), el("p", "sl-how", b.how));
+  defs.append(dh, tl, note);
+  sec.append(head, defs, take, tog, body, el("p", "sl-photonote", b.photoNote));
+
+  let step = b.start ?? b.steps.length - 1, facet = b.facets[0].key, multi = true;
+  function setStep(i) {
+    step = i; const m = b.steps[i].mode;
+    multi = m === "climate" || m === "now"; cb.checked = multi;
+    render();
+  }
+  function pickFacet(k) { facet = k; if (b.steps[step].mode === "state") setStep(1); else render(); }
+  function render() {
+    const s = b.steps[step], m = s.mode;
+    stepBtns.forEach((bt, i) => { bt.setAttribute("aria-selected", String(i === step)); bt.classList.toggle("on", i === step); bt.classList.toggle("past", i < step); });
+    track.style.setProperty("--p", (step / (b.steps.length - 1) * 100) + "%");
+    note.replaceChildren(el("span", "sl-n-yr", s.year), el("strong", null, s.title), document.createTextNode(" " + s.text));
+    if (s.src) { const a = el("a", "sl-src", s.src.t); a.href = s.src.u; a.target = "_blank"; a.rel = "noopener noreferrer"; note.append(" ", a); }
+    sec.dataset.mode = m; sec.classList.toggle("multi", multi);
+    cb.disabled = m === "state";
+    for (const [k, t] of Object.entries(tiles)) { t.classList.toggle("on", k === facet && m !== "state"); t.setAttribute("aria-pressed", String(k === facet && m !== "state")); }
+    panel.replaceChildren();
+    const early = m === "state" || m === "human";
+    pil.classList.toggle("sp-off", early);
+    if (b.pillars) pil.querySelector(".sp-intro").textContent = early ? b.pillars.before : b.pillars.intro;
+    const fk = b.facets.find(x => x.key === facet), lit = early || !fk ? [] : (fk.pillars || []).map(x => x.k);
+    for (const [k, li] of Object.entries(pilChips)) li.classList.toggle("on", lit.includes(k));
+    if (m === "state") {
+      panel.append(el("p", "sl-p-k", "Then"), el("h4", "sl-p-h", "Only armed conflict counted"), el("p", "sl-p-means", "In this view, security meant defending borders. The everyday risks around the circle, to water, land, work, homes and a voice in decisions, were left out of the picture."), el("p", "sl-p-cta", "Step forward in the timeline, or choose a photo, to see what changed."));
+      return;
+    }
+    const fc = b.facets.find(x => x.key === facet);
+    const fig = el("figure", "sl-p-fig"); const im = el("img"); im.src = fc.img; im.alt = fc.caption; fig.append(im);
+    const cap = el("figcaption"); cap.append(fc.caption + " Photo: " + fc.credit + ". ");
+    const src = el("a", null, "View on Flickr"); src.href = fc.link; src.target = "_blank"; src.rel = "noopener noreferrer";
+    const lic = el("a", null, fc.lic.name); lic.href = fc.lic.url; lic.target = "_blank"; lic.rel = "noopener noreferrer";
+    cap.append(src, " \u00b7 ", lic); fig.append(cap);
+    panel.append(el("p", "sl-p-k", "Security means\u2026"), el("h4", "sl-p-h", fc.label), el("p", "sl-p-means", fc.means));
+    if (multi) { const c = el("p", "sl-p-climate"); c.append(el("span", "sl-p-cx", "\u00d7 Climate"), document.createTextNode(fc.climate)); panel.append(c); }
+    if (!early && fc.pillars && fc.pillars.length && b.pillars) {
+      const wp = el("div", "sl-p-wps");
+      wp.append(el("p", "sl-p-wk", "Connects to the WPS pillars"));
+      const ul = el("ul");
+      for (const x of fc.pillars) {
+        const pd = b.pillars.items.find(p => p.k === x.k); if (!pd) continue;
+        const li = el("li", "sp-" + x.k);
+        const ic = el("span", "sp-ic"); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + WPS_ICON[x.k] + '</svg>';
+        const tx = el("span"); tx.append(el("strong", null, pd.name), document.createTextNode(" " + x.how));
+        li.append(ic, tx); ul.append(li);
+      }
+      wp.append(ul); panel.append(wp);
+    }
+    panel.append(fig);
+  }
+  setStep(step);
+  return sec;
+}
+
+const WPS_ICON = {
+    participation: '<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M13 15.2c.9-.8 1.9-1.2 3-1.2 2.7 0 4.9 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    prevention: '<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    protection: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z M8.8 12l2.3 2.3 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    relief: '<path d="M4 12l8-7 8 7M6.5 10v9.5h11V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function pillarsGraphic(d) {
+  const ICON = WPS_ICON;
+  const box = el("div", "pillars"); box.id = d.id;
+  box.append(el("p", "pl-k", d.label));
+  const row = el("ol", "pl-row");
+  d.pillars.forEach((p, i) => {
+    const li = el("li", "pl-box pl-" + p.k);
+    const ic = el("span", "pl-ic"); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[p.k] + '</svg>';
+    li.append(ic, el("strong", "pl-name", p.name), el("span", "pl-txt", p.text));
+    const l = d.links.find(x => x.from === p.k);
+    if (l) li.title = l.text;
+    row.append(li);
+    if (i < d.pillars.length - 1) { const ar = el("li", "pl-arrow", "\u2192"); ar.setAttribute("aria-hidden", "true"); row.append(ar); }
+  });
+  box.append(row, el("p", "pl-loop", "\u21BB Relief and recovery that includes women feeds back into their participation."));
+  return box;
+}
+
+function napTimeline(b) {
+  const sec = el("section", "naptl"); sec.id = b.id;
+  sec.append(el("p", "nt-k", b.title), el("p", "nt-how", b.how));
+  const chart = el("div", "nt-chart");
+  const axis = el("div", "nt-axis");
+  const span = b.to - b.from, at = y => ((y - b.from) / span * 100) + "%";
+  for (let y = b.from; y <= b.to; y += 5) { const t = el("span", "nt-tick", String(y)); t.style.left = at(y); axis.append(t); }
+  const lanes = {};
+  for (const l of b.lanes) { const row = el("div", "nt-lane nt-" + l.k); row.append(el("span", "nt-lane-l", l.label), el("span", "nt-rail")); chart.append(row); lanes[l.k] = row; }
+  chart.append(axis);
+  const card = el("div", "nt-card"); card.setAttribute("aria-live", "polite");
+  const btns = [];
+  const last = {};
+  b.events.forEach((e, i) => {
+    const L = last[e.lane]; const up = L && e.y - L.y < 2 && !L.up; last[e.lane] = { y: e.y, up };
+    const bt = el("button", "nt-ev"); bt.type = "button"; bt.style.left = at(e.y); if (up) bt.classList.add("up");
+    bt.setAttribute("aria-label", e.y + ": " + e.h);
+    bt.append(el("span", "nt-yr", String(e.y)));
+    bt.addEventListener("click", () => pick(i));
+    lanes[e.lane].append(bt); btns.push(bt);
+  });
+  const nav = el("div", "nt-nav");
+  const prev = el("button", "nt-arrow", "\u2190 Earlier"), next = el("button", "nt-arrow", "Later \u2192");
+  prev.type = next.type = "button";
+  let cur = 0;
+  prev.addEventListener("click", () => pick(Math.max(0, cur - 1)));
+  next.addEventListener("click", () => pick(Math.min(b.events.length - 1, cur + 1)));
+  nav.append(prev, next);
+  sec.append(chart, card, nav, el("p", "nt-src", b.sources));
+  function pick(i, quiet) {
+    cur = i; const e = b.events[i];
+    btns.forEach((bt, j) => bt.setAttribute("aria-pressed", String(j === i)));
+    const lane = b.lanes.find(l => l.k === e.lane);
+    card.replaceChildren(el("span", "nt-c-yr", String(e.y)), el("span", "nt-c-lane", lane.label));
+    card.append(el("h4", null, e.h), el("p", null, e.p));
+    card.dataset.lane = e.lane;
+    prev.disabled = i === 0; next.disabled = i === b.events.length - 1;
+    if (e.country && !quiet) { const m = document.querySelector(".napmap"); if (m && m.weavePick) m.weavePick(e.country); }
+  }
+  pick(b.start || 0, true);
+  return sec;
+}
+
+
+
+function recsTiles(b) {
+  const sec = el("section", "recs"); sec.id = b.id;
+  sec.append(el("h3", "rc-k", b.kicker)); if (b.how) sec.append(el("p", "rc-how", b.how));
+  const grid = el("div", "rc-grid");
+  const tiles = [];
+  b.items.forEach(it => {
+    const t = el("button", "rc-tile"); t.type = "button"; t.setAttribute("aria-expanded", "false");
+    const ic = el("span", "rc-ic" + (it.fit === "contain" ? " rc-ic-fit" : ""));
+    if (it.icon === "map") ic.append(regionIcon()); else { const im = el("img"); im.src = it.icon; im.alt = ""; im.loading = "lazy"; ic.append(im); }
+    const body = el("span", "rc-body");
+    body.append(el("span", "rc-title", it.title), el("span", "rc-text", it.text));
+    t.append(el("span", "rc-n", String(it.n)), ic, body, el("span", "rc-more", "Read more"));
+    t.addEventListener("click", () => { const open = t.getAttribute("aria-expanded") !== "true"; t.setAttribute("aria-expanded", String(open)); t.querySelector(".rc-more").textContent = open ? "Show less" : "Read more"; });
+    grid.append(t); tiles.push(t);
+  });
+  sec.append(grid);
+  return sec;
+}
+
+// South Asia drawn from the same boundary file as the NAP map, with the dashed regional link of the original icon.
+function regionIcon() {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 200 200"); svg.setAttribute("class", "rc-map"); svg.setAttribute("aria-hidden", "true");
+  const R = 6378137, mx = l => l * Math.PI / 180 * R, my = a => R * Math.log(Math.tan(Math.PI / 4 + a * Math.PI / 360));
+  const X0 = mx(60), X1 = mx(97.5), Y0 = my(38.5), Y1 = my(5);
+  const K = Math.min(150 / (X1 - X0), 150 / (Y0 - Y1)), OX = (200 - (X1 - X0) * K) / 2, OY = (200 - (Y0 - Y1) * K) / 2;
+  const P = (lon, lat) => [OX + (mx(lon) - X0) * K, OY + (Y0 - my(lat)) * K];
+  svg.innerHTML = '<circle cx="100" cy="100" r="96" fill="#ecd3b5"/>';
+  loadJSON("data/countries.geojson").then(g => {
+    const SA = ["Afghanistan", "Pakistan", "India", "Nepal", "Bhutan", "Bangladesh", "Sri Lanka", "Maldives"];
+    let paths = "";
+    for (const ft of g.features) {
+      if (!SA.includes(ft.properties.name)) continue;
+      const polys = ft.geometry.type === "Polygon" ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+      const d = polys.map(p => p.map(r => r.map((c, i) => (i ? "L" : "M") + P(c[0], c[1]).map(v => v.toFixed(1)).join(",")).join("") + "Z").join("")).join("");
+      paths += '<path d="' + d + '" fill="#c4733f" stroke="#fbeee0" stroke-width=".8" stroke-linejoin="round"/>';
+    }
+    const pin = (lon, lat, c) => { const [x, y] = P(lon, lat); return '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')"><path d="M0,0 C-6,-8 -8,-11 -8,-15 A8,8 0 1 1 8,-15 C8,-11 6,-8 0,0Z" fill="' + c + '" stroke="#fff" stroke-width="1.5"/><circle cy="-15" r="3" fill="#fff"/></g>'; };
+    const [ax, ay] = P(69.2, 34.5), [bx, by] = P(90.4, 23.8), [cx2, cy2] = P(79.9, 7);
+    const arc = '<path d="M' + ax + ',' + (ay - 15) + ' Q' + ((ax + bx) / 2) + ',' + (Math.min(ay, by) - 45) + ' ' + bx + ',' + (by - 15) + '" fill="none" stroke="#3a1d14" stroke-width="2" stroke-dasharray="4 4"/>';
+    svg.insertAdjacentHTML("beforeend", paths + arc + pin(69.2, 34.5, "#8f3a21") + pin(90.4, 23.8, "#8f3a21") + pin(79.9, 7, "#3a1d14"));
+  });
+  return svg;
+}
+
+
+
+// One map for a run of timeline slides: the overview shows every place, each step flies down to its village.
+function timeMap(item, m) {
+  const box = el("div", "map");
+  const rail = el("div", "tm-rail"); rail.setAttribute("aria-hidden", "true");
+  const marks = m.steps.map(s => { const d = el("span", "tm-r"); d.append(el("i"), el("b", null, s.year)); rail.append(d); return d; });
+  const credit = el("p", "tm-credit", m.credit);
+  const back = el("button", "tm-back", "\u2190 Back to the whole timeline"); back.type = "button";
+  back.addEventListener("click", () => { go(-1); for (const r of document.querySelectorAll('.tl-row[data-map="' + m.id + '"]')) r.classList.remove("on"); });
+  item.append(box, rail, credit, back);
+  let map = null, ready = false, want = -1, mks = [], heads = [];
+  TM_CTL[m.id] = { go: k => go(k) };
+  const go = k => {
+    want = k;
+    marks.forEach((d, i) => { d.classList.toggle("on", i === k); d.classList.toggle("past", i < k); });
+    item.classList.toggle("tm-close", k >= 0);
+    item.classList.toggle("tm-zoomed", k >= 0);
+    if (!map) return start();
+    if (!ready) return;
+    mks.forEach((mk, i) => mk.classList.toggle("on", i === k));
+    const pad = innerWidth > 760 ? { left: 470, top: 70, right: 40, bottom: 40 } : { top: 60, bottom: 30, left: 20, right: 20 };
+    if (k < 0) {
+      const bb = new maplibregl.LngLatBounds(); m.steps.forEach(s => bb.extend([s.lng, s.lat]));
+      map.fitBounds(bb, { padding: pad, maxZoom: 6.2, duration: reduceMotion ? 0 : 2200 });
+    } else {
+      const s = m.steps[k];
+      map.flyTo({ center: [s.lng, s.lat], zoom: s.zoom, padding: pad, duration: reduceMotion ? 0 : 3400, curve: 1.6, essential: true });
+    }
+  };
+  function start() {
+    map = makeMap(box);
+    map.setMaxZoom(13);
+    map.on("load", () => {
+      map.addSource("s2", { type: "raster", tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg"], tileSize: 256, maxzoom: 14, attribution: "Sentinel-2 cloudless 2020 by EOX (CC BY-NC-SA 4.0)" });
+      map.addLayer({ id: "s2", type: "raster", source: "s2", minzoom: 7, paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0, 8.5, 1], "raster-fade-duration": 200 } });
+      map.addSource("countries", { type: "geojson", data: "data/countries.geojson" });
+      map.addLayer({ id: "c-line", type: "line", source: "countries", paint: { "line-color": "#d5b58c", "line-width": 1.2 } });
+      if (m.arrow) {
+        const ctrl = i => { const a = m.steps[i], b = m.steps[i + 1], dx = b.lng - a.lng, dy = b.lat - a.lat; return [(a.lng + b.lng) / 2 - dy * 0.22, (a.lat + b.lat) / 2 + dx * 0.22]; };
+        const coords = [];
+        for (let i = 0; i < m.steps.length - 1; i++) { const a = m.steps[i], b = m.steps[i + 1], c = ctrl(i); for (let t = 0; t <= 1.0001; t += 0.04) coords.push([(1 - t) * (1 - t) * a.lng + 2 * (1 - t) * t * c[0] + t * t * b.lng, (1 - t) * (1 - t) * a.lat + 2 * (1 - t) * t * c[1] + t * t * b.lat]); }
+        const line = { type: "Feature", geometry: { type: "LineString", coordinates: coords } };
+        map.addSource("tl-line", { type: "geojson", data: line });
+        map.addLayer({ id: "tl-glow", type: "line", source: "tl-line", paint: { "line-color": "#1a0d09", "line-width": 6, "line-opacity": 0.35 } });
+        map.addLayer({ id: "tl-dash", type: "line", source: "tl-line", layout: { "line-cap": "round" }, paint: { "line-color": "#f3d27a", "line-width": 3, "line-dasharray": [0.1, 2.2] } });
+        heads = m.steps.slice(1).map((s2, i) => {
+          const a = m.steps[i], h = el("span", "tl-head");
+          const c = ctrl(i); new maplibregl.Marker({ element: h }).setLngLat([0.25 * a.lng + 0.5 * c[0] + 0.25 * s2.lng, 0.25 * a.lat + 0.5 * c[1] + 0.25 * s2.lat]).addTo(map);
+          return h;
+        });
+        const aim = () => heads.forEach((h, i) => {
+          const a = map.project([m.steps[i].lng, m.steps[i].lat]), b = map.project([m.steps[i + 1].lng, m.steps[i + 1].lat]);
+          h.style.setProperty("--r", Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + "deg");
+        });
+        map.on("move", aim); aim();
+      }
+      mks = m.steps.map((s, i) => {
+        const mk = el("span", "marker tm-mk", s.year);
+        new maplibregl.Marker({ element: mk, offset: s.off || [0, 0] }).setLngLat([s.lng, s.lat]).addTo(map);
+        return mk;
+      });
+      ready = true; go(want);
+    });
+  }
+  return { go };
+}
+
+
+
+// Muted autoplay for talking-head videos: plays while at least half on screen, pauses when scrolled away, and never
+// restarts one the reader paused. Sound is per video; turning it on the first time restarts from the beginning.
+let autoIO = null;
+function autoInView(v) {
+  v.muted = true;
+  if (!autoIO) autoIO = new IntersectionObserver(es => {
+    for (const e of es) {
+      const x = e.target;
+      if (e.intersectionRatio >= 0.5 && !x._userPaused && x.paused && !x.ended) { x.play().catch(() => {}); }
+      else if (e.intersectionRatio < 0.5 && !x.paused) { x._autoPause = true; x.pause(); }
+    }
+  }, { threshold: [0, 0.5] });
+  v.addEventListener("pause", () => { if (v._autoPause) v._autoPause = false; else if (!v.ended) v._userPaused = true; });
+  v.addEventListener("play", () => { v._userPaused = false; });
+  autoIO.observe(v);
+}
+function talkChip(v) {
+  const c = el("button", "v-sound v-talk");
+  c.type = "button";
+  const draw = () => {
+    c.classList.toggle("paused", v.paused);
+    if (v.paused) { c.innerHTML = ICON_PLAY + "<span>Play video</span>"; return; }
+    c.innerHTML = (v.muted ? ICON_MUTED : ICON_SPEAKER) + "<span>" + (v.muted ? "Playing silently · tap for sound" : "Sound on · tap to mute") + "</span>";
+  };
+  c.addEventListener("click", e => {
+    e.stopPropagation();
+    if (v.paused) { v.play().catch(() => {}); return; }
+    if (v.muted && !v._heard) { v._heard = true; v.currentTime = 0; }
+    v.muted = !v.muted;
+    if (!v.muted) for (const o of document.querySelectorAll("video")) if (o !== v && !o.muted) o.muted = true;
+    draw();
+  });
+  for (const ev of ["play", "pause", "ended", "volumechange"]) v.addEventListener(ev, draw);
+  draw();
+  return c;
+}
+
+
+
+// A shelf of country briefs. Each book carries the country's outline (drawn from the same boundary file as the maps);
+// choosing one shows its summary and the read and download links underneath.
+function briefShelf(b) {
+  const sec = el("section", "bshelf"); sec.id = b.id;
+  const head = el("div", "bs-head");
+  head.append(el("p", "bs-kicker", b.kicker), el("h3", "bs-title", b.title), el("p", "bs-how", b.how));
+  const stage = el("div", "bs-stage");
+  const row = el("div", "bs-row"); row.setAttribute("role", "tablist"); row.setAttribute("aria-label", "Country briefs");
+  const ledge = el("div", "bs-ledge"); ledge.setAttribute("aria-hidden", "true");
+  stage.append(row, ledge);
+  const card = el("div", "bs-card"); card.setAttribute("aria-live", "polite");
+  const btns = {};
+  b.books.forEach((bk, i) => {
+    const bt = el("button", "bs-book"); bt.type = "button"; bt.setAttribute("role", "tab");
+    bt.style.setProperty("--c", bk.color); bt.style.setProperty("--k", bk.ink); bt.style.setProperty("--i", i);
+    const cover = el("span", "bs-cover");
+    const shape = el("span", "bs-shape"); shape.dataset.country = bk.name;
+    cover.append(el("span", "bs-ck", "CPS brief"), shape, el("span", "bs-cn", bk.name), el("span", "bs-cf", "W.E.A.V.E \u00b7 Country brief \u00b7 2026"));
+    bt.append(el("span", "bs-spine"), cover);
+    bt.setAttribute("aria-label", bk.name + " country brief");
+    bt.addEventListener("click", () => pick(bk.name));
+    row.append(bt); btns[bk.name] = bt;
+  });
+  function pick(name) {
+    const bk = b.books.find(x => x.name === name);
+    for (const [n, bt] of Object.entries(btns)) { bt.classList.toggle("on", n === name); bt.setAttribute("aria-selected", String(n === name)); }
+    card.replaceChildren();
+    card.style.setProperty("--c", bk.color);
+    const l = el("div", "bs-c-l");
+    l.append(el("p", "bs-c-k", "Country brief"), el("h4", "bs-c-h", bk.name), el("p", null, bk.climate), el("p", null, bk.women));
+    const r = el("div", "bs-c-r");
+    const read = el("a", "bs-btn", "Read the brief"); read.href = bk.html; read.target = "_blank"; read.rel = "noopener";
+    const dl = el("a", "bs-btn ghost", "Download PDF"); dl.href = bk.pdf; dl.setAttribute("download", "");
+    r.append(read, dl, el("p", "bs-c-note", "About four pages: climate stress, security risks, how it affects women, what women are doing, and why it matters for WPS. Sources at the end."));
+    card.append(l, r);
+  }
+  // country outlines on the covers
+  loadJSON("data/countries.geojson").then(g => {
+    for (const sh of sec.querySelectorAll(".bs-shape")) {
+      const ft = g.features.find(x => x.properties.name === sh.dataset.country); if (!ft) continue;
+      const polys = ft.geometry.type === "Polygon" ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      const lat0 = polys[0][0].reduce((a, p) => a + p[1], 0) / polys[0][0].length, kx = Math.cos(lat0 * Math.PI / 180);
+      const P = p => [p[0] * kx, -p[1]];
+      for (const poly of polys) for (const p of poly[0]) { const q = P(p); x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }
+      const s = 80 / Math.max(x1 - x0, y1 - y0), ox = (100 - (x1 - x0) * s) / 2, oy = (100 - (y1 - y0) * s) / 2;
+      // tiny island groups vanish at this size, so give them a visible minimum
+      const big = polys.map(poly => poly[0]).filter(r => r.length > 3);
+      const d = big.map(r => "M" + r.map(p => { const q = P(p); return ((q[0] - x0) * s + ox).toFixed(1) + "," + ((q[1] - y0) * s + oy).toFixed(1); }).join("L") + "Z").join("");
+      sh.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="' + d + '" fill="currentColor" stroke="currentColor" stroke-width="' + (sh.dataset.country === "Maldives" ? 3 : 0.6) + '" stroke-linejoin="round"/></svg>';
+    }
+  }).catch(() => {});
+  sec.append(head, stage, card);
+  pick(b.books[0].name);
+
+  const c = b.cta;
+  if (c) {
+    const cta = el("div", "bs-cta");
+    const s1 = el("div", "bs-cta-c series");
+    s1.append(el("p", "bs-cta-k", c.series.k), el("h4", null, c.series.h), el("p", null, c.series.p));
+    if (c.series.endpoint) {
+      const fm = el("form", "bs-form"); fm.method = "post"; fm.action = c.series.endpoint;
+      const lb = el("label", "bs-sr", "Email address"); const inp = el("input"); inp.type = "email"; inp.name = "email"; inp.required = true; inp.placeholder = "you@organisation.org"; inp.autocomplete = "email"; inp.id = b.id + "-email"; lb.htmlFor = inp.id;
+      const sb = el("button", "bs-btn", "Sign up"); sb.type = "submit";
+      fm.append(lb, inp, sb); s1.append(fm);
+    } else {
+      const a = el("a", "bs-btn", c.series.fallback.label); a.href = c.series.fallback.url; a.target = "_blank"; a.rel = "noopener"; s1.append(a);
+    }
+    if (c.series.endpoint) s1.append(el("p", "bs-cta-fine", c.series.privacy));
+    const s2 = el("div", "bs-cta-c monitor");
+    s2.append(el("p", "bs-cta-k", c.monitor.k), el("h4", null, c.monitor.h), el("p", null, c.monitor.p), el("p", null, c.monitor.p2));
+    const act = el("div", "bs-cta-act");
+    const a1 = el("a", "bs-btn", c.monitor.button.label); a1.href = c.monitor.button.url; a1.target = "_blank"; a1.rel = "noopener";
+    const a2 = el("a", "bs-link", c.monitor.also.label + " \u2192"); a2.href = c.monitor.also.url; a2.target = "_blank"; a2.rel = "noopener";
+    act.append(a1, a2); s2.append(act);
+    cta.append(s1, s2);
+    sec.append(cta);
+  }
+  return sec;
+}
+
+
+
+const TM_CTL = {};
+function tlList(t) {
+  const ol = el("ol", "tl-list");
+  t.steps.forEach((s, i) => {
+    const li = el("li", "tl-row"); li.dataset.map = t.map;
+    const bt = el("button", "tl-hd"); bt.type = "button";
+    bt.append(el("span", "tl-yr", s.year), el("span", "tl-wh", s.where));
+    const body = el("div", "tl-bd");
+    body.append(rich("p", "tl-lead", s.lead));
+    if (s.more) body.append(rich("p", "tl-more", s.more));
+    const fig = s.img && inline(s.img); if (fig) { fig.classList.add("tl-fig"); body.append(fig); }
+    bt.addEventListener("click", () => {
+      const was = li.classList.contains("on");
+      for (const r of ol.children) r.classList.remove("on");
+      if (!was) li.classList.add("on");
+      const c = TM_CTL[t.map]; if (c) c.go(was ? -1 : i);
+    });
+    li.append(bt, body); ol.append(li);
+  });
+  const box = el("div", "tl-wrap"); box.append(ol);
+  if (t.src) { const n = inline(t.src); if (n) box.append(n); }
+  return box;
+}
+
+
+
+function beyondMap(b) {
+  const sec = el("section", "beyond"); sec.id = b.id;
+  const head = el("div", "by-head");
+  head.append(el("p", "by-kicker", b.kicker), el("h3", "by-title", b.title), el("p", "by-lead", b.lead));
+  sec.append(head);
+  const step = (i, s) => {
+    const st = el("div", "by-step"); st.dataset.n = i + 1;
+    const sh = el("div", "by-sh"); sh.append(el("span", "by-n", String(i + 1)), el("h4", null, s.h));
+    st.append(sh);
+    const body = el("div", "by-body"); st.append(body);
+    sec.append(st);
+    return body;
+  };
+  // 1: the briefs and the download
+  const s1 = step(0, b.steps[0]);
+  s1.append(el("p", "by-p", b.steps[0].p));
+  const sh = briefShelf({ ...b, cta: null });
+  sh.querySelector(".bs-head")?.remove();
+  s1.append(sh);
+  const dl = el("div", "by-dl");
+  const a = el("a", "bs-btn ghost", b.steps[0].csv.label); a.href = b.steps[0].csv.href; a.setAttribute("download", "weave-stories.csv");
+  dl.append(a, el("p", null, b.steps[0].csv.note));
+  s1.append(dl);
+  // 2: what Living Signals does beyond this sample
+  const s2b = b.steps[1], s2 = step(1, s2b);
+  const cols = el("div", "by-cols");
+  const words = el("div", "by-words");
+  words.append(el("p", "by-p", s2b.p));
+  const ul = el("ul", "by-list");
+  for (const [k, t] of s2b.list) { const li = el("li"); li.append(el("strong", null, k + " "), document.createTextNode(t)); ul.append(li); }
+  words.append(ul);
+  if (s2b.ask) for (const x of s2b.ask) { const n = inline(x) || text(x); if (n) words.append(n); }
+  cols.append(words);
+  if (s2b.video) cols.append(video(s2b.video));
+  s2.append(cols);
+  // 3: pilot first, series as the lighter option
+  const c = b.cta, s3 = step(2, b.steps[2]);
+  const row = el("div", "by-pilot");
+  const pm = el("div", "bs-cta-c monitor");
+  pm.append(el("p", "bs-cta-k", c.monitor.k), el("h4", null, c.monitor.h), el("p", null, c.monitor.p2));
+  const act = el("div", "bs-cta-act");
+  const a1 = el("a", "bs-btn", c.monitor.button.label); a1.href = c.monitor.button.url; a1.target = "_blank"; a1.rel = "noopener";
+  const a2 = el("a", "bs-link", c.monitor.also.label + " \u2192"); a2.href = c.monitor.also.url; a2.target = "_blank"; a2.rel = "noopener";
+  act.append(a1, a2); pm.append(act);
+  const ps = el("div", "bs-cta-c series");
+  ps.append(el("p", "bs-cta-k", c.series.k), el("h4", null, c.series.h), el("p", null, c.series.p));
+  const sa = el("a", "bs-btn ghost", c.series.fallback.label); sa.href = c.series.fallback.url; sa.target = "_blank"; sa.rel = "noopener";
+  ps.append(sa);
+  row.append(pm, ps);
+  s3.append(row);
+  return sec;
+}
+
 }
