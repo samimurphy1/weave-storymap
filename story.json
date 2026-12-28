@@ -169,15 +169,7 @@
      "t": "text",
      "id": "n-ab-2",
      "kind": "paragraph",
-     "html": "Women's daily role in community peacebuilding and climate action doesn't always make it into international news headlines or official reports. But it can be found in local news and community reporting. To capture this reality at scale, UN Women worked with Living Signals, which uses AI to gather and organise local news reporting from across South Asia every day, in the languages it is reported in: Bengali, Dari, Dhivehi (Maldivian), English, Hindi, Kannada, Marathi, Nepali, Odia, Pashto, Sinhala, Tamil and Urdu. This growing corpus of data is quality checked by human experts and forms the basis of the stories and evidence in W.E.A.V.E.",
-     "size": null,
-     "align": null
-    },
-    {
-     "t": "text",
-     "id": "n-ab-3",
-     "kind": "paragraph",
-     "html": "Used responsibly, AI lets us listen to far more voices than any research team could alone. That way, women's experiences become part of the evidence that shapes decisions on peace and security, instead of being left out.",
+     "html": "Women's daily role in community peacebuilding and climate action doesn't always make it into international news headlines or official reports. But it can be found in local news and community reporting. To capture this reality at scale, <strong>UN Women</strong> worked with <strong>Living Signals</strong>, which uses AI to gather and organise local news reporting from across South Asia every day, in the languages it is reported in: Bengali, Dari, Dhivehi (Maldivian), English, Hindi, Kannada, Marathi, Nepali, Odia, Pashto, Sinhala, Tamil and Urdu.",
      "size": null,
      "align": null
     }
@@ -200,14 +192,29 @@
      "length": "3 min"
     }
    },
-   "rich": "<p>Women's daily role in community peacebuilding and climate action doesn't always make it into international news headlines or official reports. But it can be found in local news and community reporting.</p>\n<p>To capture this reality at scale, UN Women worked with Living Signals, which uses AI to gather and organise local news reporting from across South Asia every day, in the languages it is reported in:</p>\n<ul class=\"pw-langs\" aria-label=\"Languages\"><li>Bengali</li><li>Dari</li><li>Dhivehi (Maldivian)</li><li>English</li><li>Hindi</li><li>Kannada</li><li>Marathi</li><li>Nepali</li><li>Odia</li><li>Pashto</li><li>Sinhala</li><li>Tamil</li><li>Urdu</li></ul>\n<blockquote class=\"pw-quote\"><p>Used responsibly, AI lets us listen to far more voices than any research team could alone.</p><p class=\"pw-q2\">That way, women's experiences become part of the evidence that shapes decisions on peace and security, instead of being left out.</p></blockquote>",
-   "sideRich": "<p>This growing corpus of data is quality checked by human experts and forms the basis of the stories and evidence in W.E.A.V.E.</p>",
+   "rich": "<p>Women's daily role in community peacebuilding and climate action doesn't always make it into international news headlines or official reports. But it can be found in local news and community reporting.</p>\n<p>To capture this reality at scale, <strong>UN Women</strong> worked with <strong>Living Signals</strong>, which uses AI to gather and organise local news reporting from across South Asia every day, in the languages it is reported in:</p>\n<ul class=\"pw-langs\" aria-label=\"Languages\"><li>Bengali</li><li>Dari</li><li>Dhivehi (Maldivian)</li><li>English</li><li>Hindi</li><li>Kannada</li><li>Marathi</li><li>Nepali</li><li>Odia</li><li>Pashto</li><li>Sinhala</li><li>Tamil</li><li>Urdu</li></ul>",
    "cta": {
     "href": "#n-GGgsOP",
     "text": "Learn how you can monitor Women, Peace and Security with Living Signals"
    },
    "sideRight": true,
    "ctaSide": true
+  },
+  {
+   "t": "text",
+   "id": "n-ab-qc",
+   "kind": "paragraph",
+   "size": "medium",
+   "align": null,
+   "html": "This growing corpus of data is quality checked by human experts and forms the basis of the stories and evidence in W.E.A.V.E."
+  },
+  {
+   "t": "text",
+   "id": "n-ab-band",
+   "kind": "paragraph",
+   "size": "medium",
+   "align": null,
+   "html": "<strong>Used responsibly,</strong> AI lets us listen to far more voices than any research team could alone. It reads local reporting in thirteen languages every day, every story keeps a link to the outlet that first reported it, and people review what it gathers before it appears here. That way, women's experiences become part of the evidence that shapes decisions on peace and security, instead of being left out."
   },
   {
    "t": "chapterbreak",
@@ -562,7 +569,8 @@
       "controls": false,
       "size": null,
       "label": "News footage: flash floods in Afghanistan and Pakistan",
-      "transcript": "…Hundreds of houses have also been destroyed and more than 500 families have been affected. Roads, farmlands and irrigation systems have also been damaged because of the rains. Authorities warn that the death toll could rise further as [the] storm continues. [The] United Nations lists both Pakistan and Afghanistan [among] the most vulnerable countries to extreme weather conditions and climate change. Poor infrastructure, decades of conflict, and mud-house construction have made rural areas particularly exposed to flash floods and storms. In the year 2024 alone, spring floods were…"
+      "transcript": "…Hundreds of houses have also been destroyed and more than 500 families have been affected. Roads, farmlands and irrigation systems have also been damaged because of the rains. Authorities warn that the death toll could rise further as [the] storm continues. [The] United Nations lists both Pakistan and Afghanistan [among] the most vulnerable countries to extreme weather conditions and climate change. Poor infrastructure, decades of conflict, and mud-house construction have made rural areas particularly exposed to flash floods and storms. In the year 2024 alone, spring floods were…",
+      "fit": "whole"
      }
     },
     {
@@ -729,8 +737,8 @@
   {
    "t": "seclens",
    "id": "n-XZm2ZO",
-   "longdesc": "- **Then:** Security meant exposure to conflict and war.\n- **Now — human security:** negotiating chronic risks to livelihoods, households and communities.\n- **Throughout:** Climate change influences every facet.\n- Diagram: *Conflict & war* at the centre, surrounded by Water, Land, Livelihoods, Political & civic participation, Community and Households, all inside a ring labelled *Climate change*.\n\n*Within these sociopolitical systems, security means…*\n\n- Being able to **access water safely**\n- Not **losing a home to flooding** because your name isn't on the land title\n- Having **a say in how relief is distributed** after a disaster\n\nThis is what researchers call **human security.**\n\n**Climate change is a human security issue.** It falls hardest on people who were already most exposed. Within South Asian communities, that means women, for reasons that are political and economic, not natural.\n\n**UNSCR 1325:** WPS acknowledges the role of women in peace, security and resilience. It is not only a women's agenda. It is a **framework for prevention**: one that treats gender equality as a condition for stability, not a separate track.",
-   "kicker": "What security means",
+   "longdesc": "- **Then:** Security meant exposure to conflict and war.\n- **Now — human security:** negotiating chronic risks to livelihoods, households and communities.\n- **Throughout:** Climate change influences every facet.\n- Diagram: *Conflict & war* at the centre, surrounded by Water, Land, Livelihoods, Political & civic participation, Community and Households, all inside a ring labelled *Climate change*.\n\n*Within these sociopolitical systems, security means…*\n\n- Being able to **access water safely**\n- Not **losing a home to flooding** because your name isn't on the land title\n- Having **a say in how relief is distributed** after a disaster\n\n**Climate change is a human security issue.** It falls hardest on people who were already most exposed. Within South Asian communities, that means women, for reasons that are political and economic, not natural.\n\n**UNSCR 1325:** WPS acknowledges the role of women in peace, security and resilience. It is not only a women's agenda. It is a **framework for prevention**: one that treats gender equality as a condition for stability, not a separate track.",
+   "kicker": null,
    "title": "Across the region, ‘security’ doesn’t just mean exposure to conflict and war.",
    "how": "Step through the timeline, then choose a part of daily life in the circle below to see it up close.",
    "centre": "Conflict & war",
@@ -975,7 +983,7 @@
    "takeaways": [
     {
      "h": "This is human security",
-     "p": "Security means being able to access water safely, keep your home, and have a say in how relief is distributed. This is what researchers call <strong>human security</strong>."
+     "p": "Security means being able to access water safely, keep your home, and have a say in how relief is distributed."
     },
     {
      "h": "Climate change multiplies it",
@@ -1027,9 +1035,17 @@
    "t": "text",
    "id": "n-WLxZdH",
    "kind": "paragraph",
-   "html": "These are the risks that make climate change a security issue. But they don't fall on everyone equally. So who carries them?",
+   "html": "These are the risks that make climate change a security issue. But they <strong>don't fall on everyone equally</strong>.",
+   "size": "large",
+   "align": "start"
+  },
+  {
+   "t": "text",
+   "id": "n-WLxZdH-q",
+   "kind": "paragraph",
+   "html": "So who carries them?",
    "size": null,
-   "align": "center"
+   "align": "start"
   },
   {
    "t": "chapterbreak",
@@ -1070,15 +1086,7 @@
      "t": "text",
      "id": "n-Q8hmZc",
      "kind": "paragraph",
-     "html": "These systems decide who bears the cost. And they weigh differently on different women: an older widow, a girl, a woman with a disability, an Indigenous woman, or a woman in a remote village will each face the same flood very differently.",
-     "size": "medium",
-     "align": null
-    },
-    {
-     "t": "text",
-     "id": "n-lens-line",
-     "kind": "paragraph",
-     "html": "<strong>To effectively strengthen climate, peace and security, we must approach it through a gendered lens.</strong>",
+     "html": "These systems decide who bears the cost.",
      "size": "medium",
      "align": null
     },
@@ -1127,20 +1135,20 @@
   },
   {
    "t": "text",
-   "id": "n-Ky6DEr",
-   "kind": "h3",
-   "html": "In South Asia, climate change doesn&apos;t create inequality between men and women. It moves through inequality that already exists.",
-   "size": null,
-   "align": "start",
-   "kicker": "Gender & Climate"
+   "id": "n-gl-box",
+   "kind": "paragraph",
+   "size": "medium",
+   "align": null,
+   "html": "<span class=\"gl-a\">In South Asia, climate change doesn&apos;t create inequality between men and women. It moves through inequality that already exists.</span><span class=\"gl-b\">To effectively strengthen Climate, Peace and Security, we must approach it through a gendered lens.</span>"
   },
   {
    "t": "text",
-   "id": "n-cbc-see",
-   "kind": "paragraph",
+   "id": "n-Ky6DEr",
+   "kind": "h3",
    "html": "See what the gendered impacts of climate change look like for women in each country.",
-   "size": "medium",
-   "align": null
+   "size": null,
+   "align": "start",
+   "kicker": "Gender & Climate"
   },
   {
    "t": "countrytour",
@@ -1802,7 +1810,7 @@
           "t": "image",
           "id": "ls-104-img",
           "src": "media/ls/ls-104.jpg",
-          "caption": "Illustration: the report has no photo",
+          "caption": "",
           "alt": "A navy sailor helps women garment workers into a rescue boat on a flooded road, a bus stranded behind",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -2149,7 +2157,7 @@
          "t": "text",
          "id": "ls-17-p0",
          "kind": "paragraph",
-         "html": "In Badghis province, drought has destroyed crops and livestock and left families in debt. Some are marrying off their daughters early, a pattern Zarin TV covered in its news bulletin, drawing on girls' own accounts to the outlet 8am and on reporting by The Guardian.",
+         "html": "In Badghis province, drought has destroyed crops and livestock and left families in debt. Some are marrying off their daughters early. Zarin TV reported this in a news bulletin, drawing on accounts girls gave the Afghan outlet 8am and on reporting by The Guardian.",
          "size": null,
          "align": null
         },
@@ -2178,7 +2186,7 @@
           "t": "image",
           "id": "ls-17-img",
           "src": "illus/ls-17.jpg",
-          "caption": "Illustration: the bulletin has no photo of this story",
+          "caption": "",
           "alt": "Illustration of a mother and daughter in headscarves sitting on a doorstep, looking out over cracked, dry fields and a dried-up stream",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -2215,7 +2223,7 @@
          "t": "text",
          "id": "ls-114-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://swn.af/water-shortage-the-cause-behind-the-drying-up-of-cucumber-greenhouses-in-jawzjan/\" rel=\"noopener noreferrer\" target=\"_blank\">Salam Watandar</a>, 10 November 2026",
+         "html": "<a href=\"https://swn.af/water-shortage-the-cause-behind-the-drying-up-of-cucumber-greenhouses-in-jawzjan/\" rel=\"noopener noreferrer\" target=\"_blank\">Salam Watandar</a>",
          "size": null,
          "align": null
         }
@@ -2236,6 +2244,49 @@
          }
         ]
        }
+      },
+      {
+       "id": "ls-heat",
+       "n": 0,
+       "lng": 64.360139,
+       "lat": 31.583056,
+       "zoom": 8,
+       "ls": true,
+       "title": {
+        "t": "text",
+        "id": "ls-heat-t",
+        "kind": "h3",
+        "html": "Pregnant women face extreme heat through power cuts - Lashkar Gah, Helmand, Afghanistan",
+        "size": null,
+        "align": null
+       },
+       "media": null,
+       "blocks": [
+        {
+         "t": "text",
+         "id": "ls-heat-p0",
+         "kind": "paragraph",
+         "html": "In Lashkar Gah, residents are living through extreme heat and frequent power cuts. Pregnant women and their families wet their tents and use handheld fans to stay cool.",
+         "size": null,
+         "align": null
+        },
+        {
+         "t": "text",
+         "id": "ls-heat-p1",
+         "kind": "paragraph",
+         "html": "It shows how heat reaches women's health in pregnancy when the power fails.",
+         "size": null,
+         "align": null
+        },
+        {
+         "t": "text",
+         "id": "ls-heat-src",
+         "kind": "paragraph",
+         "html": "<a href=\"https://swn.af/a-story-of-the-battle-against-the-heat-from-wet-tents-to-handheld-fans/\" rel=\"noopener noreferrer\" target=\"_blank\">Salam Watandar</a>",
+         "size": null,
+         "align": null
+        }
+       ]
       }
      ],
      "signals": [],
@@ -2631,7 +2682,7 @@
           "t": "image",
           "id": "ls-108-img",
           "src": "media/ls/ls-108.jpg",
-          "caption": "Illustration: the report has no photo",
+          "caption": "",
           "alt": "Two women carry fodder and a water pot across dry, sunbaked farmland",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -3405,7 +3456,7 @@
           "t": "image",
           "id": "ls-115-img",
           "src": "media/ls/ls-115.jpg",
-          "caption": "Illustration: the report has no photo",
+          "caption": "",
           "alt": "Two women stand by their home at the edge of a crumbling riverbank",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -3470,7 +3521,7 @@
           "t": "image",
           "id": "shyamnagar-water-workload-img",
           "src": "media/ls/bd-shyamnagar.jpg",
-          "caption": "Illustration",
+          "caption": "",
           "alt": "Women carry water pots in single file along a mud embankment between saline ponds",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -3547,7 +3598,7 @@
           "t": "image",
           "id": "koyra-salinity-health-img",
           "src": "media/ls/bd-koyra.jpg",
-          "caption": "Illustration",
+          "caption": "",
           "alt": "A woman washes pots at a brackish pond while a schoolgirl stands nearby",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -3827,7 +3878,7 @@
           "t": "image",
           "id": "bumthang-women-left-behind-img",
           "src": "media/ls/bt-bumthang.jpg",
-          "caption": "Illustration",
+          "caption": "",
           "alt": "A woman with a basket on her back works a field below a Bhutanese farmhouse",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -3983,7 +4034,7 @@
           "t": "image",
           "id": "paro-drying-springs-img",
           "src": "media/ls/bt-paro.jpg",
-          "caption": "Illustration",
+          "caption": "",
           "alt": "Two women carry water containers up a hillside path past a trickling spring",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -4060,7 +4111,7 @@
           "t": "image",
           "id": "southern-lowlands-heat-img",
           "src": "media/ls/bt-heat.jpg",
-          "caption": "Illustration",
+          "caption": "",
           "alt": "Women weed a rice paddy under a hazy, glaring sky in southern Bhutan",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -4310,7 +4361,7 @@
           "t": "image",
           "id": "ls-112-img",
           "src": "media/ls/ls-112.jpg",
-          "caption": "Illustration: the report has no photo",
+          "caption": "",
           "alt": "A pregnant woman walks with a child down a hazy island street",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -4367,7 +4418,7 @@
           "t": "image",
           "id": "kulhudhuffushi-floods-women-at-home-img",
           "src": "media/ls/mv-kulhudhuffushi.jpg",
-          "caption": "Illustration",
+          "caption": "",
           "alt": "Women sweep floodwater from doorways on a flooded island street",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -4444,7 +4495,7 @@
           "t": "image",
           "id": "fiyoaree-floods-informal-livelihoods-img",
           "src": "media/ls/mv-fiyoaree.jpg",
-          "caption": "Illustration",
+          "caption": "",
           "alt": "A woman works on a wooden bench outside her house as floodwater pools in the yard",
           "attribution": "Illustration made for W.E.A.V.E",
           "link": "",
@@ -4618,6 +4669,68 @@
    ]
   },
   {
+   "t": "compound",
+   "id": "n-dis-box",
+   "kicker": "Compounded impacts",
+   "lead": "Climate impacts weigh differently on different women: an older widow, a girl, a woman with a disability, an Indigenous woman, or a woman in a remote village will each face the same flood very differently.",
+   "title": "For women with disabilities, the risks stack up",
+   "img": {
+    "src": "media/pk-disability-rally.jpg",
+    "alt": "Women in wheelchairs at a rally in Pakistan hold orange placards reading Inclusion of women with disabilities and Nothing about us without us.",
+    "caption": "Women with disabilities rally in Pakistan for inclusion and an end to violence, 2016.",
+    "credit": "UN Women/Asfandyar Khan, CC BY-NC-ND 2.0",
+    "url": "https://www.flickr.com/photos/unwomen/30981582063/"
+   },
+   "layers": [
+    {
+     "h": "Getting warned and getting out",
+     "items": [
+      {
+       "where": "Nepal",
+       "text": "In Nepal's Bhote Koshi floods, people with disabilities met barriers first in rescue: shelters they could not get into, and no sign language interpreters.",
+       "url": "https://theworld.org/stories/2026/09/22/in-nepals-flood-people-with-disabilities-faced-barriers-first-in-rescue-and-now-in-recovery"
+      },
+      {
+       "where": "India",
+       "text": "A study from Kerala, India, found that warnings, evacuation routes and shelters are often not accessible to people with disabilities.",
+       "url": "https://news.mongabay.com/2026/09/when-climate-related-hazards-rise-so-do-barriers-for-people-with-disabilities/"
+      }
+     ]
+    },
+    {
+     "h": "Recovering afterwards",
+     "items": [
+      {
+       "where": "Nepal",
+       "text": "Displaced people with disabilities in Nepal said support had not reached them, even though the country has a national plan for disability inclusion in climate adaptation.",
+       "url": "https://theworld.org/stories/2026/09/22/in-nepals-flood-people-with-disabilities-faced-barriers-first-in-rescue-and-now-in-recovery"
+      },
+      {
+       "where": "Afghanistan",
+       "text": "In Afghanistan, it is mostly women who care for family members with disabilities, often at a heavy physical, psychological and economic cost.",
+       "url": "https://swn.af/caring-for-a-family-member-with-a-disability-a-heavy-burden-on-women/"
+      }
+     ]
+    },
+    {
+     "h": "Staying safe",
+     "items": [
+      {
+       "where": "Afghanistan",
+       "text": "The UN Special Rapporteur on Afghanistan says women and girls with disabilities are especially vulnerable to violence and abuse, and face greater barriers to services, aid and justice.",
+       "url": "https://rukhshana.com/un-women-and-girls-with-disabilities-in-afghanistan-are-vulnerable-to-violence-and-abuse/"
+      },
+      {
+       "where": "Sri Lanka",
+       "text": "In Sri Lanka, the Prime Minister says one in five women faces physical or sexual violence, and that women with disabilities are disproportionately affected.",
+       "url": "https://siyathanews.lk/archives/174768"
+      }
+     ]
+    }
+   ],
+   "close": "Each barrier adds to the next. When warnings, shelters, recovery and protection are not designed with women with disabilities, the same flood costs them more."
+  },
+  {
    "t": "text",
    "id": "n-Bd7yQK",
    "kind": "paragraph",
@@ -4656,16 +4769,8 @@
      "t": "text",
      "id": "n-JsR5eJ",
      "kind": "paragraph",
-     "html": "<span class=\"sm-text-color-bodyMutedColor\">Women are not merely victims of climate change. They are </span><span class=\"sm-text-color-bodyMutedColor\"><strong>active leaders at the forefront of resilience building </strong></span><span class=\"sm-text-color-bodyMutedColor\">as first responders, community rebuilders, and innovators. </span>",
+     "html": "Women are not merely victims of climate change. They are <strong>active leaders at the forefront of resilience building</strong>, as first responders, community rebuilders, and innovators.",
      "size": "large",
-     "align": null
-    },
-    {
-     "t": "text",
-     "id": "n-mxtUeL",
-     "kind": "paragraph",
-     "html": "We can see this through the eyes of women&apos;s rights advocates from the region. Let&apos;s begin with a peacebuilder from Pakistan to see how women in her community organised after the 2022 floods:",
-     "size": "medium",
      "align": null
     }
    ],
@@ -4697,14 +4802,6 @@
      "html": "What could the women in her community do that outside responders could not?"
     }
    ]
-  },
-  {
-   "t": "text",
-   "id": "n-W4hWtQ",
-   "kind": "h3",
-   "html": "Women across South Asia are building peace everyday. Here&apos;s how:",
-   "size": null,
-   "align": null
   },
   {
    "t": "sidecar",
@@ -4765,7 +4862,7 @@
        "t": "text",
        "id": "n-tl-how",
        "kind": "paragraph",
-       "html": "Follow the dotted line on the map from 1730 to today. Choose a moment to zoom in to the village.",
+       "html": "Choose a moment below, or a point on the map, to zoom in to the village.",
        "size": "small",
        "align": null
       }
@@ -4841,10 +4938,10 @@
         "place": "Khejarli, Jodhpur, Rajasthan",
         "lng": 73.1614,
         "lat": 26.1507,
-        "zoom": 12,
+        "zoom": 10,
         "off": [
-         -30,
-         6
+         24,
+         -10
         ]
        },
        {
@@ -4852,27 +4949,27 @@
         "place": "Mandal, Chamoli, Uttarakhand",
         "lng": 79.27,
         "lat": 30.45,
-        "zoom": 11.5
+        "zoom": 10
        },
        {
         "year": "Today",
         "place": "Guda Bishnoi, Jodhpur, Rajasthan",
-        "lng": 73.0219,
-        "lat": 26.2833,
-        "zoom": 12,
+        "lng": 73.0944,
+        "lat": 26.1314,
+        "zoom": 10,
         "off": [
-         30,
-         -6
+         -24,
+         10
         ]
        }
       ],
       "step": -1,
       "credit": "Village-level imagery: Sentinel-2 cloudless 2020 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0",
-      "arrow": true
+      "arrow": false
      }
     },
     {
-     "id": "n-SwKd36",
+     "id": "n-lead-tr",
      "panel": [
       {
        "t": "text",
@@ -4887,6 +4984,29 @@
        "id": "n-tqiZ3g",
        "kind": "paragraph",
        "html": "But they are also the ones looking to the future, as they harness innovation for climate adaptation.",
+       "size": null,
+       "align": null
+      }
+     ],
+     "media": {
+      "t": "image",
+      "id": "n-lead-img",
+      "src": "media/leadership.svg",
+      "caption": "",
+      "attribution": "",
+      "link": "",
+      "size": null,
+      "alt": "Graphic: seven ways women lead, around a central circle: climate adaptation, first response, early warning, resilience building, relief, recovery and empowerment, political participation, and climate defence."
+     }
+    },
+    {
+     "id": "n-SwKd36",
+     "panel": [
+      {
+       "t": "text",
+       "id": "n-adapt-h",
+       "kind": "h3",
+       "html": "Adaptation",
        "size": null,
        "align": null
       },
@@ -4924,8 +5044,7 @@
       "alt": "Photo (video still)",
       "attribution": "",
       "link": "",
-      "size": null,
-      "longdesc": "Burned-in subtitle: \"…the solar lift irrigation system was handed over to us.\" Sign: \"Solar-Powered Lift Irrigation System\" (ICIMOD)."
+      "size": null
      }
     },
     {
@@ -5939,7 +6058,7 @@
         "t": "image",
         "id": "ls-2-img",
         "src": "illus/ls-2.jpg",
-        "caption": "Illustration: the report has no photo",
+        "caption": "",
         "alt": "Illustration of a Bhutanese woman in a kira kneeling by a small greenhouse, tending golden mushrooms on oak logs, with a traditional farmhouse behind",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -6211,7 +6330,7 @@
         "t": "image",
         "id": "ls-7-img",
         "src": "illus/ls-7.jpg",
-        "caption": "Illustration: the report shows only the plan's cover",
+        "caption": "",
         "alt": "Illustration of five Maldivian women sitting on a mat on the beach, discussing a map of their island, with palms and a dhoni boat behind",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -6279,7 +6398,7 @@
         "t": "image",
         "id": "ls-11-img",
         "src": "illus/ls-11.jpg",
-        "caption": "Illustration: the report's photos are from India, not Vavuniya",
+        "caption": "",
         "alt": "Illustration of a Sri Lankan woman farmer in a saree holding rice seedlings in a green paddy field, with palmyra palms and a village tank behind",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -6476,7 +6595,7 @@
         "t": "image",
         "id": "ls-14-img",
         "src": "illus/ls-14.jpg",
-        "caption": "Illustration: the column has no photo",
+        "caption": "",
         "alt": "Illustration of a Sindhi woman and her child at the door of a new brick house, holding a document, with a rope bed and cooking pots in the yard",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -6604,7 +6723,7 @@
         "t": "image",
         "id": "ls-16-img",
         "src": "illus/ls-16.jpg",
-        "caption": "Illustration: the report's only photo doesn't show the women",
+        "caption": "",
         "alt": "Illustration of an Afghan woman tending bags of oyster mushrooms in a mud-brick room, with dry hills through the doorway",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -6869,7 +6988,7 @@
         "t": "image",
         "id": "ls-22-img",
         "src": "illus/ls-22.jpg",
-        "caption": "Illustration: the report's only photo is of the park sign",
+        "caption": "",
         "alt": "Illustration of a Rana Tharu woman watering rows of vegetables beside a thatched homestay, with goats grazing nearby",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -7219,7 +7338,7 @@
         "t": "image",
         "id": "ls-107-img",
         "src": "media/ls/ls-107.jpg",
-        "caption": "Illustration: the report has no photo",
+        "caption": "",
         "alt": "Women in shalwar kameez sit in a village courtyard with a woman loan officer",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -7334,7 +7453,7 @@
         "t": "image",
         "id": "ls-111-img",
         "src": "media/ls/ls-111.jpg",
-        "caption": "Illustration: the report has no photo",
+        "caption": "",
         "alt": "Kashmiri women in pherans harvest water chestnuts from a wooden boat on a misty lake",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -7399,7 +7518,7 @@
         "t": "image",
         "id": "ls-113-img",
         "src": "media/ls/ls-113.jpg",
-        "caption": "Illustration: the report has no photo",
+        "caption": "",
         "alt": "Island women at tables in an open community hall, one presenting at a flip chart",
         "attribution": "Illustration made for W.E.A.V.E",
         "link": "",
@@ -7477,16 +7596,16 @@
    "t": "text",
    "id": "n-0XQfFD",
    "kind": "paragraph",
-   "html": "<strong>The women in these stories are already doing the work. What they lack is:</strong>",
+   "html": "<span class=\"lack-a\">The women in these stories are already doing the work.</span><span class=\"lack-b\">What they lack is:</span>",
    "size": "medium",
-   "align": "center",
+   "align": "start",
    "style": "lead"
   },
   {
    "t": "text",
    "id": "n-P50rYm",
    "kind": "bullet-list",
-   "html": "<li><strong>Direct, flexible funding</strong> that reaches local women&apos;s groups, not only large intermediaries.</li><li><strong>Recognition</strong>, so their work counts in official plans, budgets and data.</li><li><strong>A seat where decisions are made</strong>, from village disaster committees to national climate planning.</li><li><strong>Protection</strong> for women who speak out on land, water and the environment.</li>",
+   "html": "<li><strong>Direct, flexible funding</strong> that reaches local women's groups, not only large intermediaries, and access to loans for their own businesses, including the small, flexible loans of around USD 500 that microfinance often doesn't cover. <a href=\"https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up\">UN Women Asia and the Pacific</a></li><li><strong>Recognition</strong>, so their work counts in official plans, budgets and data.</li><li><strong>A seat where decisions are made</strong>, from village disaster committees to national climate planning.</li><li><strong>Protection</strong> for women who speak out on land, water and the environment.</li><li><strong>Access to digital tools</strong>, so women can reach warnings, markets, finance and networks. In Bangladesh, women leading climate action through the EmPower project still lack smartphones and internet access, which holds their work back. <a href=\"https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up\">UN Women Asia and the Pacific</a></li>",
    "size": "medium",
    "align": "center",
    "style": "needs"
@@ -7531,6 +7650,14 @@
      "html": "<span class=\"sm-text-color-bodyMutedColor\">If women are invaluable contributors to climate action and peacebuilding, why then are they left out of political processes and data? </span>",
      "size": "large",
      "align": null
+    },
+    {
+     "t": "text",
+     "id": "n-ch4-tk",
+     "kind": "paragraph",
+     "size": null,
+     "align": null,
+     "html": "<span class=\"tk-k\">In this chapter</span><span class=\"tk-i\"><b>1</b>Commitments are uneven: only four of South Asia's eight countries have ever adopted a WPS National Action Plan.</span><span class=\"tk-i\"><b>2</b>Plans don't always reach practice: peacebuilders from across the region say what works and what still holds the agenda back.</span><span class=\"tk-i\"><b>3</b>The gaps can be closed: by linking WPS with climate policy, and through five recommendations for action.</span>"
     },
     {
      "t": "text",
@@ -7591,6 +7718,60 @@
      "html": "If one budget had to serve both peace and climate goals, what would you fund first?"
     }
    ]
+  },
+  {
+   "t": "highlight",
+   "id": "n-empower",
+   "kicker": "Highlight · Bangladesh",
+   "title": "EmPower: when climate plans and finance reach women",
+   "lead": "UN Women and UNEP's EmPower project shows what linking climate policy with women's leadership looks like in practice.",
+   "img": {
+    "src": "media/empower-dhaka.jpg",
+    "alt": "Participants of a national consultation on gender-responsive climate adaptation pose together at UN House in Dhaka.",
+    "credit": "UN Women/Fahad Abdullah Kaizer",
+    "caption": "National Stakeholder Consultation on Gender Responsive Climate Adaptation, Dhaka, April 2025."
+   },
+   "stats": [
+    [
+     "USD 56.9M",
+     "mobilised through EmPower to scale women-led climate initiatives"
+    ],
+    [
+     "43,000",
+     "nano and microenterprises in Bangladesh benefiting from risk guarantees, interest subsidies and better loan access"
+    ],
+    [
+     "10",
+     "women-led organisations running local adaptation plans in five districts"
+    ],
+    [
+     "100",
+     "women-led groups in the Women in Climate Action Network"
+    ]
+   ],
+   "points": [
+    [
+     "Local plans led by women",
+     "Local Adaptation Plans for Action use community mapping and seasonal calendars so women lead the response, such as managing salt in farmland."
+    ],
+    [
+     "Finance that reaches them",
+     "Partnerships with BRAC Bank, Bangladesh Bank and the SME Foundation opened credit to women's businesses. Participants asked for flexible loans of around USD 500, which fall outside microfinance."
+    ],
+    [
+     "Policy that counts women",
+     "Bangladesh's National Adaptation Plan and Climate Change Gender Action Plan include gender, backed by national climate funds."
+    ]
+   ],
+   "quote": [
+    "There is no climate action without women.",
+    "Jobayer Ahmed, Bangladesh Bank"
+   ],
+   "gap": "Barriers remain: many women lack smartphones and internet access, or the documents and family support needed to get credit.",
+   "source": {
+    "label": "UN Women Asia and the Pacific, From the Ground Up (April 2025)",
+    "url": "https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up"
+   }
   },
   {
    "t": "text",
@@ -8178,6 +8359,14 @@
    "html": "In early 2026, UN Women brought peacebuilders from across South Asia together for a foresight session. They looked back on <strong>26 years of the agenda</strong> and ahead to <strong>what it still needs to address</strong>."
   },
   {
+   "t": "text",
+   "id": "n-7GIn2d-go",
+   "kind": "paragraph",
+   "html": "Here are their survey responses",
+   "size": null,
+   "align": "start"
+  },
+  {
    "t": "themes",
    "id": "n-jn3qZt",
    "original": {
@@ -8191,7 +8380,7 @@
     "size": "wide",
     "longdesc": "*Women, Peace & Security · Strengths vs weaknesses*\n**What works, and what holds WPS back** (each dot = one mention)\n\n**Strengths**\n- **Women at the centre** (6 mentions): Women driving the agenda · Women's leadership · Women's agency · Living free from fear · Women at the centre · Women\n- **Connection and solidarity** (5): Solidarity · Community building · Connectivity · Global connectivity · Transcending boundaries\n- **Scope and framework** (5): Making the invisible visible · Holistic approach · Focus on all four pillars · Framework · Peace\n\n**Weaknesses**\n- **How it is perceived** (4): Assumed to be anti-men · Taken as only a women's agenda · No men supporters · Patriarchy\n- **Power and resources** (7): Funding · Manpower · Governments · Elite capture · Top down · Lack of enforcement · Lack of localization\n- **Coherence and depth** (7): Tokenism over transformation · Broad: can seem unfocused · Less nuanced · Fragmentation · Collective action · Connectivity · Bringing everyone together\n\nSurvey results, 2026 Foresight Session, South Asia Peacebuilders Dialogues · Strengths: 14 of 17 responded · Weaknesses: 12 of 17 responded · Groupings are editorial"
    },
-   "kicker": "Survey · open answers",
+   "kicker": null,
    "title": "What works, and what holds WPS back",
    "source": "Survey results, 2026 Foresight Session, South Asia Peacebuilders Dialogues. Strengths: 14 of 17 responded. Weaknesses: 12 of 17 responded. Words are participants’ own; the groupings are editorial.",
    "sides": [
@@ -8296,88 +8485,88 @@
   {
    "t": "ratings",
    "title": "How participants rate WPS in practice",
-   "sub": "Participants rated 12 statements about WPS in their countries and their own work, from 1 (strongly disagree) to 5 (strongly agree). Hover over a statement for its score, or add your own ratings to compare.",
+   "sub": "Participants were given 12 statements and asked how far they agree with each, from 1 (strongly disagree) to 5 (strongly agree). Each card shows one statement, the group's average answer and where it ranks among all 12.",
    "source": "Survey results, 2026 Foresight Session, South Asia Peacebuilders Dialogues. 10–12 of 17 participants answered each statement.",
    "groups": [
     {
      "name": "The four WPS pillars",
-     "ask": "“In my country…”",
+     "ask": "About their country",
      "rows": [
       {
        "label": "Participation",
        "value": 2.2,
-       "statement": "Women meaningfully take part in decisions"
+       "statement": "In my country, women meaningfully take part in decisions."
       },
       {
        "label": "Prevention",
        "value": 2.1,
-       "statement": "Women's views shape conflict prevention"
+       "statement": "In my country, women's views shape conflict prevention."
       },
       {
        "label": "Protection",
        "value": 1.9,
-       "statement": "Women are protected from violence and insecurity",
+       "statement": "In my country, women are protected from violence and insecurity.",
        "flag": "Lowest pillar"
       },
       {
        "label": "Relief & recovery",
        "value": 2.3,
-       "statement": "Women can access support after crises"
+       "statement": "In my country, women can access support after crises."
       }
      ]
     },
     {
      "name": "Tools and knowledge",
-     "ask": "“In my own work…”",
+     "ask": "About their own work",
      "rows": [
       {
        "label": "National Action Plans",
        "value": 3.1,
-       "statement": "An important tool to advance my work"
+       "statement": "National Action Plans are an important tool to advance my work."
       },
       {
        "label": "Community understanding",
        "value": 1.7,
-       "statement": "Women at community level see how WPS relates to their lives",
+       "statement": "Women at community level see how WPS relates to their lives.",
        "flag": "Lowest overall"
       },
       {
        "label": "Confidence with WPS & CEDAW",
        "value": 3.2,
-       "statement": "I use them in my daily work or advocacy"
+       "statement": "I use WPS and CEDAW in my daily work or advocacy."
       },
       {
        "label": "Measuring is difficult",
        "value": 3.8,
-       "statement": "Measuring WPS progress and impact is hard",
+       "statement": "Measuring WPS progress and impact is hard.",
        "note": "Here a higher score means more agreement that measuring is hard."
       }
      ]
     },
     {
      "name": "Climate and digital",
-     "ask": "“My skills, and the opportunity…”",
+     "ask": "About their skills, and the opportunity",
      "rows": [
       {
        "label": "Climate capacity",
        "value": 2.6,
-       "statement": "I have the training and skills to address climate change"
+       "statement": "I have the training and skills to address climate change."
       },
       {
        "label": "Digital capacity",
        "value": 2.7,
-       "statement": "I have the training and skills to use digital technology"
+       "statement": "I have the training and skills to use digital technology."
       },
       {
        "label": "Climate as opportunity",
        "value": 4,
-       "statement": "Climate can be used to progress WPS in South Asia",
+       "statement": "Climate can be used to progress WPS in South Asia.",
        "flag": "Highest overall"
       },
       {
        "label": "Digital as opportunity",
        "value": 3.9,
-       "statement": "Digital technology can be used to progress WPS in South Asia"
+       "statement": "Digital technology can be used to progress WPS in South Asia."
       }
      ]
     }
@@ -8414,7 +8603,7 @@
   {
    "t": "recs",
    "id": "n-kEclnC",
-   "longdesc": "1. **A South Asian response.** Climate and displacement cross borders. A regional platform would keep women in climate responses, protect social cohesion and let governments learn from each other.\n2. **Integrate WPS with climate, peace & security.** WPS asks who bears the risk, who holds the knowledge and who is left out, giving governments a truer picture of climate impacts.\n3. **National Action Plans with a climate focus.** Use the next NAP revisions in Bangladesh, Nepal and Sri Lanka to bring in climate, fund women's organizations and link climate and WPS ministries.\n4. **Women in decision-making.** Women must shape the policies and decisions that affect their communities. Participants rated women's participation just 2.2 out of 5.\n5. **Better data, AI and innovation.** New tools can track women's contributions to climate and peace in local languages and near real time, supporting practitioners on the ground.",
+   "longdesc": "1. **A South Asian response.** Climate and displacement cross borders. A regional platform would keep women in climate responses, protect social cohesion and let governments learn from each other.\n2. **Integrate WPS with Climate, Peace and Security.** WPS asks who bears the risk, who holds the knowledge and who is left out, giving governments a truer picture of climate impacts.\n3. **National Action Plans with a climate focus.** Use the next NAP revisions in Bangladesh, Nepal and Sri Lanka to bring in climate, fund women's organizations and link climate and WPS ministries.\n4. **Women in decision-making.** Women must shape the policies and decisions that affect their communities. Participants rated women's participation just 2.2 out of 5. That includes women with disabilities, who are too often left out of warnings, shelters and recovery.\n5. **Better data, AI and innovation.** New tools can track women's contributions to climate and peace in local languages and near real time, supporting practitioners on the ground.",
    "kicker": "Five recommendations",
    "items": [
     {
@@ -8426,7 +8615,7 @@
     {
      "n": 2,
      "icon": "media/recs/icon2.jpg",
-     "title": "Integrate WPS with climate, peace & security",
+     "title": "Integrate WPS with Climate, Peace and Security",
      "text": "WPS asks who bears the risk, who holds the knowledge and who is left out, giving governments a truer picture of climate impacts."
     },
     {
@@ -8439,7 +8628,7 @@
      "n": 4,
      "icon": "media/recs/icon4.jpg",
      "title": "Women in decision-making",
-     "text": "Women must shape the policies and decisions that affect their communities. Participants rated women's participation just 2.2 out of 5."
+     "text": "Women must shape the policies and decisions that affect their communities. Participants rated women's participation just 2.2 out of 5. That includes women with disabilities, who are too often left out of warnings, shelters and recovery."
     },
     {
      "n": 5,
@@ -8615,7 +8804,7 @@
     "series": {
      "k": "A report series through 2027",
      "h": "This is the first in a series.",
-     "p": "Through 2027 we will publish short reports that follow climate, peace and security in South Asia as it unfolds, built on the same daily evidence as these briefs. Sign up to receive each one when it comes out.",
+     "p": "Through 2027 we will publish short reports that follow Climate, Peace and Security in South Asia as it unfolds, built on the same daily evidence as these briefs. Sign up to receive each one when it comes out.",
      "endpoint": null,
      "fallback": {
       "label": "Sign up for the report series",
@@ -8627,18 +8816,14 @@
      "k": "Keep monitoring WPS",
      "h": "Follow your own countries, every day.",
      "p": "The Living Signals citations in these briefs come from a service that reads local and international news daily and turns it into dated, sourced developments you can filter by WPS and climate themes. Teams use it to keep a standing watch on the places they work, through a dashboard, email digests and an analyst assistant that cites its sources.",
-     "p2": "If your organisation wants to keep monitoring WPS and climate risk, the practical first step is a pilot on your own countries. Living Signals is a subscription service for teams; a pilot lets you test it on your own questions before deciding.",
+     "p2": "If your organisation wants to keep monitoring WPS and climate risk trends in real time, Living Signals can help your team determine practical options, whether it's a pilot, a data licence subscription, or a custom solution fine-tuned to your team's needs.",
      "button": {
-      "label": "Talk to us about a pilot",
+      "label": "Connect with Living Signals",
       "url": "https://livingsignals.io/contact"
-     },
-     "also": {
-      "label": "See how it works",
-      "url": "https://livingsignals.io/#how-it-works"
      }
     }
    },
-   "lead": "W.E.A.V.E is a sample: a few hundred stories from eight countries, drawn from what Living Signals reads every day. Here is how to use it, and how to go further.",
+   "lead": "W.E.A.V.E is a sample: around 70 stories from eight countries, many of them drawn from what Living Signals reads every day. Here is how to use it, and how to go further.",
    "steps": [
     {
      "h": "Take the evidence with you",

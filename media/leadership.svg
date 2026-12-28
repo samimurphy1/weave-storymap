@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="t d">
+  <title id="t">How women lead</title>
+  <desc id="d">Seven forms of women's leadership around a central circle: climate adaptation, first response, early warning, resilience building, relief, recovery and empowerment, political participation, and climate defence.</desc>
+  <defs>
+    <radialGradient id="bg" cx="68%" cy="50%" r="75%">
+      <stop offset="0" stop-color="#7a2a1d"/>
+      <stop offset=".55" stop-color="#4a170f"/>
+      <stop offset="1" stop-color="#260b07"/>
+    </radialGradient>
+    <pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 4.5h18M0 13.5h18" stroke="#f6dfc0" stroke-opacity=".05" stroke-width="2.4"/>
+      <path d="M4.5 0v9M13.5 9v9" stroke="#e9c46a" stroke-opacity=".06" stroke-width="2.4"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#weave)"/>
+
+  <g transform="translate(1160 492) scale(.74)" font-family="DM Sans, Arial, sans-serif">
+    <!-- threads: an outer ring and spokes, drawn as a loose weave -->
+    <circle r="330" fill="none" stroke="#e9c46a" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle r="250" fill="none" stroke="#f6dfc0" stroke-opacity=".12" stroke-width="1"/>
+    <g stroke="#e9c46a" stroke-opacity=".45" stroke-width="1.6">
+      <line x1="0" y1="-118" x2="0" y2="-292"/>
+      <line x1="92" y1="-74" x2="228" y2="-182"/>
+      <line x1="115" y1="26" x2="285" y2="65"/>
+      <line x1="51" y1="106" x2="127" y2="263"/>
+      <line x1="-51" y1="106" x2="-127" y2="263"/>
+      <line x1="-115" y1="26" x2="-285" y2="65"/>
+      <line x1="-92" y1="-74" x2="-228" y2="-182"/>
+    </g>
+
+    <!-- centre -->
+    <circle r="150" fill="#e9c46a" opacity=".22" filter="url(#glow)"/>
+    <circle r="112" fill="#fbf3ea"/>
+    <circle r="112" fill="none" stroke="#e9c46a" stroke-width="4"/>
+    <circle r="100" fill="none" stroke="#682218" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <text text-anchor="middle" y="-14" font-family="DM Serif Display, Georgia, serif" font-size="34" fill="#682218">How</text>
+    <text text-anchor="middle" y="26" font-family="DM Serif Display, Georgia, serif" font-size="34" fill="#682218">women lead</text>
+
+    <!-- seven nodes, in the order the slides follow -->
+    <g font-size="27" font-weight="600" fill="#fbf3ea" text-anchor="middle">
+      <!-- 1 adaptation: sprout -->
+      <g transform="translate(0 -330)">
+        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
+        <path d="M0 18V-4M0 -4c-2-14-14-20-24-18 0 14 10 22 24 18zM0 4c2-14 14-20 24-18 0 14-10 22-24 18z" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="-64">Climate adaptation</text>
+      </g>
+      <!-- 2 first response: cross -->
+      <g transform="translate(258 -206)">
+        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
+        <path d="M-7 -20h14v13h13v14H7v13H-7V7h-13V-7h13z" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linejoin="round"/>
+        <text y="86">First response</text>
+      </g>
+      <!-- 3 early warning: bell with waves -->
+      <g transform="translate(322 74)">
+        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
+        <path d="M-13 10V-3a13 13 0 0 1 26 0v13l5 6h-36zM-5 21a5 5 0 0 0 10 0M21 -14a20 20 0 0 1 0 22M-21 -14a20 20 0 0 0 0 22" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="86">Early warning</text>
+      </g>
+      <!-- 4 resilience building: house on a firm base -->
+      <g transform="translate(143 297)">
+        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
+        <path d="M-20 0l20-18 20 18M-14 -4v20h28V-4M-24 22h48M-4 16V6h8v10" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="86">Resilience building</text>
+      </g>
+      <!-- 5 relief, recovery & empowerment: hands holding a heart -->
+      <g transform="translate(-143 297)">
+        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
+        <path d="M0 0c-4-8-16-8-16 2 0 8 16 16 16 16S16 10 16 2C16-8 4-8 0 0zM-26 10c6 10 14 16 26 16s20-6 26-16" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="86">Relief, recovery</text>
+        <text y="118">&amp; empowerment</text>
+      </g>
+      <!-- 6 political participation: megaphone -->
+      <g transform="translate(-322 74)">
+        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
+        <path d="M-20 -6h8l22-12v36L-12 6h-8zM-12 6l4 14h8l-3-12M16 -8a10 10 0 0 1 0 16" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="86">Political</text>
+        <text y="118">participation</text>
+      </g>
+      <!-- 7 climate defence: shield with a leaf -->
+      <g transform="translate(-258 -206)">
+        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
+        <path d="M0 -24l20 7v12c0 14-9 24-20 29C-11 19-20 9-20 -5v-12zM-7 8c0-12 6-18 15-19 0 11-6 17-15 19zM-7 8l8-8" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text y="86">Climate defence</text>
+      </g>
+    </g>
+  </g>
+</svg>

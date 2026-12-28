@@ -199,6 +199,7 @@ const NEED_ICONS = {
   "fund": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v20\"/><path d=\"M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
   "recog": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M12 6l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.3l2-.3z\"/><path d=\"M8.5 14L7 22l5-3 5 3-1.5-8\"/></svg>",
   "seat": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5.5\" cy=\"7\" r=\"2\"/><circle cx=\"12\" cy=\"5\" r=\"2\"/><circle cx=\"18.5\" cy=\"7\" r=\"2\"/><path d=\"M3 13.5h18\"/><path d=\"M5 13.5V21M19 13.5V21\"/><path d=\"M3.5 12c0-1.3.9-2 2-2s2 .7 2 2M10 10.5c0-1.3.9-2.5 2-2.5s2 1.2 2 2.5M16.5 12c0-1.3.9-2 2-2s2 .7 2 2\"/></svg>",
+  "digital": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/><path d=\"M9 8.5a4.5 4.5 0 0 1 6 0\"/><path d=\"M10.6 11a2 2 0 0 1 2.8 0\"/></svg>",
   "protect": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z\"/><path d=\"M9 15c0-4 2.5-6.5 6.5-6.5 0 4-2.5 6.5-6.5 6.5z\"/><path d=\"M9 15l3-3\"/></svg>"
 };
 function needs(b) {
@@ -209,14 +210,16 @@ function needs(b) {
     const strong = li.querySelector("strong");
     const title = strong ? strong.textContent.trim() : "";
     if (strong) strong.remove();
+    const links = [...li.querySelectorAll("a")]; links.forEach(a => a.remove());
     let rest = li.textContent.replace(/^[,\s]+/, "").trim();
     rest = rest.charAt(0).toUpperCase() + rest.slice(1);
-    const key = /fund/i.test(title) ? "fund" : /recogn/i.test(title) ? "recog" : /seat|decision/i.test(title) ? "seat" : "protect";
+    const key = /fund/i.test(title) ? "fund" : /recogn/i.test(title) ? "recog" : /seat|decision/i.test(title) ? "seat" : /digital/i.test(title) ? "digital" : "protect";
     const card = el("div", "need");
     const ic = el("span", "need-icon");
     ic.innerHTML = NEED_ICONS[key];
     const body = el("div");
     body.append(el("h4", null, title.charAt(0).toUpperCase() + title.slice(1)), el("p", null, rest));
+    if (links.length) { const lm = el("p", "learn-more"); lm.append("Learn more at: "); links.forEach((a, k) => { const x = el("a", null, a.textContent); x.href = a.getAttribute("href"); if (k) lm.append(" · "); lm.append(x); }); body.append(lm); }
     card.append(ic, body);
     wrap.append(card);
   });
@@ -234,7 +237,7 @@ function ratings(b) {
   titles.append(el("h3", null, b.title), el("p", "rt-sub", b.sub));
   const side = el("div", "rt-side");
   const legend = el("div", "rt-legend no-read");
-  legend.innerHTML = '<p>Average agreement · 1 = strongly disagree · 5 = strongly agree</p><p><span class="k k-up"></span>Above midpoint (3) <span class="k k-down"></span>Below midpoint <span class="k k-you"></span><span class="you-key">Your rating</span></p>';
+  legend.innerHTML = '<div class="rt-key" aria-hidden="true"><span><b>1</b>Strongly disagree</span><span><b>2</b>Disagree</span><span><b>3</b>Neutral</span><span><b>4</b>Agree</span><span><b>5</b>Strongly agree</span></div><p><span class="k k-up"></span>Above midpoint (3) <span class="k k-down"></span>Below midpoint <span class="k k-you"></span><span class="you-key">Your rating</span></p>';
   side.append(legend);
   const lb = listenBtn(sec, "this chart"); if (lb) side.append(lb);
   head.append(badge, titles, side);
@@ -258,6 +261,8 @@ function ratings(b) {
   const rowsAll = [];
   const all = b.groups.flatMap(g => g.rows.map(r => r.value));
   const max = Math.max(...all), min = Math.min(...all);
+  const ranked = [...all].sort((a, c) => c - a);
+  const word = v => v < 1.5 ? "Strongly disagree" : v < 2.5 ? "Disagree" : v < 3.5 ? "Neutral" : v < 4.5 ? "Agree" : "Strongly agree";
   b.groups.forEach((g, gi) => {
     const ge = el("div", "rt-group");
     ge.dataset.g = String(gi + 1);
@@ -273,15 +278,17 @@ function ratings(b) {
       const top = el("div", "rt-top");
       const icon = el("span", "rt-icon");
       icon.innerHTML = RT_ICONS[r.label] || "";
-      const num = el("span", "rt-num", r.value.toFixed(1));
+      const num = el("span", "rt-num");
+      num.append(el("b", null, r.value.toFixed(1)), el("small", null, "/ 5"), el("em", null, word(r.value)));
       num.setAttribute("aria-label", "participants' average " + r.value.toFixed(1) + " out of 5");
       top.append(icon, num);
       const lab = el("div", "rt-label");
       lab.dataset.tip = "Participants' average: " + r.value.toFixed(1) + " out of 5 (" + (r.value > 3 ? "above" : r.value < 3 ? "below" : "at") + " the midpoint)" + (r.note ? ". " + r.note : "");
       lab.tabIndex = 0;
-      const name = el("strong", null, r.label);
-      if (r.flag) name.append(" ", el("span", "rt-flag", r.flag));
-      lab.append(name, el("span", "rt-statement", r.statement));
+      const name = el("span", "rt-kick", r.label);
+      name.append(el("span", "rt-rank", "Ranked " + (ranked.indexOf(r.value) + 1) + " of " + all.length));
+      if (r.flag) name.append(el("span", "rt-flag", r.flag));
+      lab.append(name, el("strong", "rt-statement", "\u201c" + r.statement + "\u201d"));
       if (r.note) lab.append(el("span", "rt-note", r.note));
       const track = el("div", "rt-track");
       const bar = el("div", "rt-bar");
@@ -291,7 +298,7 @@ function ratings(b) {
       track.append(el("span", "rt-mid"), bar, youMark);
       const scale = el("div", "rt-scale no-read");
       scale.setAttribute("aria-hidden", "true");
-      for (let i = 1; i <= 5; i++) scale.append(el("span", null, String(i)));
+      for (let i = 1; i <= 5; i++) scale.append(el("span", null, i === 1 ? "1 Strongly disagree" : i === 5 ? "5 Strongly agree" : String(i)));
       const yourRow = el("div", "rt-yourrow");
       yourRow.hidden = true;
       const grp = b.id + "-you-" + r.label.toLowerCase().replace(/[^a-z]+/g, "-");
@@ -319,7 +326,7 @@ function ratings(b) {
         if (v != null) { youMark.style.left = pct(v) + "%"; out.textContent = (v > r.value ? "Higher than participants" : v < r.value ? "Lower than participants" : "Same as participants") + " (" + r.value.toFixed(1) + ")"; }
         else out.textContent = "1 = strongly disagree, 5 = strongly agree";
       };
-      li.append(top, lab, track, yourRow);
+      li.append(lab, top, track, scale, yourRow);
       ul.append(li);
       rowsAll.push({ r, update, yourRow });
       update();
@@ -608,6 +615,8 @@ function makeMap(container, opts = {}) {
     cooperativeGestures: opts.cooperative !== false, dragRotate: false, pitchWithRotate: false
   });
   map.touchZoomRotate.disableRotation();
+  // Scrolling over a map, with or without Ctrl, scrolls the story; the + and - buttons zoom.
+  map.scrollZoom.disable();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   // MapLibre opens the compact attribution on wide maps; keep the credit behind its "i" until clicked.
   const closeAttrib = () => container.querySelectorAll(".maplibregl-ctrl-attrib.maplibregl-compact-show").forEach(n => { n.classList.remove("maplibregl-compact-show"); n.removeAttribute("open"); });
@@ -616,13 +625,13 @@ function makeMap(container, opts = {}) {
 }
 
 const VIEWS = {
-  "n-7AfBfe": ["c-line"],
-  "n-ldwUv7": ["c-fill", "c-line"],
-  "n-wJkPqp": ["eco", "mask", "c-thin"],
+  "n-7AfBfe": ["c-fill", "c-line"],
+  "n-ldwUv7": ["c-fill", "c-line", "c-weave", "r-edge", "r-stitch"],
+  "n-wJkPqp": ["eco", "mask"],
   "n-ip3Q5o": ["mask", "rivers", "c-thin"],
   "n-ANV78X": ["heat", "mask", "c-thin"]
 };
-const ALL_LAYERS = ["heat", "eco", "c-fill", "mask", "rivers", "c-line", "c-thin"];
+const ALL_LAYERS = ["heat", "eco", "c-fill", "c-weave", "mask", "rivers", "c-line", "c-thin", "r-edge", "r-stitch"];
 
 async function addThematic(map) {
   const [countries, mask, rivers] = await Promise.all(["data/countries.geojson", "data/mask.geojson", "data/rivers.geojson"].map(loadJSON));
@@ -640,6 +649,25 @@ async function addThematic(map) {
   map.addLayer({ id: "rivers", type: "line", source: "rivers", layout: { visibility: "none", "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#57b6ff", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.6, 7, 1.8] } });
   map.addLayer({ id: "c-line", type: "line", source: "countries", layout: hidden, paint: { "line-color": "#d5b58c", "line-width": 1.6 } });
   map.addLayer({ id: "c-thin", type: "line", source: "countries", layout: hidden, paint: { "line-color": "#f3e3cf", "line-width": 0.8 } });
+  if (!map.getSource("region")) map.addSource("region", { type: "geojson", data: "data/region-outline.geojson" });
+  if (!map.hasImage("weave")) map.addImage("weave", weavePattern(), { pixelRatio: 2 });
+  map.addLayer({ id: "c-weave", type: "fill", source: "countries", layout: hidden, paint: { "fill-pattern": "weave", "fill-opacity": 0, "fill-opacity-transition": { duration: 1400, delay: 500 } } }, "mask");
+  map.addLayer({ id: "r-edge", type: "line", source: "region", layout: { visibility: "none", "line-join": "round" }, paint: { "line-color": "#e9c46a", "line-width": 5, "line-opacity": 0, "line-opacity-transition": { duration: 1200, delay: 700 } } });
+  map.addLayer({ id: "r-stitch", type: "line", source: "region", layout: { visibility: "none", "line-cap": "round" }, paint: { "line-color": "#fbf3ea", "line-width": 1.6, "line-dasharray": [1.2, 2.4], "line-opacity": 0, "line-opacity-transition": { duration: 1200, delay: 900 } } });
+  map.setPaintProperty("c-line", "line-opacity-transition", { duration: 1600, delay: 150 });
+}
+
+// A small tile of crossing warp and weft threads, tinted to sit on the red fill.
+function weavePattern() {
+  // twill: fine threads crossing on the diagonal, each passing over two and under two
+  const n = 16, c = document.createElement("canvas"); c.width = c.height = n;
+  const g = c.getContext("2d");
+  g.lineCap = "round"; g.lineWidth = 1.1;
+  for (let k = -n; k < 2 * n; k += 4) {
+    g.strokeStyle = "rgba(251,232,205,.38)"; g.beginPath(); g.moveTo(k, 0); g.lineTo(k + n, n); g.stroke();
+    g.strokeStyle = "rgba(233,196,106,.30)"; g.beginPath(); g.moveTo(k + n, 0); g.lineTo(k, n); g.stroke();
+  }
+  return g.getImageData(0, 0, n, n);
 }
 
 const BIOMES = [["Deserts & Xeric Shrublands","#CC6767"],["Temperate Grasslands, Savannas & Shrublands","#FEFF73"],["Tropical & Subtropical Moist Broadleaf Forests","#38A700"],["Tropical & Subtropical Dry Broadleaf Forests","#CCCD65"],["Montane Grasslands & Shrublands","#D6C39D"],["Temperate Conifer Forests","#458970"],["Temperate Broadleaf & Mixed Forests","#00734C"],["Tropical & Subtropical Coniferous Forests","#88CE66"],["Mangroves","#FE01C4"],["Flooded Grasslands & Savannas","#BEE7FF"],["Tropical & Subtropical Grasslands, Savannas & Shrublands","#FEAA01"]];
@@ -671,6 +699,15 @@ function viewMap(item, story) {
       map.resize();
       const on = VIEWS[id] || ["c-line"];
       for (const l of ALL_LAYERS) map.setLayoutProperty(l, "visibility", on.includes(l) ? "visible" : "none");
+      // Borders dissolve into one woven region on the second stop, and come back when the reader returns.
+      const united = id === "n-ldwUv7";
+      map.setPaintProperty("c-line", "line-opacity", united ? 0 : 1);
+      map.setPaintProperty("c-weave", "fill-opacity", united ? 0.7 : 0);
+      // adjacent country fills leave faint seams along shared borders when antialiased; the gold edge covers the outer rim
+      map.setPaintProperty("c-fill", "fill-antialias", !united);
+      map.setPaintProperty("c-weave", "fill-antialias", !united);
+      map.setPaintProperty("r-edge", "line-opacity", united ? 1 : 0);
+      map.setPaintProperty("r-stitch", "line-opacity", united ? 0.9 : 0);
       note.replaceChildren();
       const sub = story.maps && story.maps[id];
       const label = (sub && sub.label) || media.label;
@@ -756,9 +793,19 @@ function slideMedia(m, item, story) {
   }
   if (m.t === "video") {
     const v = videoEl(m, true);
-    if (m.fit) { v.style.objectFit = m.fit; item.classList.add("sc-fill"); }
+    if (m.fit === "whole") {
+      // Burned-in captions run edge to edge, so the clip is shown whole over a blurred, muted copy of itself.
+      const back = el("video", "sc-blur"); back.src = m.src; back.muted = true; back.loop = true; back.playsInline = true; back.setAttribute("aria-hidden", "true"); back.tabIndex = -1;
+      item.classList.add("sc-whole"); item.append(back);
+      v.addEventListener("play", () => { back.currentTime = v.currentTime; back.play().catch(() => {}); });
+      v.addEventListener("pause", () => back.pause());
+      v.addEventListener("seeked", () => { back.currentTime = v.currentTime; });
+    } else if (m.fit) { v.style.objectFit = m.fit; item.classList.add("sc-fill"); }
     item.append(v, soundChip(v));
-    return { enter: () => { if (!reduceMotion) v.play().catch(() => {}); }, leave: () => v.pause() };
+    v.addEventListener("pause", () => { if (v._leaving) v._leaving = false; else if (!v.ended) v._userPaused = true; });
+    v.addEventListener("play", () => { v._userPaused = false; });
+    // Muted, looped and with its own pause control, so it starts on arrival whatever the motion setting.
+    return { enter: () => { if (!v._userPaused) v.play().catch(() => {}); }, leave: () => { v._leaving = true; v.pause(); } };
   }
   if (m.t === "swipe") { swipe(item, m); return {}; }
   if (m.t === "pointmap") return pointMap(item, m);
@@ -827,7 +874,7 @@ function sidecar(b, story) {
       for (const p of c.querySelectorAll(":scope > p.t-p")) { const b = p.querySelector("strong,b"); if (b && b.textContent.trim() === p.textContent.trim()) p.classList.add("t-lead"); }
       const m = s.media;
       if (m && (m.t === "video" || m.t === "audio") && m.transcript) c.append(details("Transcript: " + (m.label || "video"), m.transcript, "transcript"));
-      if (m && m.t === "image" && m.longdesc) c.append(details("Text in this graphic", m.longdesc.replace(/\*\*/g, ""), "longdesc"));
+      if (m && m.t === "image" && m.longdesc) { const r = el("div", "sl-photonote"); r.append(infoTip(document.createTextNode(m.longdesc.replace(/\*\*/g, "")), "Text in this graphic"), el("span", "sl-pn-l", "Text in this graphic")); c.append(r); }
     }
   }));
   if (items[0]) items[0].item.classList.add("on");
@@ -1399,7 +1446,9 @@ function render(story) {
     else if (b.t === "beyond") block(beyondMap(b));
     else if (b.t === "recs") block(recsTiles(b));
     else if (b.t === "naptimeline") block(napTimeline(b));
-    else if (b.t === "tour") block(b.subtype && b.subtype.startsWith("explorer") ? explorer(b) : guidedTour(b));
+    else if (b.t === "compound") block(compoundBox(b));
+    else if (b.t === "highlight") block(highlightBox(b));
+    else if (b.t === "tour") block(b.subtype && b.subtype.startsWith("explorer") ? explorerGrid(b) : guidedTour(b));
   }
   const end = el("aside", "band journey-end");
   end.id = "journey-end";
@@ -2024,9 +2073,9 @@ function countryTour(b, story) {
     return { center: [toLng(X - dx / ppm), toLat(Y + dy / ppm)], zoom: z, padding: { left: 0, top: 0, right: 0, bottom: 0 } };
   }
   let lensFlying = false;
-  function lensAlign() {
+  function lensAlign(at) {
     if (!mapReady || !lens || active !== 0 || lensFlying) return;
-    const v = lens.querySelector("video"), c = lensCam(v ? v.currentTime : 0);
+    const v = lens.querySelector("video"), c = lensCam(at != null ? at : v ? v.currentTime : 0);
     if (c) map.jumpTo(c);
   }
   function lensFly() {
@@ -2074,14 +2123,23 @@ function countryTour(b, story) {
       const fr = el("div", "cbc-lens-frame"); fr.append(clipPlayer(c));
       lens.append(fr, el("span", "cbc-lens-handle"));
       tourBox.append(pin, lens);
-      ov.append(el("p", "cbc-lens-lead", "Watch the 45-second overview in the magnifier on the map, then scroll to follow the tour."));
+      ov.append(el("p", "cbc-lens-lead", "Watch the one-minute overview in the magnifier on the map, then scroll to follow the tour."));
       const more = el("details", "cbc-vidmore");
       more.append(el("summary", null, "Read the text and sources"));
       if (c.profile) profile(c, more);
       more.addEventListener("toggle", () => { if (more.open) lens.querySelector("video").pause(); });
       ov.append(more);
       const lv = lens.querySelector("video");
-      lv.addEventListener("play", () => requestAnimationFrame(lensLoop));
+      // Slower than recorded so each caption can be read without pausing; alignment follows the clip's own media time.
+      lv.defaultPlaybackRate = lv.playbackRate = 0.7;
+      lv.addEventListener("loadedmetadata", () => { lv.playbackRate = 0.7; });
+      // Align on each presented clip frame, using that frame's own time, so map and clip never drift a frame apart.
+      lv.addEventListener("play", () => {
+        if (!lv.requestVideoFrameCallback) { requestAnimationFrame(lensLoop); return; }
+        const step = (now, md) => { if (lv.paused) return; lensAlign(md.mediaTime); lv.requestVideoFrameCallback(step); };
+        lv.requestVideoFrameCallback(step);
+      });
+      for (const ev of ["seeked", "timeupdate", "pause", "loadeddata"]) lv.addEventListener(ev, () => { if (lv.paused) lensAlign(); });
       for (const ev of ["seeked", "timeupdate", "pause"]) lv.addEventListener(ev, lensAlign);
       requestAnimationFrame(placeLens);
     } else if (c.video) {
@@ -2143,7 +2201,8 @@ function secLens(b) {
   const NS = "http://www.w3.org/2000/svg";
   const sec = el("section", "seclens"); sec.id = b.id;
   const head = el("div", "sl-head");
-  head.append(el("p", "sl-kicker", b.kicker), el("h3", "sl-title", b.title));
+  if (b.kicker) head.append(el("p", "sl-kicker", b.kicker));
+  head.append(el("h3", "sl-title", b.title));
   if (b.lead) head.append(el("p", "sl-lead", b.lead));
   const tl = el("div", "sl-tl"); tl.setAttribute("role", "tablist"); tl.setAttribute("aria-label", "How thinking about security changed");
   const track = el("div", "sl-track"); track.append(el("span", "sl-track-fill"));
@@ -2204,7 +2263,8 @@ function secLens(b) {
   const defs = el("div", "sl-defs");
   const dh = el("div", "sl-defs-h"); dh.append(el("p", "sl-defs-k", b.defsLabel || "How the meaning of security changed"), el("p", "sl-how", b.how));
   defs.append(dh, tl, note);
-  sec.append(head, defs, take, tog, body, el("p", "sl-photonote", b.photoNote));
+  const pn = el("div", "sl-photonote"); pn.append(infoTip(document.createTextNode(b.photoNote), "About the photos"), el("span", "sl-pn-l", "About the photos"));
+  sec.append(head, take, defs, tog, body, pn);
 
   let step = b.start ?? b.steps.length - 1, facet = b.facets[0].key, multi = true;
   function setStep(i) {
@@ -2234,10 +2294,10 @@ function secLens(b) {
     }
     const fc = b.facets.find(x => x.key === facet);
     const fig = el("figure", "sl-p-fig"); const im = el("img"); im.src = fc.img; im.alt = fc.caption; fig.append(im);
-    const cap = el("figcaption"); cap.append(fc.caption + " Photo: " + fc.credit + ". ");
+    const cap = el("span"); cap.append(fc.caption + " Photo: " + fc.credit + ". ");
     const src = el("a", null, "View on Flickr"); src.href = fc.link; src.target = "_blank"; src.rel = "noopener noreferrer";
     const lic = el("a", null, fc.lic.name); lic.href = fc.lic.url; lic.target = "_blank"; lic.rel = "noopener noreferrer";
-    cap.append(src, " \u00b7 ", lic); fig.append(cap);
+    cap.append(src, " \u00b7 ", lic); fig.append(infoTip(cap, "Photo credit"));
     panel.append(el("p", "sl-p-k", "Security means\u2026"), el("h4", "sl-p-h", fc.label), el("p", "sl-p-means", fc.means));
     if (multi) { const c = el("p", "sl-p-climate"); c.append(el("span", "sl-p-cx", "\u00d7 Climate"), document.createTextNode(fc.climate)); panel.append(c); }
     if (!early && fc.pillars && fc.pillars.length && b.pillars) {
@@ -2384,7 +2444,17 @@ function timeMap(item, m) {
   const back = el("button", "tm-back", "\u2190 Back to the whole timeline"); back.type = "button";
   back.addEventListener("click", () => { go(-1); for (const r of document.querySelectorAll('.tl-row[data-map="' + m.id + '"]')) r.classList.remove("on"); });
   item.append(box, rail, credit, back);
-  let map = null, ready = false, want = -1, mks = [], heads = [];
+  let map = null, ready = false, want = -1, mks = [], heads = [], pop = null;
+  const rows = () => [...document.querySelectorAll('.tl-row[data-map="' + m.id + '"]')];
+  // The same picture and text as the card's row, opened beside the point once the map arrives.
+  const showPop = k => {
+    if (pop) { pop.remove(); pop = null; }
+    const r = rows()[k], bd = r && r.querySelector(".tl-bd"); if (!bd || want !== k) return;
+    const box = el("div", "tm-pop-in"); box.append(el("p", "tm-pop-yr", m.steps[k].year + " \u00b7 " + m.steps[k].place), ...[...bd.children].map(n => n.cloneNode(true)));
+    pop = new maplibregl.Popup({ offset: 22, maxWidth: "300px", className: "tm-pop", anchor: "left", closeButton: true, focusAfterOpen: false })
+      .setLngLat([m.steps[k].lng, m.steps[k].lat]).setDOMContent(box).addTo(map);
+  };
+  const openStep = i => { const was = want === i; rows().forEach((r, j) => r.classList.toggle("on", !was && j === i)); go(was ? -1 : i); };
   TM_CTL[m.id] = { go: k => go(k) };
   const go = k => {
     want = k;
@@ -2395,6 +2465,8 @@ function timeMap(item, m) {
     if (!ready) return;
     mks.forEach((mk, i) => mk.classList.toggle("on", i === k));
     const pad = innerWidth > 760 ? { left: 470, top: 70, right: 40, bottom: 40 } : { top: 60, bottom: 30, left: 20, right: 20 };
+    if (pop) { pop.remove(); pop = null; }
+    if (k >= 0) map.once("moveend", () => showPop(k));
     if (k < 0) {
       const bb = new maplibregl.LngLatBounds(); m.steps.forEach(s => bb.extend([s.lng, s.lat]));
       map.fitBounds(bb, { padding: pad, maxZoom: 6.2, duration: reduceMotion ? 0 : 2200 });
@@ -2431,7 +2503,9 @@ function timeMap(item, m) {
         map.on("move", aim); aim();
       }
       mks = m.steps.map((s, i) => {
-        const mk = el("span", "marker tm-mk", s.year);
+        const mk = el("button", "marker tm-mk", s.year); mk.type = "button";
+        mk.setAttribute("aria-label", s.year + ", " + s.place + ": show on the map");
+        mk.addEventListener("click", e => { e.stopPropagation(); openStep(i); });
         new maplibregl.Marker({ element: mk, offset: s.off || [0, 0] }).setLngLat([s.lng, s.lat]).addTo(map);
         return mk;
       });
@@ -2555,8 +2629,8 @@ function briefShelf(b) {
     s2.append(el("p", "bs-cta-k", c.monitor.k), el("h4", null, c.monitor.h), el("p", null, c.monitor.p), el("p", null, c.monitor.p2));
     const act = el("div", "bs-cta-act");
     const a1 = el("a", "bs-btn", c.monitor.button.label); a1.href = c.monitor.button.url; a1.target = "_blank"; a1.rel = "noopener";
-    const a2 = el("a", "bs-link", c.monitor.also.label + " \u2192"); a2.href = c.monitor.also.url; a2.target = "_blank"; a2.rel = "noopener";
-    act.append(a1, a2); s2.append(act);
+    
+    act.append(a1); s2.append(act);
     cta.append(s1, s2);
     sec.append(cta);
   }
@@ -2633,8 +2707,8 @@ function beyondMap(b) {
   pm.append(el("p", "bs-cta-k", c.monitor.k), el("h4", null, c.monitor.h), el("p", null, c.monitor.p2));
   const act = el("div", "bs-cta-act");
   const a1 = el("a", "bs-btn", c.monitor.button.label); a1.href = c.monitor.button.url; a1.target = "_blank"; a1.rel = "noopener";
-  const a2 = el("a", "bs-link", c.monitor.also.label + " \u2192"); a2.href = c.monitor.also.url; a2.target = "_blank"; a2.rel = "noopener";
-  act.append(a1, a2); pm.append(act);
+  
+  act.append(a1); pm.append(act);
   const ps = el("div", "bs-cta-c series");
   ps.append(el("p", "bs-cta-k", c.series.k), el("h4", null, c.series.h), el("p", null, c.series.p));
   const sa = el("a", "bs-btn ghost", c.series.fallback.label); sa.href = c.series.fallback.url; sa.target = "_blank"; sa.rel = "noopener";
@@ -2644,4 +2718,125 @@ function beyondMap(b) {
   return sec;
 }
 
+
+
+// A small "i" that shows its note on hover or keyboard focus, and pins it open on click or tap.
+function infoTip(content, label) {
+  const w = el("span", "itip");
+  const bt = el("button", "itip-b", "i"); bt.type = "button"; bt.setAttribute("aria-label", label); bt.setAttribute("aria-expanded", "false");
+  const box = el("span", "itip-box"); box.setAttribute("role", "note"); box.append(content);
+  bt.addEventListener("click", e => { e.stopPropagation(); const on = !w.classList.contains("open"); document.querySelectorAll(".itip.open").forEach(x => { x.classList.remove("open"); x.querySelector(".itip-b").setAttribute("aria-expanded", "false"); }); w.classList.toggle("open", on); bt.setAttribute("aria-expanded", String(on)); });
+  if (!infoTip.bound) { infoTip.bound = true; document.addEventListener("click", e => { if (!e.target.closest(".itip")) document.querySelectorAll(".itip.open").forEach(x => { x.classList.remove("open"); x.querySelector(".itip-b").setAttribute("aria-expanded", "false"); }); }); document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".itip.open").forEach(x => x.classList.remove("open")); }); }
+  w.append(bt, box);
+  return w;
+}
+
+
+
+function explorerGrid(b) {
+  const sec = el("section", "explorer ex-grid"); sec.id = b.id;
+  if (b.label) sec.append(el("h2", "t-h3", b.label));
+  sec.append(el("p", "exg-how", "Choose a story below or a point on the map to read it on the map."));
+  const mapBox = el("div", "map-box exg-map"), box = el("div", "map"); mapBox.append(box);
+  const grid = el("ol", "exg-tiles"); grid.setAttribute("aria-label", b.places.length + " stories");
+  sec.append(mapBox, grid);
+  let map = null, mks = [], pop = null, want = -1;
+  const firstImg = p => ((p.media && p.media.items) || [p.media]).find(m => m && m.t === "image");
+  const story = (p, i) => {
+    const { what, where } = splitTitle(p.title ? p.title.html : "");
+    const box = el("div", "exg-pop-in");
+    const im = firstImg(p);
+    if (im) { const fig = el("figure", "exg-pop-fig"); const img = el("img"); img.src = im.src; img.alt = decode(im.alt || ""); fig.append(img);
+      if (im.attribution || im.caption) fig.append(el("figcaption", null, decode((im.caption ? im.caption + " " : "") + (im.attribution ? "Photo: " + im.attribution : "")).replace(/<[^>]+>/g, "").trim()));
+      box.append(fig); }
+    const hd = el("div", "exg-pop-hd"); hd.append(el("span", "badge", String(p.n)), el("h3", null, what)); box.append(hd);
+    if (where) box.append(el("p", "exg-pop-where", where));
+    const pills = pillarPills(p.pillar); if (pills) box.append(pills);
+    for (const x of p.blocks || []) { const n = inline(x); if (n) box.append(n); }
+    return box;
+  };
+  const open = (i, fromTile) => {
+    want = i;
+    tiles.forEach((t, j) => { t.classList.toggle("on", j === i); t.querySelector("button").setAttribute("aria-pressed", String(j === i)); });
+    mks.forEach((m, j) => m.classList.toggle("on", j === i));
+    if (fromTile) mapBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    if (!map) return;
+    if (pop) { pop.remove(); pop = null; }
+    const p = b.places[i];
+    map.once("moveend", () => {
+      if (want !== i) return;
+      pop = new maplibregl.Popup({ offset: 20, maxWidth: "360px", className: "exg-pop", anchor: "bottom", focusAfterOpen: false }).setLngLat([p.lng, p.lat]).setDOMContent(story(p, i)).addTo(map);
+      // Source links inside the popup get the same citation style and Living Signals tips as the rest of the story.
+      document.dispatchEvent(new CustomEvent("weave:cite", { detail: pop.getElement() }));
+      pop.on("close", () => { if (want === i) { want = -1; tiles[i].classList.remove("on"); mks.forEach(m => m.classList.remove("on")); } });
+    });
+    map.flyTo({ center: [p.lng, p.lat], zoom: Math.min(p.zoom ?? 6, 6), offset: [0, Math.round(box.clientHeight * 0.38)], duration: reduceMotion ? 0 : 1400, essential: true });
+  };
+  const tiles = b.places.map((p, i) => {
+    const { what, where } = splitTitle(p.title ? p.title.html : "");
+    const li = el("li", "exg-tile"), bt = el("button", "exg-btn"); bt.type = "button"; bt.setAttribute("aria-pressed", "false");
+    const im = firstImg(p), ph = el("span", "exg-ph");
+    if (im) { const img = el("img"); img.src = im.src; img.alt = ""; img.loading = "lazy"; ph.append(img); }
+    ph.append(el("span", "badge", String(p.n)));
+    const tx = el("span", "exg-tx"); tx.append(el("span", "exg-what", what), el("span", "exg-where", where));
+    bt.append(ph, tx); bt.addEventListener("click", () => open(i, true));
+    li.append(bt); grid.append(li); return li;
+  });
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting) || map) return;
+    map = makeMap(box);
+    map.on("load", () => {
+      map.addSource("countries", { type: "geojson", data: "data/countries.geojson" });
+      map.addLayer({ id: "c-line", type: "line", source: "countries", paint: { "line-color": "#d5b58c", "line-width": 1.2 } });
+      mks = markers(map, b.places, i => open(i, false));
+      if (want >= 0) open(want, false);
+    });
+  }, { rootMargin: "300px" });
+  io.observe(mapBox);
+  return sec;
+}
+
+
+
+function compoundBox(b) {
+  const sec = el("section", "dxbox"); sec.id = b.id;
+  const hd = el("div", "dx-head");
+  const words = el("div", "dx-words");
+  words.append(el("p", "dx-k", b.kicker), el("h3", "dx-h", b.title), el("p", "dx-lead", b.lead));
+  hd.append(words);
+  if (b.img) { const fig = el("figure", "dx-fig"); const im = el("img"); im.src = b.img.src; im.alt = b.img.alt; im.loading = "lazy"; const cap = el("figcaption", null, b.img.caption + " "); const a = el("a", "credit", "Photo: " + b.img.credit); a.href = b.img.url; cap.append(a); fig.append(im, cap); hd.append(fig); }
+  const row = el("ol", "dx-layers");
+  b.layers.forEach((l, i) => {
+    const li = el("li", "dx-layer"); li.style.setProperty("--i", i);
+    const top = el("div", "dx-top"); top.append(el("span", "dx-n", String(i + 1)), el("h4", null, l.h)); li.append(top);
+    for (const it of l.items) {
+      const item = el("div", "dx-item"); if (it.where) item.append(el("p", "dx-where", it.where)); item.append(el("p", "dx-t", it.text)); li.append(item);
+      const src = el("p", "dx-src"); const a = el("a", null, new URL(it.url).hostname.replace(/^www\./, "")); a.href = it.url; src.append(a); item.append(src);
+    }
+    row.append(li);
+  });
+  sec.append(hd, row, el("p", "dx-close", b.close));
+  const lb = listenBtn(sec, "this box"); if (lb) hd.prepend(lb);
+  return sec;
+}
+
+
+function highlightBox(b) {
+  const sec = el("section", "hlbox"); sec.id = b.id;
+  const fig = el("figure", "hl-fig"); const im = el("img"); im.src = b.img.src; im.alt = b.img.alt; im.loading = "lazy";
+  fig.append(im, el("figcaption", null, b.img.caption + " Photo: " + b.img.credit));
+  const hd = el("div", "hl-head"); hd.append(el("p", "hl-k", b.kicker), el("h3", "hl-h", b.title), el("p", "hl-lead", b.lead));
+  const lb = listenBtn(sec, "this highlight"); if (lb) hd.prepend(lb);
+  const st = el("ul", "hl-stats");
+  for (const [n, t] of b.stats) { const li = el("li"); li.append(el("b", null, n), el("span", null, t)); st.append(li); }
+  const pts = el("div", "hl-points");
+  b.points.forEach(([h, t], i) => { const d = el("div", "hl-pt"); d.append(el("span", "hl-pn", String(i + 1)), el("h4", null, h), el("p", null, t)); pts.append(d); });
+  const q = el("blockquote", "hl-q"); q.append(el("p", null, "\u201c" + b.quote[0] + "\u201d"), el("cite", null, b.quote[1]));
+  const gap = el("p", "hl-gap", b.gap);
+  const src = el("p", "learn-more"); src.append("Learn more at: "); const a = el("a", null, b.source.label); a.href = b.source.url; src.append(a);
+  const body = el("div", "hl-body"); body.append(hd, st, pts);
+  const side = el("div", "hl-foot"); side.append(q, gap, src);
+  sec.append(fig, body, side);
+  return sec;
+}
 }

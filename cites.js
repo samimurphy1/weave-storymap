@@ -12,7 +12,7 @@ const closeTip = () => { if (tipOpen) { tipOpen.hidden = true; tipOpen.previousE
 document.addEventListener("click", e => { if (tipOpen && !e.target.closest(".ls-wrap")) closeTip(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeTip(); });
 
-function lsTip(info) {
+function lsTip(info, link) {
   const wrap = el("span", "ls-wrap");
   const b = el("button", "ls-flag");
   b.type = "button";
@@ -24,9 +24,10 @@ function lsTip(info) {
   tip.append(el("strong", null, info.match === "article" ? "This report is in the Living Signals database" : "This outlet is monitored by Living Signals"));
   const dl = el("span", "ls-rows");
   const row = (k, v) => { if (!v) return; const r = el("span", "ls-row"); r.append(el("b", null, k), el("span", null, v)); dl.append(r); };
-  row("Outlet", info.outlet);
+  if (link) { const r = el("span", "ls-row"); r.append(el("b", null, "Outlet"), link); dl.append(r); } else row("Outlet", info.outlet);
   row("Based in", info.based);
-  row("Language", info.language);
+  row("First published in", info.firstLang);
+  row("Outlet languages", info.language);
   row("Owner", info.owner);
   row("Published", info.published);
   row("How we found it", info.gathered);
@@ -42,9 +43,9 @@ function lsTip(info) {
   return wrap;
 }
 
-function decorate(sources) {
+function decorate(sources, root) {
   const byUrl = new Map(Object.entries(sources || {}).map(([u, v]) => [norm(u), v]));
-  const story = document.getElementById("story");
+  const story = root || document.getElementById("story");
   if (!story) return;
   for (const a of story.querySelectorAll("a[href^='http']")) {
     if (a.closest(SKIP) || a.classList.contains("cite") || a.querySelector("img")) continue;
@@ -56,7 +57,8 @@ function decorate(sources) {
     a.title = "Open the source in a new tab";
     const info = byUrl.get(norm(a.href));
     // One tag per story: on its source line, not on the photo credit that repeats the same link.
-    if (info && !a.closest(".credit")) a.after(lsTip(info));
+    // On a source line the outlet moves into the tip, so the line reads just "Living Signals".
+    if (info && !a.closest(".credit")) { const w = lsTip(info, a.cloneNode(true)); a.replaceWith(w); }
   }
   // A paragraph that holds nothing but links is a source line: label it so it reads as a citation, not as story text.
   for (const p of story.querySelectorAll("p, .media-note > div")) {
@@ -70,7 +72,30 @@ function decorate(sources) {
   }
 }
 
+// Chapter 3's map tour: photo credits read as plain text in the caption, and every link on a slide gathers into one
+// "Learn more at:" line at its foot.
+function learnMore() {
+  for (const card of document.querySelectorAll("#n-fqixZc .card")) {
+    if (card.querySelector(".learn-more")) continue;
+    const seen = new Set(), items = [];
+    const take = n => { const k = n.matches("a") ? n.href : n.querySelector(".ls-flag") ? "ls:" + items.length : n.textContent; if (!seen.has(k)) { seen.add(k); items.push(n); } };
+    for (const cr of card.querySelectorAll("figcaption .credit")) {
+      for (const a of cr.querySelectorAll("a.cite")) { take(a.cloneNode(true)); a.replaceWith(document.createTextNode(a.childNodes[0] ? a.childNodes[0].textContent : a.textContent)); }
+      if (cr.textContent.trim() && !/^Photo/.test(cr.textContent.trim())) cr.prepend("Photo: ");
+    }
+    for (const p of card.querySelectorAll("p.src-line")) { for (const n of p.querySelectorAll(":scope > a.cite, :scope > .ls-wrap")) take(n); p.remove(); }
+    if (!items.length) continue;
+    const line = el("p", "learn-more"); line.append(el("span", "lm-k", "Learn more at:"));
+    items.forEach((n, i) => { if (i) line.append(el("span", "lm-sep", "\u00b7")); line.append(n); });
+    card.append(line);
+  }
+}
+
+// Content added later (a map popup) asks for the same treatment, scoped to itself.
+document.addEventListener("weave:cite", e => {
+  fetch("sources.json").then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(s => decorate(s, e.detail));
+});
 document.addEventListener("weave:rendered", () => {
-  fetch("sources.json").then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(decorate);
+  fetch("sources.json").then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(s => { decorate(s); learnMore(); });
 });
 })();

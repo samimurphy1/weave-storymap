@@ -7,7 +7,8 @@
   "owner": "Mongabay.org, an independent US nonprofit",
   "published": "24 Sept 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Nepal. Its factual claims were extracted, dated and mapped on 26 Sept 2026.",
-  "note": "International environmental outlet that works with local journalists."
+  "note": "International environmental outlet that works with local journalists.",
+  "firstLang": "English"
  },
  "https://theclimatewatch.com/coastal-women-in-shyamnagar-turn-hardship-into-a-force-for-resilience/": {
   "match": "article",
@@ -17,7 +18,8 @@
   "owner": "Not confirmed. Founded by Bangladeshi environmental journalist Shamsuddin Illius",
   "published": "22 Sept 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 23 Sept 2026.",
-  "note": "Local climate desk reporting from the coast: the kind of source international coverage seldom reaches."
+  "note": "Local climate desk reporting from the coast: the kind of source international coverage seldom reaches.",
+  "firstLang": "English"
  },
  "https://africaneyereport.com/when-baigas-roads-in-india-closed-during-covid-19-permagardens-started-growing/": {
   "match": "article",
@@ -27,7 +29,8 @@
   "owner": "Not confirmed",
   "published": "10 Sept 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 11 Sept 2026.",
-  "note": "An Africa-focused site that ran this India story; Ghana Business News carried it too."
+  "note": "An Africa-focused site that ran this India story; Ghana Business News carried it too.",
+  "firstLang": "English"
  },
  "https://swn.af/women-in-jowzjan-strive-to-adapt-to-climate-change/": {
   "match": "article",
@@ -37,7 +40,8 @@
   "owner": "Independent Afghan radio network, founded with support from the media NGO Internews",
   "published": "7 Sept 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 8 Sept 2026.",
-  "note": "Local-language reporting from northern Afghanistan, where few international outlets report."
+  "note": "Local-language reporting from northern Afghanistan, where few international outlets report.",
+  "firstLang": "Dari"
  },
  "https://organiser.org/2026/09/29/383371/bharat/tribal-women-turn-coffee-seedling-production-into-enterprise-in-odishas-lamtaput/": {
   "match": "article",
@@ -47,7 +51,8 @@
   "owner": "Bharat Prakashan (Delhi) Ltd; widely described as aligned with the RSS",
   "published": "29 Sept 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 2 Oct 2026.",
-  "note": "National weekly with a stated political orientation; read it alongside other sources."
+  "note": "National weekly with a stated political orientation; read it alongside other sources.",
+  "firstLang": "English"
  },
  "https://www.sachkahoon.com/state/punjab/farmers-front-continues-protest-march-taken-out-in-the-city/article-91238": {
   "match": "article",
@@ -57,7 +62,8 @@
   "owner": "Daily associated with the Dera Sacha Sauda religious organisation",
   "published": "16 Sept 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 17 Sept 2026.",
-  "note": "Regional Hindi reporting on a local protest that national English media rarely cover."
+  "note": "Regional Hindi reporting on a local protest that national English media rarely cover.",
+  "firstLang": "Hindi"
  },
  "https://www.bbs.bt/247041/": {
   "match": "article",
@@ -67,7 +73,8 @@
   "owner": "State-owned corporation (Ministry of Finance)",
   "published": "5 Oct 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 5 Oct 2026.",
-  "note": "National broadcaster. Bhutan Mirror ran the same story."
+  "note": "National broadcaster. Bhutan Mirror ran the same story.",
+  "firstLang": "English"
  },
  "https://businessbhutan.bt/a-forest-delicacy-now-in-khatoeds-backyards/": {
   "match": "article",
@@ -77,7 +84,8 @@
   "owner": "Business Bhutan Private Limited, a private company",
   "published": "24 Nov 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 24 Nov 2026.",
-  "note": "Bhutan's first financial newspaper, founded in 2009."
+  "note": "Bhutan's first financial newspaper, founded in 2009.",
+  "firstLang": "English"
  },
  "https://www.bbs.bt/246568/": {
   "match": "article",
@@ -87,7 +95,8 @@
   "owner": "State-owned corporation (Ministry of Finance)",
   "published": "23 Sept 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 24 Sept 2026.",
-  "note": "Bhutan's national broadcaster, with reporters in rural districts."
+  "note": "Bhutan's national broadcaster, with reporters in rural districts.",
+  "firstLang": "English"
  },
  "https://www.bbs.bt/247063/": {
   "match": "article",
@@ -97,7 +106,8 @@
   "owner": "State-owned corporation (Ministry of Finance)",
   "published": "5 Oct 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 6 Oct 2026.",
-  "note": "Bhutan's national broadcaster, with reporters in rural districts."
+  "note": "Bhutan's national broadcaster, with reporters in rural districts.",
+  "firstLang": "English"
  },
  "https://www.bbs.bt/247980/": {
   "match": "article",
@@ -107,7 +117,8 @@
   "owner": "State-owned corporation (Ministry of Finance)",
   "published": "26 Oct 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bhutan. Its factual claims were extracted, dated and mapped on 29 Oct 2026.",
-  "note": "Bhutan's national broadcaster, with reporters in rural districts."
+  "note": "Bhutan's national broadcaster, with reporters in rural districts.",
+  "firstLang": "English"
  },
  "https://corporatemaldives.com/maldives-climate-plan-targets-womens-access-to-finance-and-decision-making/": {
   "match": "article",
@@ -117,7 +128,8 @@
   "owner": "Orca Media Group, a private Maldivian media company",
   "published": "18 Oct 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about the Maldives. Its factual claims were extracted, dated and mapped on 19 Oct 2026.",
-  "note": "Business news site, founded in 2016."
+  "note": "Business news site, founded in 2016.",
+  "firstLang": "English"
  },
  "https://cir.lk/patriarchy-social-norms-are-failing-the-rising-rung-of-female-farmers-in-south-asia/": {
   "match": "article",
@@ -127,7 +139,8 @@
   "owner": "Not confirmed. Part of the Asian Dispatch network",
   "published": "16 Nov 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Sri Lanka. Its factual claims were extracted, dated and mapped on 17 Nov 2026.",
-  "note": "Republished from a regional investigation by Asian Dispatch."
+  "note": "Republished from a regional investigation by Asian Dispatch.",
+  "firstLang": "English"
  },
  "https://cir.lk/training-on-natural-disaster-safety-for-women-journalists/": {
   "match": "article",
@@ -137,7 +150,8 @@
   "owner": "Not confirmed. Part of the Asian Dispatch network",
   "published": "14 Nov 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Sri Lanka. Its factual claims were extracted, dated and mapped on 16 Nov 2026.",
-  "note": "CIR ran the workshop it reports on."
+  "note": "CIR ran the workshop it reports on.",
+  "firstLang": "English"
  },
  "https://timesofkarachi.pk/100867-economic-pressures-reshape-women-work-karachi-coastal-settlements/": {
   "match": "article",
@@ -147,7 +161,8 @@
   "owner": "Not confirmed. A private limited company that does not name its owners",
   "published": "15 Dec 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Pakistan. Its factual claims were extracted, dated and mapped on 16 Dec 2026.",
-  "note": "Local news site covering Karachi."
+  "note": "Local news site covering Karachi.",
+  "firstLang": "English"
  },
  "https://thefinancialdaily.com/sindh-housing-unpaid-care/": {
   "match": "article",
@@ -157,7 +172,8 @@
   "owner": "Not confirmed",
   "published": "11 Nov 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Pakistan. Its factual claims were extracted, dated and mapped on 12 Nov 2026.",
-  "note": "An opinion column in a business newspaper."
+  "note": "An opinion column in a business newspaper.",
+  "firstLang": "English"
  },
  "https://www.zantvnetwork.com/post/50-women-farmers-in-balkh-gain-income-generating-opportunities": {
   "match": "article",
@@ -167,7 +183,8 @@
   "owner": "Not confirmed. Its founder and CEO is Hamid Samar",
   "published": "8 Nov 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 9 Nov 2026.",
-  "note": "An Afghan outlet set up to be run by and for women."
+  "note": "An Afghan outlet set up to be run by and for women.",
+  "firstLang": "English"
  },
  "https://radiancenews.com/afghan-farmers-adopt-climate-resilient-innovations-to-improve-food-security/": {
   "match": "article",
@@ -177,17 +194,19 @@
   "owner": "Not confirmed",
   "published": "17 Oct 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 21 Oct 2026.",
-  "note": "An Indian news magazine retelling an Ariana News report based on FAO's figures."
+  "note": "An Indian news magazine retelling an Ariana News report based on FAO's figures.",
+  "firstLang": "English"
  },
  "https://zarintv.com/2026101762790": {
   "match": "article",
   "outlet": "Zarin TV",
-  "based": "Not confirmed",
+  "based": "Outside Afghanistan: an Afghan-owned channel broadcasting by satellite to Afghans at home and abroad (city not confirmed)",
   "language": "Dari, Pashto, Uzbek and English",
   "owner": "Not confirmed",
   "published": "17 Oct 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 21 Oct 2026.",
-  "note": "Afghan broadcaster for audiences worldwide. This was one item in a video news bulletin."
+  "note": "Afghan broadcaster for audiences worldwide. This was one item in a video news bulletin.",
+  "firstLang": "Dari"
  },
  "https://en.sarabangla.net/bangladesh/post-61294/crab-farming-empowers-coastal-women-in-satkhira/": {
   "match": "article",
@@ -197,7 +216,8 @@
   "owner": "Not confirmed. Its editor and publisher is Saiful Islam Siddique",
   "published": "13 Dec 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 13 Dec 2026.",
-  "note": "Bangladeshi news site, launched in 2017."
+  "note": "Bangladeshi news site, launched in 2017.",
+  "firstLang": "English"
  },
  "https://theclimatewatch.com/coastal-women-stage-half-day-climate-strike-demanding-safe-drinking-water/": {
   "match": "article",
@@ -207,7 +227,8 @@
   "owner": "Not confirmed. Founded by Bangladeshi environmental journalist Shamsuddin Illius",
   "published": "13 Dec 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 14 Dec 2026.",
-  "note": "Local climate desk reporting from the coast."
+  "note": "Local climate desk reporting from the coast.",
+  "firstLang": "English"
  },
  "https://todaysomoysangbad.com/archives/30447": {
   "match": "article",
@@ -217,7 +238,8 @@
   "owner": "Not confirmed",
   "published": "5 Dec 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Bangladesh. Its factual claims were extracted, dated and mapped on 6 Dec 2026.",
-  "note": "Small Bengali-language news portal."
+  "note": "Small Bengali-language news portal.",
+  "firstLang": "Bengali"
  },
  "https://www.onlinekhabar.com/2026/12/2070543/empty-limi-women-are-saving-the-land-while-battling-the-disaster": {
   "match": "article",
@@ -227,7 +249,8 @@
   "owner": "Not confirmed. Its chairman and managing director is Dharma Raj Bhusal",
   "published": "5 Dec 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Nepal. Its factual claims were extracted, dated and mapped on 5 Dec 2026.",
-  "note": "Nepali-language news site with a reporter in Humla."
+  "note": "Nepali-language news site with a reporter in Humla.",
+  "firstLang": "Nepali"
  },
  "https://english.nepalnews.com/s/nation/women-in-buffer-zone-turning-self-reliant-with-nature-conservation/": {
   "match": "article",
@@ -237,7 +260,8 @@
   "owner": "Nepal News Pvt. Ltd., which says it is owned and managed by journalists",
   "published": "12 Dec 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Nepal. Its factual claims were extracted, dated and mapped on 12 Dec 2026.",
-  "note": ""
+  "note": "",
+  "firstLang": "English"
  },
  "https://navbharattimes.indiatimes.com/good-news/good-news-maithili-from-odishas-debrigarh-eco-tourism-initiative-inspires-tribal-women-to-earn-livelihoods-while-protecting-forests-and-wildlife/articleshow/135039453.cms": {
   "match": "article",
@@ -247,6 +271,77 @@
   "owner": "Bennett, Coleman & Co. Ltd. (the Times Group)",
   "published": "19 Oct 2026",
   "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about India. Its factual claims were extracted, dated and mapped on 29 Oct 2026.",
-  "note": "Hindi daily. The story ran in its Good News section."
+  "note": "Hindi daily. The story ran in its Good News section.",
+  "firstLang": "Hindi"
+ },
+ "https://swn.af/water-shortage-the-cause-behind-the-drying-up-of-cucumber-greenhouses-in-jawzjan/": {
+  "match": "article",
+  "outlet": "Salam Watandar",
+  "based": "Afghanistan (Kabul)",
+  "language": "Dari (local-language)",
+  "owner": "Independent Afghan radio network, founded with support from the media NGO Internews",
+  "published": "11 Nov 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 11 Nov 2026.",
+  "note": "Local-language reporting from northern Afghanistan, where few international outlets report.",
+  "firstLang": "Dari"
+ },
+ "https://swn.af/a-story-of-the-battle-against-the-heat-from-wet-tents-to-handheld-fans/": {
+  "match": "article",
+  "outlet": "Salam Watandar",
+  "based": "Afghanistan (Kabul)",
+  "language": "Dari (local-language)",
+  "owner": "Independent Afghan radio network, founded with support from the media NGO Internews",
+  "published": "26 Jul 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring of news about Afghanistan. Its factual claims were extracted, dated and mapped on 27 Jul 2026.",
+  "note": "Local-language reporting from Helmand, in southern Afghanistan.",
+  "firstLang": "Dari"
+ },
+ "https://theworld.org/stories/2026/09/22/in-nepals-flood-people-with-disabilities-faced-barriers-first-in-rescue-and-now-in-recovery": {
+  "match": "article",
+  "outlet": "The World (PRX)",
+  "based": "United States (Boston)",
+  "language": "English (international)",
+  "owner": "Public radio news programme distributed by PRX",
+  "published": "22 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring. Its factual claims were extracted, dated and mapped on 25 Sept 2026.",
+  "firstLang": "English"
+ },
+ "https://news.mongabay.com/2026/09/when-climate-related-hazards-rise-so-do-barriers-for-people-with-disabilities/": {
+  "match": "article",
+  "outlet": "Mongabay",
+  "based": "United States",
+  "language": "English (international)",
+  "owner": "Nonprofit environmental news service",
+  "published": "9 Sept 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring. Its factual claims were extracted, dated and mapped on 11 Sept 2026.",
+  "firstLang": "English"
+ },
+ "https://swn.af/caring-for-a-family-member-with-a-disability-a-heavy-burden-on-women/": {
+  "match": "article",
+  "outlet": "Salam Watandar",
+  "based": "Afghanistan (Kabul)",
+  "language": "Dari (local-language)",
+  "owner": "Independent Afghan radio network, founded with support from the media NGO Internews",
+  "published": "24 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring. Its factual claims were extracted, dated and mapped on 24 Dec 2026.",
+  "firstLang": "Dari"
+ },
+ "https://rukhshana.com/un-women-and-girls-with-disabilities-in-afghanistan-are-vulnerable-to-violence-and-abuse/": {
+  "match": "article",
+  "outlet": "Rukhshana Media",
+  "based": "Afghan women's news agency; city not confirmed",
+  "language": "Dari (local-language)",
+  "published": "3 Dec 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring. Its factual claims were extracted, dated and mapped on 3 Dec 2026.",
+  "firstLang": "Dari"
+ },
+ "https://siyathanews.lk/archives/174768": {
+  "match": "article",
+  "outlet": "Siyatha News",
+  "based": "Sri Lanka",
+  "language": "Sinhala (local-language)",
+  "published": "25 Nov 2026",
+  "gathered": "Collected from the outlet's website during Living Signals' daily monitoring. Its factual claims were extracted, dated and mapped on 26 Nov 2026.",
+  "firstLang": "Sinhala"
  }
 }
