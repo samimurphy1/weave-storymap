@@ -2596,6 +2596,7 @@ function briefShelf(b) {
     l.append(el("p", "bs-c-k", "Country brief"), el("h4", "bs-c-h", bk.name), el("p", null, bk.climate), el("p", null, bk.women));
     const r = el("div", "bs-c-r");
     const read = el("a", "bs-btn", "Read the brief"); read.href = bk.html; read.target = "_blank"; read.rel = "noopener";
+    read.addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); briefReader(bk, read); });
     const dl = el("a", "bs-btn ghost", "Download PDF"); dl.href = bk.pdf; dl.setAttribute("download", "");
     r.append(read, dl, el("p", "bs-c-note", "About four pages: climate stress, security risks, how it affects women, what women are doing, and why it matters for WPS. Sources at the end."));
     card.append(l, r);
@@ -2856,5 +2857,36 @@ function highlightBox(b) {
   const wrap = el("div", "hl-wrap"); const go = el("p", "hl-go", b.segue); go.id = b.id + "-go";
   wrap.append(go, sec);
   return wrap;
+}
+
+function briefReader(bk, opener) {
+  let dlg = document.getElementById("brief-reader");
+  if (!dlg) {
+    dlg = el("dialog", "br-dlg"); dlg.id = "brief-reader"; dlg.setAttribute("aria-labelledby", "br-title");
+    const bar = el("div", "br-bar");
+    const t = el("h2", "br-title"); t.id = "br-title";
+    const acts = el("div", "br-acts");
+    const tab = el("a", "br-link", "Open in new tab"); tab.target = "_blank"; tab.rel = "noopener";
+    const dl = el("a", "br-link", "Download PDF"); dl.setAttribute("download", "");
+    const x = el("button", "br-x"); x.type = "button"; x.setAttribute("aria-label", "Close the brief"); x.innerHTML = "&times;";
+    acts.append(tab, dl, x); bar.append(t, acts);
+    const fr = el("iframe", "br-frame"); fr.title = "Country brief";
+    dlg.append(bar, fr);
+    document.body.append(dlg);
+    x.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { document.documentElement.classList.remove("br-open"); fr.src = "about:blank"; dlg._opener && dlg._opener.focus(); });
+  }
+  const pdfOk = !matchMedia("(pointer: coarse)").matches && navigator.pdfViewerEnabled !== false;
+  dlg.querySelector(".br-title").textContent = bk.name + " country brief";
+  dlg.querySelector(".br-link").href = pdfOk ? bk.pdf : bk.html;
+  dlg.querySelectorAll(".br-link")[1].href = bk.pdf;
+  const fr = dlg.querySelector(".br-frame");
+  fr.title = bk.name + " country brief";
+  fr.src = pdfOk ? bk.pdf + "#view=FitH&pagemode=none" : bk.html;
+  dlg._opener = opener;
+  document.documentElement.classList.add("br-open");
+  dlg.showModal();
+  dlg.querySelector(".br-x").focus();
 }
 }

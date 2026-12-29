@@ -1,89 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="t d">
-  <title id="t">How women lead</title>
-  <desc id="d">Seven forms of women's leadership around a central circle: climate adaptation, first response, early warning, resilience building, relief, recovery and empowerment, political participation, and climate defence.</desc>
-  <defs>
-    <radialGradient id="bg" cx="68%" cy="50%" r="75%">
-      <stop offset="0" stop-color="#7a2a1d"/>
-      <stop offset=".55" stop-color="#4a170f"/>
-      <stop offset="1" stop-color="#260b07"/>
-    </radialGradient>
-    <pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <path d="M0 4.5h18M0 13.5h18" stroke="#f6dfc0" stroke-opacity=".05" stroke-width="2.4"/>
-      <path d="M4.5 0v9M13.5 9v9" stroke="#e9c46a" stroke-opacity=".06" stroke-width="2.4"/>
-    </pattern>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-  </defs>
-  <rect width="1600" height="1000" fill="url(#bg)"/>
-  <rect width="1600" height="1000" fill="url(#weave)"/>
-
-  <g transform="translate(1160 492) scale(.74)" font-family="DM Sans, Arial, sans-serif">
-    <!-- threads: an outer ring and spokes, drawn as a loose weave -->
-    <circle r="330" fill="none" stroke="#e9c46a" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/>
-    <circle r="250" fill="none" stroke="#f6dfc0" stroke-opacity=".12" stroke-width="1"/>
-    <g stroke="#e9c46a" stroke-opacity=".45" stroke-width="1.6">
-      <line x1="0" y1="-118" x2="0" y2="-292"/>
-      <line x1="92" y1="-74" x2="228" y2="-182"/>
-      <line x1="115" y1="26" x2="285" y2="65"/>
-      <line x1="51" y1="106" x2="127" y2="263"/>
-      <line x1="-51" y1="106" x2="-127" y2="263"/>
-      <line x1="-115" y1="26" x2="-285" y2="65"/>
-      <line x1="-92" y1="-74" x2="-228" y2="-182"/>
-    </g>
-
-    <!-- centre -->
-    <circle r="150" fill="#e9c46a" opacity=".22" filter="url(#glow)"/>
-    <circle r="112" fill="#fbf3ea"/>
-    <circle r="112" fill="none" stroke="#e9c46a" stroke-width="4"/>
-    <circle r="100" fill="none" stroke="#682218" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="3 5"/>
-    <text text-anchor="middle" y="-14" font-family="DM Serif Display, Georgia, serif" font-size="34" fill="#682218">How</text>
-    <text text-anchor="middle" y="26" font-family="DM Serif Display, Georgia, serif" font-size="34" fill="#682218">women lead</text>
-
-    <!-- seven nodes, in the order the slides follow -->
-    <g font-size="27" font-weight="600" fill="#fbf3ea" text-anchor="middle">
-      <!-- 1 adaptation: sprout -->
-      <g transform="translate(0 -330)">
-        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
-        <path d="M0 18V-4M0 -4c-2-14-14-20-24-18 0 14 10 22 24 18zM0 4c2-14 14-20 24-18 0 14-10 22-24 18z" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text y="-64">Climate adaptation</text>
-      </g>
-      <!-- 2 first response: cross -->
-      <g transform="translate(258 -206)">
-        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
-        <path d="M-7 -20h14v13h13v14H7v13H-7V7h-13V-7h13z" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linejoin="round"/>
-        <text y="86">First response</text>
-      </g>
-      <!-- 3 early warning: bell with waves -->
-      <g transform="translate(322 74)">
-        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
-        <path d="M-13 10V-3a13 13 0 0 1 26 0v13l5 6h-36zM-5 21a5 5 0 0 0 10 0M21 -14a20 20 0 0 1 0 22M-21 -14a20 20 0 0 0 0 22" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text y="86">Early warning</text>
-      </g>
-      <!-- 4 resilience building: house on a firm base -->
-      <g transform="translate(143 297)">
-        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
-        <path d="M-20 0l20-18 20 18M-14 -4v20h28V-4M-24 22h48M-4 16V6h8v10" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text y="86">Resilience building</text>
-      </g>
-      <!-- 5 relief, recovery & empowerment: hands holding a heart -->
-      <g transform="translate(-143 297)">
-        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
-        <path d="M0 0c-4-8-16-8-16 2 0 8 16 16 16 16S16 10 16 2C16-8 4-8 0 0zM-26 10c6 10 14 16 26 16s20-6 26-16" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text y="86">Relief, recovery</text>
-        <text y="118">&amp; empowerment</text>
-      </g>
-      <!-- 6 political participation: megaphone -->
-      <g transform="translate(-322 74)">
-        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
-        <path d="M-20 -6h8l22-12v36L-12 6h-8zM-12 6l4 14h8l-3-12M16 -8a10 10 0 0 1 0 16" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text y="86">Political</text>
-        <text y="118">participation</text>
-      </g>
-      <!-- 7 climate defence: shield with a leaf -->
-      <g transform="translate(-258 -206)">
-        <circle r="46" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/>
-        <path d="M0 -24l20 7v12c0 14-9 24-20 29C-11 19-20 9-20 -5v-12zM-7 8c0-12 6-18 15-19 0 11-6 17-15 19zM-7 8l8-8" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text y="86">Climate defence</text>
-      </g>
-    </g>
-  </g>
+<title id="t">One woman, many roles</title>
+<desc id="d">An ecosystem of women's leadership: seven connected roles (climate adaptation, first response, early warning, resilience building, relief, recovery and empowerment, political participation, climate defence), each linked to the others and to the everyday activities behind it, such as community seed banks, evacuating neighbours, community radio, savings groups, relief distribution, local councils and protecting forests.</desc>
+<defs>
+<radialGradient id="bg" cx="68%" cy="50%" r="75%"><stop offset="0" stop-color="#7a2a1d"/><stop offset=".55" stop-color="#4a170f"/><stop offset="1" stop-color="#260b07"/></radialGradient>
+<pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 4.5h18M0 13.5h18" stroke="#f6dfc0" stroke-opacity=".05" stroke-width="2.4"/><path d="M4.5 0v9M13.5 9v9" stroke="#e9c46a" stroke-opacity=".06" stroke-width="2.4"/></pattern>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#weave)"/>
+<g font-family="DM Sans, Arial, sans-serif" fill="none">
+<circle cx="1135" cy="505" r="340" stroke="#f6dfc0" stroke-opacity=".08" stroke-dasharray="2 10" stroke-linecap="round" stroke-width="1.4"/>
+<path d="M1135.0 283.0Q1237.4 292.4 1308.6 366.6" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/><path d="M1135.0 283.0Q1202.1 451.5 1351.4 554.4" stroke="#f6dfc0" stroke-opacity="0.3" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1135.0 283.0Q1149.4 501.7 1231.3 705.0" stroke="#f6dfc0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1135.0 283.0Q1120.6 501.7 1038.7 705.0" stroke="#f6dfc0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1135.0 283.0Q1067.9 451.5 918.6 554.4" stroke="#f6dfc0" stroke-opacity="0.3" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1135.0 283.0Q1032.6 292.4 961.4 366.6" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/><path d="M1308.6 366.6Q1365.1 452.5 1351.4 554.4" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/><path d="M1308.6 366.6Q1218.7 524.1 1231.3 705.0" stroke="#f6dfc0" stroke-opacity="0.3" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1308.6 366.6Q1146.6 514.2 1038.7 705.0" stroke="#f6dfc0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1308.6 366.6Q1128.6 491.6 918.6 554.4" stroke="#f6dfc0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1308.6 366.6Q1135.0 419.2 961.4 366.6" stroke="#f6dfc0" stroke-opacity="0.3" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1351.4 554.4Q1319.5 652.2 1231.3 705.0" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/><path d="M1351.4 554.4Q1172.2 582.3 1038.7 705.0" stroke="#f6dfc0" stroke-opacity="0.3" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1351.4 554.4Q1135.0 519.8 918.6 554.4" stroke="#f6dfc0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1351.4 554.4Q1141.4 491.6 961.4 366.6" stroke="#f6dfc0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1231.3 705.0Q1135.0 741.0 1038.7 705.0" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/><path d="M1231.3 705.0Q1097.8 582.3 918.6 554.4" stroke="#f6dfc0" stroke-opacity="0.3" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1231.3 705.0Q1123.4 514.2 961.4 366.6" stroke="#f6dfc0" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M1038.7 705.0Q950.5 652.2 918.6 554.4" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/><path d="M1038.7 705.0Q1051.3 524.1 961.4 366.6" stroke="#f6dfc0" stroke-opacity="0.3" stroke-width="1.3" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M918.6 554.4Q904.9 452.5 961.4 366.6" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M1135.0 283.0Q1106.9 225.4 1067.5 171.8" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1067.5" cy="171.8" r="7" fill="#f6dfc0"/><circle cx="1067.5" cy="171.8" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1053.5" y="157.8" text-anchor="end" font-size="18.5" fill="#f1e4d2">Seed banks</text><path d="M1135.0 283.0Q1163.1 225.4 1202.5 171.8" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1202.5" cy="171.8" r="7" fill="#f6dfc0"/><circle cx="1202.5" cy="171.8" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1216.5" y="157.8" text-anchor="start" font-size="18.5" fill="#f1e4d2">Salt-tolerant crops</text><path d="M1308.6 366.6Q1336.1 308.7 1353.4 244.4" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1353.4" cy="244.4" r="7" fill="#f6dfc0"/><circle cx="1353.4" cy="244.4" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1367.4" y="251.4" text-anchor="start" font-size="18.5" fill="#f1e4d2">Evacuating neighbours</text><path d="M1308.6 366.6Q1371.1 352.6 1437.6 350.0" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1437.6" cy="350.0" r="7" fill="#f6dfc0"/><circle cx="1437.6" cy="350.0" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1451.6" y="357.0" text-anchor="start" font-size="18.5" fill="#f1e4d2">First aid</text><path d="M1351.4 554.4Q1413.8 539.9 1474.9 513.3" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1474.9" cy="513.3" r="7" fill="#f6dfc0"/><circle cx="1474.9" cy="513.3" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1488.9" y="520.3" text-anchor="start" font-size="18.5" fill="#f1e4d2">Radio alerts</text><path d="M1351.4 554.4Q1401.3 594.6 1444.8 645.0" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1444.8" cy="645.0" r="7" fill="#f6dfc0"/><circle cx="1444.8" cy="645.0" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1458.8" y="652.0" text-anchor="start" font-size="18.5" fill="#f1e4d2">Flood warnings</text><path d="M1231.3 705.0Q1281.6 744.7 1340.4 775.9" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1340.4" cy="775.9" r="7" fill="#f6dfc0"/><circle cx="1340.4" cy="775.9" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1354.4" y="782.9" text-anchor="start" font-size="18.5" fill="#f1e4d2">Raised homes</text><path d="M1231.3 705.0Q1231.0 769.1 1218.7 834.5" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1218.7" cy="834.5" r="7" fill="#f6dfc0"/><circle cx="1218.7" cy="834.5" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1232.7" y="866.5" text-anchor="start" font-size="18.5" fill="#f1e4d2">Savings groups</text><path d="M1038.7 705.0Q1039.0 769.1 1051.3 834.5" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="1051.3" cy="834.5" r="7" fill="#f6dfc0"/><circle cx="1051.3" cy="834.5" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="1037.3" y="866.5" text-anchor="end" font-size="18.5" fill="#f1e4d2">Relief distribution</text><path d="M1038.7 705.0Q988.4 744.7 929.6 775.9" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="929.6" cy="775.9" r="7" fill="#f6dfc0"/><circle cx="929.6" cy="775.9" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="915.6" y="782.9" text-anchor="end" font-size="18.5" fill="#f1e4d2">New livelihoods</text><path d="M918.6 554.4Q868.7 594.6 825.2 645.0" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="825.2" cy="645.0" r="7" fill="#f6dfc0"/><circle cx="825.2" cy="645.0" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="811.2" y="652.0" text-anchor="end" font-size="18.5" fill="#f1e4d2">Local councils</text><path d="M918.6 554.4Q856.2 539.9 795.1 513.3" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="795.1" cy="513.3" r="7" fill="#f6dfc0"/><circle cx="795.1" cy="513.3" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="781.1" y="520.3" text-anchor="end" font-size="18.5" fill="#f1e4d2">Advocacy</text><path d="M961.4 366.6Q898.9 352.6 832.4 350.0" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="832.4" cy="350.0" r="7" fill="#f6dfc0"/><circle cx="832.4" cy="350.0" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="818.4" y="357.0" text-anchor="end" font-size="18.5" fill="#f1e4d2">Protecting forests</text><path d="M961.4 366.6Q933.9 308.7 916.6 244.4" stroke="#e9c46a" stroke-opacity=".5" stroke-width="1.4"/><circle cx="916.6" cy="244.4" r="7" fill="#f6dfc0"/><circle cx="916.6" cy="244.4" r="12" fill="none" stroke="#e9c46a" stroke-opacity=".45"/><text x="902.6" y="251.4" text-anchor="end" font-size="18.5" fill="#f1e4d2">Water rights</text>
+<circle cx="1135" cy="505" r="104" fill="#e9c46a" opacity=".2" filter="url(#glow)"/>
+<circle cx="1135" cy="505" r="86" fill="#fbf3ea" stroke="#e9c46a" stroke-width="4"/>
+<g transform="translate(1135 475)" stroke="#682218" stroke-width="3" stroke-linecap="round"><circle r="11" cy="-6"/><path d="M-20 26c2-14 10-21 20-21s18 7 20 21"/></g>
+<text x="1135" y="531" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="25" fill="#682218">One woman,</text>
+<text x="1135" y="557" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="25" fill="#682218">many roles</text>
+<g transform="translate(1135.0 283.0)"><circle r="48" fill="#e9c46a" opacity=".16" filter="url(#glow)"/><circle r="44" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/><path d="M0 18V-4M0 -4c-2-14-14-20-24-18 0 14 10 22 24 18zM0 4c2-14 14-20 24-18 0 14-10 22-24 18z" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text y="-66" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">Climate adaptation</text></g><g transform="translate(1308.6 366.6)"><circle r="48" fill="#e9c46a" opacity=".16" filter="url(#glow)"/><circle r="44" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/><path d="M-7 -20h14v13h13v14H7v13H-7V7h-13V-7h13z" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linejoin="round"/><text y="-66" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">First response</text></g><g transform="translate(1351.4 554.4)"><circle r="48" fill="#e9c46a" opacity=".16" filter="url(#glow)"/><circle r="44" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/><path d="M-13 10V-3a13 13 0 0 1 26 0v13l5 6h-36zM-5 21a5 5 0 0 0 10 0M21 -14a20 20 0 0 1 0 22M-21 -14a20 20 0 0 0 0 22" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text y="72" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">Early warning</text></g><g transform="translate(1231.3 705.0)"><circle r="48" fill="#e9c46a" opacity=".16" filter="url(#glow)"/><circle r="44" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/><path d="M-20 0l20-18 20 18M-14 -4v20h28V-4M-24 22h48M-4 16V6h8v10" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text y="72" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">Resilience</text><text y="98" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">building</text></g><g transform="translate(1038.7 705.0)"><circle r="48" fill="#e9c46a" opacity=".16" filter="url(#glow)"/><circle r="44" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/><path d="M0 0c-4-8-16-8-16 2 0 8 16 16 16 16S16 10 16 2C16-8 4-8 0 0zM-26 10c6 10 14 16 26 16s20-6 26-16" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text y="72" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">Relief, recovery</text><text y="98" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">&amp; empowerment</text></g><g transform="translate(918.6 554.4)"><circle r="48" fill="#e9c46a" opacity=".16" filter="url(#glow)"/><circle r="44" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/><path d="M-20 -6h8l22-12v36L-12 6h-8zM-12 6l4 14h8l-3-12M16 -8a10 10 0 0 1 0 16" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text y="72" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">Political</text><text y="98" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">participation</text></g><g transform="translate(961.4 366.6)"><circle r="48" fill="#e9c46a" opacity=".16" filter="url(#glow)"/><circle r="44" fill="#2a0e09" stroke="#e9c46a" stroke-width="3"/><path d="M0 -24l20 7v12c0 14-9 24-20 29C-11 19-20 9-20 -5v-12zM-7 8c0-12 6-18 15-19 0 11-6 17-15 19zM-7 8l8-8" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text y="-66" text-anchor="middle" font-size="21.5" font-weight="700" fill="#fbf3ea" paint-order="stroke" stroke="#3a120c" stroke-width="6" stroke-linejoin="round">Climate defence</text></g>
+</g>
 </svg>

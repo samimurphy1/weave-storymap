@@ -4996,7 +4996,7 @@
       "attribution": "",
       "link": "",
       "size": null,
-      "alt": "Graphic: seven ways women lead, around a central circle: climate adaptation, first response, early warning, resilience building, relief, recovery and empowerment, political participation, and climate defence."
+      "alt": "Graphic: one woman, many roles. Seven connected roles (climate adaptation, first response, early warning, resilience building, relief, recovery and empowerment, political participation and climate defence) are woven to one another, each branching into everyday activities such as seed banks, evacuating neighbours, radio alerts, savings groups, relief distribution, local councils and protecting forests."
      }
     },
     {
@@ -7657,31 +7657,7 @@
      "kind": "paragraph",
      "size": null,
      "align": null,
-     "html": "<span class=\"tk-k\">In this chapter</span><span class=\"tk-i\"><b>1</b>Commitments are uneven: only four of South Asia's eight countries have ever adopted a WPS National Action Plan.</span><span class=\"tk-i\"><b>2</b>Plans don't always reach practice: peacebuilders from across the region say what works and what still holds the agenda back.</span><span class=\"tk-i\"><b>3</b>The gaps can be closed: by linking WPS with climate policy, and through five recommendations for action.</span>"
-    },
-    {
-     "t": "text",
-     "id": "n-GwHu12",
-     "kind": "paragraph",
-     "html": "<strong>Where WPS and climate policy meet</strong>",
-     "size": "medium",
-     "align": null
-    },
-    {
-     "t": "text",
-     "id": "n-QHYxux",
-     "kind": "paragraph",
-     "html": "WPS plans are only one entry point. Governments can also bring women&apos;s leadership and protection into <strong>Nationally Determined Contributions (NDCs)</strong> under the Paris Agreement and<strong> sector policies</strong> for agriculture, water, energy and social protection. ",
-     "size": null,
-     "align": null
-    },
-    {
-     "t": "text",
-     "id": "n-8dHK0Y",
-     "kind": "paragraph",
-     "html": "<strong>Linking these plans means the same budgets, data and institutions can serve both peace and climate goals.</strong>",
-     "size": null,
-     "align": null
+     "html": "<span class=\"tk-k\">In this chapter</span><span class=\"tk-i\"><b>1</b>Commitments are uneven: only four of South Asia's eight countries have ever adopted a WPS National Action Plan.</span><span class=\"tk-i\"><b>2</b>Plans don't always reach practice: peacebuilders from across the region say what works, what still holds the agenda back, and where they see the biggest opportunity: climate.</span><span class=\"tk-i\"><b>3</b>The gaps can be closed: by linking WPS with climate policy, and through five recommendations for action.</span>"
     }
    ],
    "video": {
@@ -7718,63 +7694,6 @@
      "html": "If one budget had to serve both peace and climate goals, what would you fund first?"
     }
    ]
-  },
-  {
-   "t": "highlight",
-   "id": "n-empower",
-   "kicker": "In practice",
-   "place": "Bangladesh",
-   "date": "April 2025",
-   "title": "EmPower: when climate plans and finance reach women",
-   "lead": "UN Women and UNEP's EmPower project shows what linking climate policy with women's leadership looks like in practice.",
-   "img": {
-    "src": "media/empower-dhaka.jpg",
-    "alt": "Participants of a national consultation on gender-responsive climate adaptation pose together at UN House in Dhaka.",
-    "credit": "UN Women/Fahad Abdullah Kaizer",
-    "caption": "National Stakeholder Consultation on Gender Responsive Climate Adaptation, Dhaka, April 2025."
-   },
-   "stats": [
-    [
-     "USD 56.9M",
-     "mobilised through EmPower to scale women-led climate initiatives"
-    ],
-    [
-     "43,000",
-     "nano and microenterprises in Bangladesh benefiting from risk guarantees, interest subsidies and better loan access"
-    ],
-    [
-     "10",
-     "women-led organisations running local adaptation plans in five districts"
-    ],
-    [
-     "100",
-     "women-led groups in the Women in Climate Action Network"
-    ]
-   ],
-   "points": [
-    [
-     "Local plans led by women",
-     "Local Adaptation Plans for Action use community mapping and seasonal calendars so women lead the response, such as managing salt in farmland."
-    ],
-    [
-     "Finance that reaches them",
-     "Partnerships with BRAC Bank, Bangladesh Bank and the SME Foundation opened credit to women's businesses. Participants asked for flexible loans of around USD 500, which fall outside microfinance."
-    ],
-    [
-     "Policy that counts women",
-     "Bangladesh's National Adaptation Plan and Climate Change Gender Action Plan include gender, backed by national climate funds."
-    ]
-   ],
-   "quote": [
-    "There is no climate action without women.",
-    "Jobayer Ahmed, Bangladesh Bank"
-   ],
-   "gap": "Barriers remain: many women lack smartphones and internet access, or the documents and family support needed to get credit.",
-   "source": {
-    "label": "UN Women Asia and the Pacific, From the Ground Up (April 2025)",
-    "url": "https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up"
-   },
-   "segue": "Here's what it could look like in practice"
   },
   {
    "t": "text",
@@ -8597,6 +8516,103 @@
   },
   {
    "t": "text",
+   "id": "n-rt-top",
+   "kind": "paragraph",
+   "size": null,
+   "align": null,
+   "html": "<span>The strongest result</span><span><b>4.0</b> / 5</span><span>&ldquo;Climate can be used to progress WPS in South Asia.&rdquo;</span><span>This was participants&apos; highest score of all 12 statements, and digital technology came close behind (3.9). Yet they rated their own climate skills at only 2.6. They see climate as the biggest opening for WPS, but don&apos;t yet have the tools to use it.</span>"
+  },
+  {
+   "t": "text",
+   "id": "n-rt-go",
+   "kind": "paragraph",
+   "size": null,
+   "align": null,
+   "html": "So how could WPS and climate action be brought together?"
+  },
+  {
+   "t": "text",
+   "id": "n-GwHu12",
+   "kind": "h3",
+   "html": "Where WPS and climate policy meet",
+   "size": null,
+   "align": null
+  },
+  {
+   "t": "text",
+   "id": "n-QHYxux",
+   "kind": "paragraph",
+   "html": "WPS plans are only one entry point. Governments can also bring women&apos;s leadership and protection into <strong>Nationally Determined Contributions (NDCs)</strong> under the Paris Agreement and<strong> sector policies</strong> for agriculture, water, energy and social protection. ",
+   "size": null,
+   "align": null
+  },
+  {
+   "t": "text",
+   "id": "n-8dHK0Y",
+   "kind": "paragraph",
+   "html": "<strong>Linking these plans means the same budgets, data and institutions can serve both peace and climate goals.</strong>",
+   "size": null,
+   "align": null
+  },
+  {
+   "t": "highlight",
+   "id": "n-empower",
+   "kicker": "In practice",
+   "place": "Bangladesh",
+   "date": "April 2025",
+   "title": "EmPower: when climate plans and finance reach women",
+   "lead": "UN Women and UNEP's EmPower project shows what linking climate policy with women's leadership looks like in practice.",
+   "img": {
+    "src": "media/empower-dhaka.jpg",
+    "alt": "Participants of a national consultation on gender-responsive climate adaptation pose together at UN House in Dhaka.",
+    "credit": "UN Women/Fahad Abdullah Kaizer",
+    "caption": "National Stakeholder Consultation on Gender Responsive Climate Adaptation, Dhaka, April 2025."
+   },
+   "stats": [
+    [
+     "USD 56.9M",
+     "mobilised through EmPower to scale women-led climate initiatives"
+    ],
+    [
+     "43,000",
+     "nano and microenterprises in Bangladesh benefiting from risk guarantees, interest subsidies and better loan access"
+    ],
+    [
+     "10",
+     "women-led organisations running local adaptation plans in five districts"
+    ],
+    [
+     "100",
+     "women-led groups in the Women in Climate Action Network"
+    ]
+   ],
+   "points": [
+    [
+     "Local plans led by women",
+     "Local Adaptation Plans for Action use community mapping and seasonal calendars so women lead the response, such as managing salt in farmland."
+    ],
+    [
+     "Finance that reaches them",
+     "Partnerships with BRAC Bank, Bangladesh Bank and the SME Foundation opened credit to women's businesses. Participants asked for flexible loans of around USD 500, which fall outside microfinance."
+    ],
+    [
+     "Policy that counts women",
+     "Bangladesh's National Adaptation Plan and Climate Change Gender Action Plan include gender, backed by national climate funds."
+    ]
+   ],
+   "quote": [
+    "There is no climate action without women.",
+    "Jobayer Ahmed, Bangladesh Bank"
+   ],
+   "gap": "Barriers remain: many women lack smartphones and internet access, or the documents and family support needed to get credit.",
+   "source": {
+    "label": "UN Women Asia and the Pacific, From the Ground Up (April 2025)",
+    "url": "https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up"
+   },
+   "segue": "Here's what it could look like in practice"
+  },
+  {
+   "t": "text",
    "id": "n-KbVjxg",
    "kind": "h3",
    "html": "We still have work to do when it comes to securing women&apos;s futures in the region",
@@ -8826,7 +8842,7 @@
      }
     }
    },
-   "lead": "W.E.A.V.E is a sample: around 70 stories from eight countries, many of them drawn from what Living Signals reads every day. Here is how to use it, and how to go further.",
+   "lead": "W.E.A.V.E is just a starting point. Here are some practical steps you can take to keep a pulse on the region.",
    "steps": [
     {
      "h": "Take the evidence with you",
