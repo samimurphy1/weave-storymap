@@ -982,8 +982,12 @@
    ],
    "takeaways": [
     {
-     "h": "This is human security",
-     "p": "Security means being able to access water safely, keep your home, and have a say in how relief is distributed."
+     "h": "This is <u>human security</u>",
+     "p": "Human security means people’s freedom from fear, freedom from want and freedom to live in dignity. In practice, it means being able to access water safely, keep your home, and have a say in how relief is distributed.",
+     "src": {
+      "label": "UN General Assembly, resolution 66/290, 2012",
+      "url": "https://www.un.org/humansecurity/what-is-human-security/"
+     }
     },
     {
      "h": "Climate change multiplies it",
@@ -1043,7 +1047,7 @@
    "t": "text",
    "id": "n-WLxZdH-q",
    "kind": "paragraph",
-   "html": "So who carries them?",
+   "html": "See how women disproportionately carry the risk",
    "size": null,
    "align": "start"
   },
@@ -4991,12 +4995,12 @@
      "media": {
       "t": "image",
       "id": "n-lead-img",
-      "src": "media/leadership.svg",
-      "caption": "",
-      "attribution": "",
+      "src": "media/unw-reti-khatun.jpg",
+      "caption": "Reti Khatun, a goat farmer in Chuadanga district, Bangladesh, started using solar-powered pumps with support from EmPower, saving on electricity costs.",
+      "attribution": "UNEP/Reza Shah, via UN Women Asia and the Pacific",
       "link": "",
       "size": null,
-      "alt": "Graphic: one woman, many roles. Seven connected roles (climate adaptation, first response, early warning, resilience building, relief, recovery and empowerment, political participation and climate defence) are woven to one another, each branching into everyday activities such as seed banks, evacuating neighbours, radio alerts, savings groups, relief distribution, local councils and protecting forests."
+      "alt": "Reti Khatun, a goat farmer in Chuadanga district, Bangladesh, stands among her goats holding a kid. With support from the EmPower programme she switched to solar-powered pumps."
      }
     },
     {
@@ -5353,7 +5357,7 @@
    "t": "text",
    "id": "n-o68QkW",
    "kind": "paragraph",
-   "html": "Here are more stories on what women are doing at the community level, every day, to advance peace and stability in the face of climate risks: ",
+   "html": "Here are more stories of what women are doing at the community level, every day, to advance peace and stability in the face of climate risks",
    "size": "large",
    "align": null
   },
@@ -7678,27 +7682,21 @@
       }
      ],
      "note": {
-      "pre": "Tools like Living Signals are practical options here. They’re explained further at the end, in ",
-      "link": "Take this further",
+      "pre": "Living Signals is a practical example of this. ",
+      "link": "Jump to learn more",
       "href": "#n-APCsQK",
-      "post": "."
+      "post": ""
      }
     }
    ]
   },
   {
    "t": "text",
-   "id": "n-mHHQ6j",
+   "id": "n-ch3-go",
    "kind": "paragraph",
-   "size": "medium",
-   "align": "start",
-   "style": "reflect",
-   "label": "Reflect and discuss",
-   "questions": [
-    "<strong>What would become possible if they had the resources, recognition and decision-making power to do more?</strong>",
-    "<strong>Can you think of any examples of women&apos;s climate leadership where you&apos;re from? What would help them go further?</strong>"
-   ],
-   "html": "<strong>What would become possible if they had the resources, recognition and decision-making power to do more?</strong> <strong>Can you think of any examples of women&apos;s climate leadership where you&apos;re from? What would help them go further?</strong>"
+   "html": "These are just a few ideas for shaping policy. The next chapter explores the high-level gaps that remain and what’s needed to close them",
+   "size": null,
+   "align": "start"
   },
   {
    "t": "chapterbreak",

@@ -410,7 +410,7 @@ function themes(b) {
     col.append(ch);
     for (const [gi, it] of side.items.entries()) {
       const g = el("div", "th-group");
-      const gh = el("h5", "th-gname"); gh.append(el("span", "th-gnum", String(gi + 1)), document.createTextNode(it.name));
+      const gh = el("h5", "th-gname"); gh.append(el("span", "th-gnum", String(gi + 1)), document.createTextNode(it.name), el("span", "th-gcount", it.terms.length + (it.terms.length === 1 ? " answer" : " answers")));
       g.append(gh);
       const words = el("ul", "th-words");
       for (const w of it.terms) words.append(el("li", null, w));
@@ -2254,7 +2254,7 @@ function secLens(b) {
   cb.addEventListener("change", () => { multi = cb.checked; render(); });
   body.append(dia, panel);
   const take = el("div", "sl-take");
-  for (const t of b.takeaways) { const c = el("div", "sl-tk"); c.append(el("h4", null, t.h), rich("p", null, t.p)); take.append(c); }
+  for (const t of b.takeaways) { const c = el("div", "sl-tk"); c.append(rich("h4", null, t.h), rich("p", null, t.p)); if (t.src) { const s = el("p", "sl-tk-src"); s.append("Source: "); const l = el("a", null, t.src.label); l.href = t.src.url; l.target = "_blank"; l.rel = "noopener"; s.append(l); c.append(s); } take.append(c); }
   const pil = el("div", "sp");
   const pilChips = {};
   if (b.pillars) {
@@ -2757,7 +2757,6 @@ const EXG_GROUPS = [
 function explorerGrid(b) {
   const sec = el("section", "explorer ex-grid"); sec.id = b.id;
   if (b.label) sec.append(el("h2", "t-h3", b.label));
-  sec.append(el("p", "exg-how", "Choose a type of action to light up its stories on the map, or choose a story to read it."));
   const mapBox = el("div", "map-box exg-map"), box = el("div", "map"); mapBox.append(box);
   const list = el("div", "exg-groups");
   const side = el("div", "exg-side");
@@ -2813,6 +2812,14 @@ function explorerGrid(b) {
       pop = new maplibregl.Popup({ offset: 20, maxWidth: "520px", className: "exg-pop", anchor: "bottom", focusAfterOpen: false }).setLngLat([p.lng, p.lat]).setDOMContent(story(p)).addTo(map);
       // Source links inside the popup get the same citation style and Living Signals tips as the rest of the story.
       document.dispatchEvent(new CustomEvent("weave:cite", { detail: pop.getElement() }));
+      const pe = pop.getElement();
+      const snap = () => {
+        const w = Math.round(pe.offsetWidth / 2), h = Math.round(pe.offsetHeight);
+        const t = pe.style.transform.replace(/translate\(-50%,\s*-100%\)/, "translate(" + -w + "px, " + -h + "px)").replace(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/g, (m, x, y) => "translate(" + Math.round(+x) + "px, " + Math.round(+y) + "px)");
+        if (t !== pe.style.transform) pe.style.transform = t;
+      };
+      map.on("render", snap); const ro = new ResizeObserver(snap); ro.observe(pe); snap();
+      pop.on("close", () => { map.off("render", snap); ro.disconnect(); });
       pop.on("close", () => { if (want === i) { want = -1; rows[i].forEach(r => r.classList.remove("on")); mks.forEach(m => m.classList.remove("on")); } });
     });
     map.flyTo({ center: [p.lng, p.lat], zoom: Math.min(p.zoom ?? 6, 6), offset: [0, Math.round(box.clientHeight * 0.4)], duration: reduceMotion ? 0 : 1400, essential: true });
@@ -2862,6 +2869,7 @@ function compoundBox(b) {
   const hd = el("div", "dx-head");
   const words = el("div", "dx-words");
   words.append(el("p", "dx-k", b.kicker), el("h3", "dx-h", b.title), el("p", "dx-lead", b.lead));
+  if (b.close) words.append(el("p", "dx-close dx-close-up", b.close));
   hd.append(words);
   if (b.img) { const fig = el("figure", "dx-fig"); const im = el("img"); im.src = b.img.src; im.alt = b.img.alt; im.loading = "lazy"; const cap = el("figcaption", null, b.img.caption + " "); const a = el("a", "credit", "Photo: " + b.img.credit); a.href = b.img.url; cap.append(a); fig.append(im, cap); hd.append(fig); }
   const row = el("ol", "dx-layers");
@@ -2874,7 +2882,7 @@ function compoundBox(b) {
     }
     row.append(li);
   });
-  sec.append(hd, row, el("p", "dx-close", b.close));
+  sec.append(hd, row);
   const lb = listenBtn(sec, "this box"); if (lb) hd.prepend(lb);
   return sec;
 }
