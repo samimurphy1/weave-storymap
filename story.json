@@ -5358,14 +5358,6 @@
    "align": null
   },
   {
-   "t": "text",
-   "id": "n-e2186L",
-   "kind": "cue",
-   "html": "Open any row in the table below to find out how. The map shows where each story happened",
-   "size": null,
-   "align": null
-  },
-  {
    "t": "tour",
    "id": "n-D2JZNX",
    "subtype": "explorer/list",
@@ -7596,19 +7588,103 @@
    "t": "text",
    "id": "n-0XQfFD",
    "kind": "paragraph",
-   "html": "<span class=\"lack-a\">The women in these stories are already doing the work.</span><span class=\"lack-b\">What they lack, and what policy can do about it:</span>",
+   "html": "<span class=\"lack-a\">The women in these stories are already doing the work.</span>",
    "size": "medium",
    "align": "start",
    "style": "lead"
   },
   {
-   "t": "text",
+   "t": "lackpolicy",
    "id": "n-P50rYm",
-   "kind": "bullet-list",
-   "html": "<li><strong>Direct, flexible funding</strong> that reaches local women's groups, not only large intermediaries, and access to loans for their own businesses, including the small, flexible loans of around USD 500 that microfinance often doesn't cover. <a href=\"https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up\">UN Women Asia and the Pacific</a><em>Fund women-led and women's rights organisations directly, with flexible, multi-year support.</em></li><li><strong>Recognition</strong>, so their work counts in official plans, budgets and data.<em>Integrate gender analysis into climate security risk assessments and early warning, and climate and disaster risk into WPS National Action Plans.</em><em>Close the data gap with sex-, age- and disability-disaggregated data and local-language evidence.</em><em>Align budgets and indicators across WPS National Action Plans, NDCs, National Adaptation Plans and disaster risk reduction strategies.</em></li><li><strong>A seat where decisions are made</strong>, from village disaster committees to national climate planning.<em>Guarantee women's meaningful participation in disaster committees, climate planning and peace processes, from village to regional level.</em></li><li><strong>Protection</strong> for women who speak out on land, water and the environment.<em>Protect women responders, organisers and defenders, and build gender-based violence services into preparedness and response.</em></li><li><strong>Access to digital tools</strong>, so women can reach warnings, markets, finance and networks. In Bangladesh, women leading climate action through the EmPower project still lack smartphones and internet access, which holds their work back. <a href=\"https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up\">UN Women Asia and the Pacific</a><em>Invest in AI that serves humanity. As UN Secretary-General António Guterres said at the close of the Bridgetown Special Summit on AI Safety in November 2026: “Let’s ensure that artificial intelligence is shaped by humanity, with humanity, and for all humanity.” <a href=\"https://news.un.org/en/story/2026/11/1168861\">UN News, 23 November 2026</a></em><i>Tools like Living Signals are practical options here. They’re explained further at the end, in <a href=\"#n-APCsQK\">Take this further</a>.</i></li>",
-   "size": "medium",
-   "align": "center",
-   "style": "needs"
+   "lackLabel": "What they lack",
+   "policyLabel": "What policy can do",
+   "items": [
+    {
+     "lack": "Direct, flexible funding",
+     "icon": "fund",
+     "policy": "Fund women’s groups directly, and open up small loans",
+     "points": [
+      {
+       "t": "Fund women-led and women’s rights organisations directly, with flexible, multi-year support, not only through large intermediaries."
+      },
+      {
+       "t": "Open up loans for women’s own businesses, including small, flexible loans of around USD 500 that microfinance often doesn’t cover.",
+       "src": {
+        "label": "UN Women Asia and the Pacific, “From the ground up”, 2025",
+        "url": "https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up"
+       }
+      }
+     ]
+    },
+    {
+     "lack": "A seat where decisions are made",
+     "icon": "seat",
+     "policy": "Give women equal seats in disaster, climate and peace decisions",
+     "points": [
+      {
+       "t": "Guarantee women’s meaningful participation in disaster committees, climate planning and peace processes, from village to regional level."
+      },
+      {
+       "t": "Use temporary measures such as quotas to give women equal representation in disaster and climate bodies at every level.",
+       "src": {
+        "label": "CEDAW Committee, General Recommendation No. 37, 2018, para. 36",
+        "url": "https://digitallibrary.un.org/record/1626306"
+       }
+      }
+     ]
+    },
+    {
+     "lack": "Protection",
+     "icon": "protect",
+     "policy": "Protect women who speak out, and build in support for survivors of violence",
+     "points": [
+      {
+       "t": "Protect women who speak out on land, water and the environment, with rapid support for security, legal help and relocation.",
+       "src": {
+        "label": "Women’s Peace and Humanitarian Fund, Window for Women Human Rights Defenders",
+        "url": "https://wphfund.org/whrds/"
+       }
+      },
+      {
+       "t": "Build gender-based violence services into disaster response, with confidential reporting and trained emergency workers.",
+       "src": {
+        "label": "CEDAW Committee, General Recommendation No. 37, 2018, para. 57",
+        "url": "https://digitallibrary.un.org/record/1626306"
+       }
+      }
+     ]
+    },
+    {
+     "lack": "Access to digital tools",
+     "icon": "digital",
+     "policy": "Close the digital and data divide, and invest in AI that serves humanity",
+     "points": [
+      {
+       "t": "Close the digital divide so women can reach warnings, markets, finance and networks. In Bangladesh, many women in the EmPower project still lack smartphones and internet.",
+       "src": {
+        "label": "UN Women Asia and the Pacific, “From the ground up”, 2025",
+        "url": "https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up"
+       }
+      },
+      {
+       "t": "Close the data gap with sex-, age- and disability-disaggregated data and local-language evidence."
+      },
+      {
+       "t": "Invest in AI that serves humanity. As UN Secretary-General António Guterres said at the Bridgetown Special Summit on AI Safety: “Let’s ensure that artificial intelligence is shaped by humanity, with humanity, and for all humanity.”",
+       "src": {
+        "label": "UN News, “UN chief urges talks on global AI safety framework”, 23 November 2026",
+        "url": "https://news.un.org/en/story/2026/11/1168861"
+       }
+      }
+     ],
+     "note": {
+      "pre": "Tools like Living Signals are practical options here. They’re explained further at the end, in ",
+      "link": "Take this further",
+      "href": "#n-APCsQK",
+      "post": "."
+     }
+    }
+   ]
   },
   {
    "t": "text",
@@ -7701,14 +7777,6 @@
    "kind": "h3",
    "html": "Closing the gap to Women, Peace and Security starts with National Action Plans (NAPs) on WPS:",
    "size": null,
-   "align": null
-  },
-  {
-   "t": "text",
-   "id": "n-5K8qy7",
-   "kind": "paragraph",
-   "html": "<strong>Four of South Asia&apos;s eight countries</strong> have adopted a WPS NAP at some point. ",
-   "size": "large",
    "align": null
   },
   {

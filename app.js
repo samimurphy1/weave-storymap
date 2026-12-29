@@ -221,7 +221,7 @@ function needs(b) {
     const ic = el("span", "need-icon");
     ic.innerHTML = NEED_ICONS[key];
     const body = el("div");
-    body.append(el("h4", null, title.charAt(0).toUpperCase() + title.slice(1)), el("p", null, rest));
+    body.append(el("h4", null, title.charAt(0).toUpperCase() + title.slice(1))); if (rest) body.append(el("p", null, rest));
     if (pols.length) { const pb = el("div", "need-pol"); pb.append(el("p", "need-pol-k", "What policy can do")); const ul = el("ul"); pols.forEach(t => { const x = el("li"); x.append(...t); ul.append(x); }); pb.append(ul); body.append(pb); }
     notes.forEach(t => { const p = el("p", "need-note"); p.append(...t); body.append(p); });
     if (links.length) { const lm = el("p", "learn-more"); lm.append("Learn more at: "); links.forEach((a, k) => { const x = el("a", null, a.textContent); x.href = a.getAttribute("href"); if (k) lm.append(" · "); lm.append(x); }); body.append(lm); }
@@ -1461,6 +1461,7 @@ function render(story) {
     else if (b.t === "naptimeline") block(napTimeline(b));
     else if (b.t === "compound") block(compoundBox(b));
     else if (b.t === "highlight") block(highlightBox(b));
+    else if (b.t === "lackpolicy") block(lackPolicy(b));
     else if (b.t === "tour") block(b.subtype && b.subtype.startsWith("explorer") ? explorerGrid(b) : guidedTour(b));
   }
   const end = el("aside", "band journey-end");
@@ -1614,7 +1615,7 @@ function napMap(b) {
   const NS = "http://www.w3.org/2000/svg";
   const sec = el("section", "napmap"); sec.id = b.id;
   const head = el("div", "nm-head");
-  head.append(el("p", "nm-kicker", "WPS National Action Plans and climate commitments, " + b.asOf), el("p", "nm-how", "Choose a country to see where its WPS plan stands, and the climate plans it sits alongside."));
+  head.append(el("p", "nm-kicker nm-title", "Four of South Asia\u2019s eight countries have adopted a WPS NAP at some point."), el("p", "nm-how", "Choose a country to see where its WPS plan stands, and the climate plans it sits alongside."));
   const legend = el("div", "nm-legend");
   for (const s of b.statuses) { const i = el("span", "nm-key"); const sw = el("i"); sw.style.background = s.color; i.append(sw, document.createTextNode(s.label)); legend.append(i); }
   head.append(legend);
@@ -2747,18 +2748,29 @@ function infoTip(content, label) {
 
 
 
+const EXG_GROUPS = [
+  { k: "resilience", name: "Resilience building" },
+  { k: "recovery", name: "Relief & recovery" },
+  { k: "response", name: "First response" },
+  { k: "early warning", name: "Early warning" },
+];
 function explorerGrid(b) {
   const sec = el("section", "explorer ex-grid"); sec.id = b.id;
   if (b.label) sec.append(el("h2", "t-h3", b.label));
-  sec.append(el("p", "exg-how", "Choose a story below or a point on the map to read it on the map."));
+  sec.append(el("p", "exg-how", "Choose a type of action to light up its stories on the map, or choose a story to read it."));
   const mapBox = el("div", "map-box exg-map"), box = el("div", "map"); mapBox.append(box);
-  const grid = el("ol", "exg-tiles"); grid.setAttribute("aria-label", b.places.length + " stories");
-  const side = el("div", "exg-side"); side.append(el("p", "exg-side-k", b.places.length + " stories · scroll to see them all"), grid);
+  const list = el("div", "exg-groups");
+  const side = el("div", "exg-side");
+  const sideHead = el("div", "exg-side-k");
+  const reset = el("button", "exg-reset", "Show all"); reset.type = "button"; reset.hidden = true;
+  sideHead.append(el("span", null, b.places.length + " stories by type of action"), reset);
+  side.append(sideHead, list);
   const lay = el("div", "exg-lay"); lay.append(mapBox, side);
   sec.append(lay);
-  let map = null, mks = [], pop = null, want = -1;
+  let map = null, mks = [], pop = null, want = -1, active = null;
   const firstImg = p => ((p.media && p.media.items) || [p.media]).find(m => m && m.t === "image");
-  const story = (p, i) => {
+  const pillarsOf = p => [].concat(p.pillar || []);
+  const story = p => {
     const { what, where } = splitTitle(p.title ? p.title.html : "");
     const box = el("div", "exg-pop-in");
     const im = firstImg(p);
@@ -2771,34 +2783,63 @@ function explorerGrid(b) {
     for (const x of p.blocks || []) { const n = inline(x); if (n) box.append(n); }
     return box;
   };
-  const open = (i, fromTile) => {
+  const rows = b.places.map(() => []);
+  const heads = {};
+  const highlight = k => {
+    active = active === k ? null : k;
+    for (const [g, h] of Object.entries(heads)) { h.setAttribute("aria-pressed", String(g === active)); h.closest(".exg-group").classList.toggle("on", g === active); }
+    reset.hidden = !active;
+    if (active) { const g = heads[active].closest(".exg-group"); list.scrollTo({ top: g.offsetTop - list.offsetTop - 6, behavior: reduceMotion ? "auto" : "smooth" }); }
+    mks.forEach((m, i) => { const inG = active && pillarsOf(b.places[i]).includes(active); m.classList.toggle("hl", !!inG); m.classList.toggle("dim", !!active && !inG); });
+    if (active && map) {
+      if (pop) { pop.remove(); pop = null; }
+      const pts = b.places.filter(p => pillarsOf(p).includes(active));
+      const bb = pts.reduce((a, p) => [Math.min(a[0], p.lng), Math.min(a[1], p.lat), Math.max(a[2], p.lng), Math.max(a[3], p.lat)], [180, 90, -180, -90]);
+      map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 70, maxZoom: 6, duration: reduceMotion ? 0 : 1000 });
+    }
+  };
+  reset.addEventListener("click", () => highlight(active));
+  const open = (i, fromList) => {
     want = i;
-    tiles.forEach((t, j) => { t.classList.toggle("on", j === i); t.querySelector("button").setAttribute("aria-pressed", String(j === i)); });
+    rows.forEach((rs, j) => rs.forEach(r => { r.classList.toggle("on", j === i); r.querySelector("button").setAttribute("aria-pressed", String(j === i)); }));
     mks.forEach((m, j) => m.classList.toggle("on", j === i));
-    if (fromTile) { const r = mapBox.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) mapBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
-    else { const t = tiles[i]; grid.scrollTo({ top: t.offsetTop - grid.offsetTop - 8, behavior: reduceMotion ? "auto" : "smooth" }); }
+    if (fromList) { const r = mapBox.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) mapBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
+    else { const r = rows[i].find(x => active && x.dataset.g === active) || rows[i][0]; list.scrollTo({ top: r.offsetTop - list.offsetTop - 50, behavior: reduceMotion ? "auto" : "smooth" }); }
     if (!map) return;
     if (pop) { pop.remove(); pop = null; }
     const p = b.places[i];
     map.once("moveend", () => {
       if (want !== i) return;
-      pop = new maplibregl.Popup({ offset: 20, maxWidth: "360px", className: "exg-pop", anchor: "bottom", focusAfterOpen: false }).setLngLat([p.lng, p.lat]).setDOMContent(story(p, i)).addTo(map);
+      pop = new maplibregl.Popup({ offset: 20, maxWidth: "520px", className: "exg-pop", anchor: "bottom", focusAfterOpen: false }).setLngLat([p.lng, p.lat]).setDOMContent(story(p)).addTo(map);
       // Source links inside the popup get the same citation style and Living Signals tips as the rest of the story.
       document.dispatchEvent(new CustomEvent("weave:cite", { detail: pop.getElement() }));
-      pop.on("close", () => { if (want === i) { want = -1; tiles[i].classList.remove("on"); mks.forEach(m => m.classList.remove("on")); } });
+      pop.on("close", () => { if (want === i) { want = -1; rows[i].forEach(r => r.classList.remove("on")); mks.forEach(m => m.classList.remove("on")); } });
     });
-    map.flyTo({ center: [p.lng, p.lat], zoom: Math.min(p.zoom ?? 6, 6), offset: [0, Math.round(box.clientHeight * 0.38)], duration: reduceMotion ? 0 : 1400, essential: true });
+    map.flyTo({ center: [p.lng, p.lat], zoom: Math.min(p.zoom ?? 6, 6), offset: [0, Math.round(box.clientHeight * 0.4)], duration: reduceMotion ? 0 : 1400, essential: true });
   };
-  const tiles = b.places.map((p, i) => {
-    const { what, where } = splitTitle(p.title ? p.title.html : "");
-    const li = el("li", "exg-tile"), bt = el("button", "exg-btn"); bt.type = "button"; bt.setAttribute("aria-pressed", "false");
-    const im = firstImg(p), ph = el("span", "exg-ph");
-    if (im) { const img = el("img"); img.src = im.src; img.alt = ""; img.loading = "lazy"; ph.append(img); }
-    ph.append(el("span", "badge", String(p.n)));
-    const tx = el("span", "exg-tx"); tx.append(el("span", "exg-what", what), el("span", "exg-where", where));
-    bt.append(ph, tx); bt.addEventListener("click", () => open(i, true));
-    li.append(bt); grid.append(li); return li;
-  });
+  for (const g of EXG_GROUPS) {
+    const idx = b.places.map((p, i) => i).filter(i => pillarsOf(b.places[i]).includes(g.k));
+    if (!idx.length) continue;
+    const gEl = el("section", "exg-group");
+    const h = el("button", "exg-ghead"); h.type = "button"; h.setAttribute("aria-pressed", "false");
+    h.append(el("span", "exg-gdot pl-" + g.k.replace(/\s+/g, "-")), el("span", "exg-gname", g.name), el("span", "exg-gcount", idx.length + (idx.length === 1 ? " story" : " stories")), el("span", "exg-gmap", "Show on map"));
+    h.addEventListener("click", () => highlight(g.k));
+    heads[g.k] = h;
+    const ol = el("ol", "exg-rows");
+    for (const i of idx) {
+      const p = b.places[i];
+      const { what, where } = splitTitle(p.title ? p.title.html : "");
+      const li = el("li", "exg-row"); li.dataset.g = g.k;
+      const bt = el("button", "exg-btn"); bt.type = "button"; bt.setAttribute("aria-pressed", "false");
+      const im = firstImg(p), ph = el("span", "exg-ph");
+      if (im) { const img = el("img"); img.src = im.src; img.alt = ""; img.loading = "lazy"; ph.append(img); }
+      ph.append(el("span", "badge", String(p.n)));
+      const tx = el("span", "exg-tx"); tx.append(el("span", "exg-what", what), el("span", "exg-where", where));
+      bt.append(ph, tx); bt.addEventListener("click", () => open(i, true));
+      li.append(bt); ol.append(li); rows[i].push(li);
+    }
+    gEl.append(h, ol); list.append(gEl);
+  }
   const io = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting) || map) return;
     map = makeMap(box);
@@ -2806,6 +2847,7 @@ function explorerGrid(b) {
       map.addSource("countries", { type: "geojson", data: "data/countries.geojson" });
       map.addLayer({ id: "c-line", type: "line", source: "countries", paint: { "line-color": "#d5b58c", "line-width": 1.2 } });
       mks = markers(map, b.places, i => open(i, false));
+      if (active) { const k = active; active = null; highlight(k); }
       if (want >= 0) open(want, false);
     });
   }, { rootMargin: "300px" });
@@ -2893,5 +2935,31 @@ function briefReader(bk, opener) {
   document.documentElement.classList.add("br-open");
   dlg.showModal();
   dlg.querySelector(".br-x").focus();
+}
+
+function lackPolicy(b) {
+  const sec = el("section", "lp"); sec.id = b.id;
+  const head = el("div", "lp-row lp-head");
+  head.append(el("p", "lp-hl", b.lackLabel), el("p", "lp-hp", b.policyLabel));
+  sec.append(head);
+  b.items.forEach((it, i) => {
+    const row = el("div", "lp-row");
+    const lack = el("div", "lp-lack");
+    const ic = el("span", "lp-ic"); ic.innerHTML = NEED_ICONS[it.icon] || "";
+    lack.append(el("span", "lp-n", String(i + 1).padStart(2, "0")), el("h4", null, it.lack), ic);
+    const det = el("details", "lp-pol");
+    const sum = el("summary"); sum.append(el("span", "lp-sum", it.policy), el("span", "lp-more", "Details"));
+    const ul = el("ul");
+    for (const p of it.points) {
+      const li = el("li"); li.append(el("span", null, p.t));
+      if (p.src) { const s = el("span", "lp-src"); s.append("Source: "); const a = el("a", null, p.src.label); a.href = p.src.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); li.append(s); }
+      ul.append(li);
+    }
+    det.append(sum, ul);
+    if (it.note) { const n = el("p", "lp-note"); const a = el("a", null, it.note.link); a.href = it.note.href; n.append(it.note.pre, a, it.note.post); det.append(n); }
+    row.append(lack, det);
+    sec.append(row);
+  });
+  return sec;
 }
 }
