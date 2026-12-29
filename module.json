@@ -68,16 +68,31 @@
           ]
         },
         {
-          "id": "security",
+          "id": "tools-now",
           "type": "multi",
-          "q": "What does \"security\" mean to you? Choose any.",
+          "q": "Which of these do you use now to follow climate and security risks? Choose any.",
           "options": [
-            "Safety from conflict and violence",
-            "Enough food and water",
-            "A safe home",
-            "A steady income",
-            "Health and care",
-            "A say in decisions"
+            "AI tools, such as chatbots, summarisers or translation",
+            "Local news and community reporting",
+            "Official statistics and surveys",
+            "Satellite and climate data",
+            "Social media monitoring",
+            "Dashboards or data platforms",
+            "None of these"
+          ]
+        },
+        {
+          "id": "tools-need",
+          "type": "multi",
+          "q": "Which would you most need to follow them well, including what is happening to women locally? Choose any.",
+          "options": [
+            "AI tools, such as chatbots, summarisers or translation",
+            "Local news and community reporting",
+            "Official statistics and surveys",
+            "Satellite and climate data",
+            "Social media monitoring",
+            "Dashboards or data platforms",
+            "Training to use them"
           ]
         }
       ]

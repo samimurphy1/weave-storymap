@@ -114,7 +114,10 @@
         "term": "Nationally Determined Contribution (NDC)",
         "text": "Each country's climate plan under the Paris Agreement."
       }
-    ]
+    ],
+    "readTime": "25 min",
+    "forShort": "Anyone curious about climate, gender and security in South Asia. No background needed.",
+    "takeaway": "Floods, heat and drought hit women in South Asia harder, and women are already leading the response."
   },
   "policy": {
     "name": "For policymakers and practitioners",
@@ -210,7 +213,7 @@
         "note": "The story draws heavily on local-language reporting, which can reach places that formal data does not. Note how it complements official statistics.",
         "questions": [
           "Where does your institution locate climate risk today: in security, development, humanitarian or environment portfolios? Who coordinates across them?",
-          "Which sources of local, community-level evidence inform your analysis?"
+          "How does your team use AI, data sources and digital tools to follow climate and security risks today, and where do they fall short in showing what is happening to women locally?"
         ]
       },
       "n-QxDnrn": {
@@ -258,6 +261,9 @@
           "How will data be shared with women's organisations and communities, not only collected about them?"
         ]
       }
-    }
+    },
+    "readTime": "40 min",
+    "forShort": "Officials, advisers, donors, UN and civil society working on peace, climate, disaster risk or gender.",
+    "takeaway": "Climate change in South Asia is a human security issue whose costs fall hardest on women, for political and economic reasons, not natural ones. Women's leadership is an under-resourced asset: integrate WPS with Climate, Peace and Security policy."
   }
 }

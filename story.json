@@ -62,12 +62,6 @@
      "length": "1 min"
     }
    },
-   "prompt": {
-    "t": "text",
-    "id": "n-CwVstK-p0",
-    "kind": "prompt-ask",
-    "html": "As you listen, notice how Norul describes women: as people who are affected, as people who act, or both?"
-   },
    "chapters": [
     {
      "href": "#n-QxDnrn",
@@ -202,19 +196,11 @@
   },
   {
    "t": "text",
-   "id": "n-ab-qc",
-   "kind": "paragraph",
-   "size": "medium",
-   "align": null,
-   "html": "This growing corpus of data is quality checked by human experts and forms the basis of the stories and evidence in W.E.A.V.E."
-  },
-  {
-   "t": "text",
    "id": "n-ab-band",
    "kind": "paragraph",
    "size": "medium",
    "align": null,
-   "html": "<strong>Used responsibly,</strong> AI lets us listen to far more voices than any research team could alone. It reads local reporting in thirteen languages every day, every story keeps a link to the outlet that first reported it, and people review what it gathers before it appears here. That way, women's experiences become part of the evidence that shapes decisions on peace and security, instead of being left out."
+   "html": "<strong>Used responsibly,</strong> AI lets us listen to far more voices than any research team could alone. This growing corpus of data is quality checked by human experts and forms the basis of the stories in W.E.A.V.E. That way, women&apos;s experiences become part of the evidence that shapes decisions on peace and security, instead of being left out."
   },
   {
    "t": "chapterbreak",

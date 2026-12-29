@@ -364,11 +364,17 @@ function setAnswer(sid, q, a) {
   if (chip) chip.replaceWith(statusChip(sid));
 }
 
-function pollEl(sid, p) {
+function itemOffset(sid) {
+  let n = 0;
+  for (const x of MOD.sections) { if (x.id === sid) break; n += x.polls.length + guideQuestions(x.id).length + (QS[x.id] || []).length; }
+  return n;
+}
+const numbered = (n, text) => { const s = el("span", "cp-n", n + "."); return [s, document.createTextNode(" " + text)]; };
+function pollEl(sid, p, n) {
   const q = { id: p.id, q: p.q, kind: "poll" };
   const val = (S.answers[p.id] || {}).a;
   const fs = el("fieldset", "cp-poll");
-  fs.append(el("legend", null, p.q));
+  const lg = el("legend"); if (n) lg.append(...numbered(n, p.q)); else lg.append(p.q); fs.append(lg);
   const name = "cp-" + p.id;
   if (p.type === "single" || p.type === "multi") {
     const opts = el("div", "cp-opts");
@@ -499,9 +505,10 @@ function fillSection(sid) {
     r.append(go);
     card.append(r);
   }
+  let num = itemOffset(s.id);
   if (s.polls.length) {
     card.append(el("p", "cp-label", s.polls.length > 1 ? "Quick polls" : "Quick poll"));
-    for (const p of s.polls) card.append(pollEl(s.id, p));
+    for (const p of s.polls) card.append(pollEl(s.id, p, ++num));
   }
   const reflect = [...guideQuestions(s.id), ...(QS[s.id] || [])];
   if (reflect.length) {
@@ -509,7 +516,7 @@ function fillSection(sid) {
     const list = el("div", "cp-reflect");
     for (const q of reflect) {
       const item = el("div", "cp-q");
-      item.append(el("p", null, q.q), textArea(s.id, q, (S.answers[q.id] || {}).a));
+      const qp = el("p"); qp.append(...numbered(++num, q.q)); item.append(qp, textArea(s.id, q, (S.answers[q.id] || {}).a));
       list.append(item);
     }
     card.append(list);

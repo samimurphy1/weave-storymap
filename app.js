@@ -637,6 +637,7 @@ function makeMap(container, opts = {}) {
   return map;
 }
 
+const INFO_LABEL = new Set(["n-ip3Q5o"]);
 const VIEWS = {
   "n-7AfBfe": ["c-fill", "c-line"],
   "n-ldwUv7": ["c-fill", "c-line", "c-weave", "r-edge", "r-stitch"],
@@ -658,16 +659,16 @@ async function addThematic(map) {
   map.addLayer({ id: "heat", type: "raster", source: "heat", layout: hidden, paint: { "raster-opacity": 0.85, "raster-fade-duration": 0 } });
   map.addLayer({ id: "eco", type: "raster", source: "eco", layout: hidden, paint: { "raster-opacity": 0.85, "raster-fade-duration": 0 } });
   map.addLayer({ id: "c-fill", type: "fill", source: "countries", layout: hidden, paint: { "fill-color": "#682218", "fill-opacity": 0.78 } });
-  map.addLayer({ id: "mask", type: "fill", source: "mask", layout: hidden, paint: { "fill-color": "#682218", "fill-opacity": 0.93 } });
+  map.addLayer({ id: "mask", type: "fill", source: "mask", layout: hidden, paint: { "fill-color": "#682218", "fill-opacity": 0.78 } });
   map.addLayer({ id: "rivers", type: "line", source: "rivers", layout: { visibility: "none", "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#57b6ff", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.6, 7, 1.8] } });
   map.addLayer({ id: "c-line", type: "line", source: "countries", layout: hidden, paint: { "line-color": "#d5b58c", "line-width": 1.6 } });
   map.addLayer({ id: "c-thin", type: "line", source: "countries", layout: hidden, paint: { "line-color": "#f3e3cf", "line-width": 0.8 } });
   if (!map.getSource("region")) map.addSource("region", { type: "geojson", data: "data/region-outline.geojson" });
   if (!map.hasImage("weave")) map.addImage("weave", weavePattern(), { pixelRatio: 2 });
   map.addLayer({ id: "c-weave", type: "fill", source: "countries", layout: hidden, paint: { "fill-pattern": "weave", "fill-opacity": 0, "fill-opacity-transition": { duration: 1400, delay: 500 } } }, "mask");
-  map.addLayer({ id: "r-edge", type: "line", source: "region", layout: { visibility: "none", "line-join": "round" }, paint: { "line-color": "#e9c46a", "line-width": 5, "line-opacity": 0, "line-opacity-transition": { duration: 1200, delay: 700 } } });
-  map.addLayer({ id: "r-stitch", type: "line", source: "region", layout: { visibility: "none", "line-cap": "round" }, paint: { "line-color": "#fbf3ea", "line-width": 1.6, "line-dasharray": [1.2, 2.4], "line-opacity": 0, "line-opacity-transition": { duration: 1200, delay: 900 } } });
-  map.setPaintProperty("c-line", "line-opacity-transition", { duration: 1600, delay: 150 });
+  map.addLayer({ id: "r-edge", type: "line", source: "region", layout: { visibility: "none", "line-join": "round" }, paint: { "line-color": "#e9c46a", "line-width": 5, "line-opacity": 0, "line-opacity-transition": { duration: 600, delay: 150 } } });
+  map.addLayer({ id: "r-stitch", type: "line", source: "region", layout: { visibility: "none", "line-cap": "round" }, paint: { "line-color": "#fbf3ea", "line-width": 1.6, "line-dasharray": [1.2, 2.4], "line-opacity": 0, "line-opacity-transition": { duration: 600, delay: 250 } } });
+  map.setPaintProperty("c-line", "line-opacity-transition", { duration: 450, delay: 0 });
 }
 
 // A small tile of crossing warp and weft threads, tinted to sit on the red fill.
@@ -715,7 +716,7 @@ function viewMap(item, story) {
       // Borders dissolve into one woven region on the second stop, and come back when the reader returns.
       const united = id === "n-ldwUv7";
       map.setPaintProperty("c-line", "line-opacity", united ? 0 : 1);
-      map.setPaintProperty("c-weave", "fill-opacity", united ? 0.7 : 0);
+      map.setPaintProperty("c-weave", "fill-opacity", 0);
       // adjacent country fills leave faint seams along shared borders when antialiased; the gold edge covers the outer rim
       map.setPaintProperty("c-fill", "fill-antialias", !united);
       map.setPaintProperty("c-weave", "fill-antialias", !united);
@@ -723,8 +724,11 @@ function viewMap(item, story) {
       map.setPaintProperty("r-stitch", "line-opacity", united ? 0.9 : 0);
       note.replaceChildren();
       const sub = story.maps && story.maps[id];
-      const label = (sub && sub.label) || media.label;
+      let label = (sub && sub.label) || media.label;
       const legend = (sub && sub.legend) || media.legend;
+      // The rivers view's label lists its data sources; it lives behind the map's "i" with the other credits.
+      const inner = box.querySelector(".maplibregl-ctrl-attrib-inner");
+      if (inner) { if (INFO_LABEL.has(id) && label) { inner.dataset.label = label; label = ""; } else delete inner.dataset.label; }
       if (label || legend) {
         const d = el("div");
         if (label) d.append(el("strong", null, label));
@@ -1287,30 +1291,34 @@ const termItem = (li, it) => { li.append(el("strong", null, it.title || it.term)
 function guideContent(id) {
   const j = JOURNEYS[id];
   const box = el("div", "guide-body");
-  box.append(el("p", "g-for", j.for), el("p", "g-time", j.time), el("p", "g-intro", j.intro));
-  const sec = (title, node) => { box.append(el("h3", null, title), node); };
-  sec("How to read", list("ol", j.howTo, (li, t) => li.append(t)));
-  sec("Things to look out for", list("ul", j.lookFor, termItem));
-  if (j.frameworks) sec(j.frameworksTitle, list("ul", j.frameworks, termItem));
-  if (j.principles) sec(j.principlesTitle, list("ul", j.principles, termItem));
+  const top = el("div", "g-lead");
+  const who = el("div", "g-who"); who.append(el("p", "g-k", "Who it is for"), el("p", "g-for", j.forShort || j.for));
+  const time = el("p", "g-time"); time.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'; time.append((j.readTime || j.time) + " read");
+  top.append(who, time);
+  const key = el("div", "g-key"); key.append(el("p", "g-k", "Key takeaway"), el("p", null, j.takeaway || j.intro));
+  box.append(top, key);
+  const fold = (title, node) => { const d = el("details", "g-fold"); d.append(el("summary", null, title), node); box.append(d); };
   const chapterNames = {};
   for (const a of document.querySelectorAll("#chapters a")) chapterNames[a.dataset.id] = a.textContent;
+  box.append(el("h3", null, "Questions to keep in mind, chapter by chapter"));
   const chap = el("div", "g-chapters");
+  let n = 0;
   for (const [cid, c] of Object.entries(j.chapters)) {
     const d = el("div", "g-chapter");
-    const h = el("h4");
-    const a = el("a", null, chapterNames[cid] || "Chapter");
-    a.href = "#" + cid;
+    const h = el("h4"); const a = el("a", null, chapterNames[cid] || (cid === "n-5cwBxY" ? "Telling the story" : "Chapter")); a.href = "#" + cid;
     a.addEventListener("click", () => document.getElementById("guide-dlg").close());
-    h.append(a);
-    d.append(h, el("p", null, c.focus || c.lens));
-    if (c.note) d.append(el("p", "g-note", c.note));
-    d.append(list("ul", c.questions, (li, q) => li.append(q)));
-    chap.append(d);
+    h.append(a); d.append(h);
+    const ol = el("ol"); ol.start = n + 1;
+    for (const q of c.questions) { ol.append(el("li", null, q)); n++; }
+    d.append(ol); chap.append(d);
   }
-  sec("Chapter by chapter: guiding questions", chap);
-  if (j.closing) sec(j.closingTitle, list("ul", j.closing, (li, t) => li.append(t)));
-  if (j.glossary) sec(j.glossaryTitle, list("ul", j.glossary, (li, g) => { li.append(el("strong", null, g.term), document.createTextNode(": " + g.text)); }));
+  box.append(chap);
+  fold("How to read", list("ol", j.howTo, (li, t) => li.append(t)));
+  fold("Things to look out for", list("ul", j.lookFor, termItem));
+  if (j.frameworks) fold(j.frameworksTitle, list("ul", j.frameworks, termItem));
+  if (j.principles) fold(j.principlesTitle, list("ul", j.principles, termItem));
+  if (j.closing) fold(j.closingTitle, list("ul", j.closing, (li, t) => li.append(t)));
+  if (j.glossary) fold(j.glossaryTitle, list("ul", j.glossary, (li, g) => { li.append(el("strong", null, g.term), document.createTextNode(": " + g.text)); }));
   return box;
 }
 
@@ -1325,11 +1333,10 @@ function openGuide(id) {
     const lb = listenBtn(body, "this guide");
     if (lb) acts.append(lb);
     const pdf = el("a", "g-pdf");
-    pdf.href = "guides/weave-guide-" + k + ".pdf";
-    pdf.target = "_blank";
-    pdf.rel = "noopener";
+    pdf.href = "guides/weave-checklist-" + k + ".docx";
+    pdf.setAttribute("download", "");
     pdf.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    pdf.append(document.createTextNode("Open the checklist (PDF)"), el("span", "sr", " for " + JOURNEYS[k].name + ", opens in a new tab"));
+    pdf.append(document.createTextNode("Download the checklist (Word)"), el("span", "sr", " for " + JOURNEYS[k].name + ", an editable file"));
     acts.append(pdf);
     body.prepend(acts);
     dlg.querySelector(".g-use").dataset.k = k;
