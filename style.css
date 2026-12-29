@@ -2254,3 +2254,5 @@ html.br-open{overflow:hidden}
 .br-x:focus-visible,.br-link:focus-visible{outline:2px solid #fbf3ea;outline-offset:2px}
 .br-frame{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:640px){.br-dlg{width:100vw;height:100dvh;border-radius:0}.br-link{display:none}.br-title{font-size:19px}}
+
+#n-fqixZc .sc-item > img[src$="leadership.svg"]{object-position:100% 50%}
