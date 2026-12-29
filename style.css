@@ -2255,4 +2255,15 @@ html.br-open{overflow:hidden}
 .br-frame{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:640px){.br-dlg{width:100vw;height:100dvh;border-radius:0}.br-link{display:none}.br-title{font-size:19px}}
 
+
+/* ===== Needs boxes: what policy can do ===== */
+#n-P50rYm .need > div{max-width:none}
+#n-P50rYm .need > div > p:not(.need-pol-k):not(.learn-more){max-width:80%}
+#n-P50rYm .need-pol{margin:16px 0 0;padding:14px 16px;border-radius:10px;background:rgba(201,150,42,.1);border-left:3px solid var(--mustard,#c9962a)}
+#n-P50rYm .need .need-pol p.need-pol-k{margin:0 0 6px;font:600 11.5px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+#n-P50rYm .need-pol ul{margin:0;padding-left:18px}
+#n-P50rYm .need .need-note{margin:12px 0 0;font-size:15.5px;font-weight:600;color:var(--brand)}
+#n-P50rYm .need .need-note a,#n-P50rYm .need-pol a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+#n-P50rYm .need-pol li{margin:4px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+
 #n-fqixZc .sc-item > img[src$="leadership.svg"]{object-position:100% 50%}

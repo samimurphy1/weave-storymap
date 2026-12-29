@@ -210,6 +210,9 @@ function needs(b) {
     const strong = li.querySelector("strong");
     const title = strong ? strong.textContent.trim() : "";
     if (strong) strong.remove();
+    const rich = n => { const out = []; n.childNodes.forEach(c => { if (c.nodeName === "A") { const x = el("a", null, c.textContent); x.href = c.getAttribute("href"); if (!c.getAttribute("href").startsWith("#")) { x.target = "_blank"; x.rel = "noopener"; } out.push(x); } else out.push(document.createTextNode(c.textContent)); }); return out; };
+    const pols = [...li.querySelectorAll("em")].map(e => { const t = rich(e); e.remove(); return t; });
+    const notes = [...li.querySelectorAll("i")].map(e => { const t = rich(e); e.remove(); return t; });
     const links = [...li.querySelectorAll("a")]; links.forEach(a => a.remove());
     let rest = li.textContent.replace(/^[,\s]+/, "").trim();
     rest = rest.charAt(0).toUpperCase() + rest.slice(1);
@@ -219,6 +222,8 @@ function needs(b) {
     ic.innerHTML = NEED_ICONS[key];
     const body = el("div");
     body.append(el("h4", null, title.charAt(0).toUpperCase() + title.slice(1)), el("p", null, rest));
+    if (pols.length) { const pb = el("div", "need-pol"); pb.append(el("p", "need-pol-k", "What policy can do")); const ul = el("ul"); pols.forEach(t => { const x = el("li"); x.append(...t); ul.append(x); }); pb.append(ul); body.append(pb); }
+    notes.forEach(t => { const p = el("p", "need-note"); p.append(...t); body.append(p); });
     if (links.length) { const lm = el("p", "learn-more"); lm.append("Learn more at: "); links.forEach((a, k) => { const x = el("a", null, a.textContent); x.href = a.getAttribute("href"); if (k) lm.append(" · "); lm.append(x); }); body.append(lm); }
     card.append(ic, body);
     wrap.append(card);
@@ -1304,7 +1309,7 @@ function guideContent(id) {
     chap.append(d);
   }
   sec("Chapter by chapter: guiding questions", chap);
-  sec(j.closingTitle, list("ul", j.closing, (li, t) => li.append(t)));
+  if (j.closing) sec(j.closingTitle, list("ul", j.closing, (li, t) => li.append(t)));
   if (j.glossary) sec(j.glossaryTitle, list("ul", j.glossary, (li, g) => { li.append(el("strong", null, g.term), document.createTextNode(": " + g.text)); }));
   return box;
 }
@@ -1367,8 +1372,8 @@ function applyJourney(id) {
   const end = document.getElementById("journey-end");
   if (end) {
     end.replaceChildren();
-    end.hidden = !journey;
-    if (journey) {
+    end.hidden = !journey || !JOURNEYS[journey].closing;
+    if (!end.hidden) {
       const j = JOURNEYS[journey];
       const head = el("div", "cg-head");
       head.append(el("h2", null, j.closingTitle));
