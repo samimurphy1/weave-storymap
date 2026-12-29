@@ -2071,6 +2071,7 @@ function countryTour(b, story) {
   // frame magnifies the map instead (same centre, closer view).
   function lensCam(t) {
     const k = cur && cur.video && cur.video.cam; if (!k || !lens) return null;
+    if (!Number.isFinite(t)) return null;
     const K = k.keys; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
     const a = K[i], b2 = K[i + 1], u = Math.max(0, Math.min(1, (t - a[0]) / (b2[0] - a[0]))), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
     const cx = a[1] + (b2[1] - a[1]) * e, cy = a[2] + (b2[2] - a[2]) * e, s = Math.exp(Math.log(a[3]) + (Math.log(b2[3]) - Math.log(a[3])) * e);
@@ -2089,7 +2090,7 @@ function countryTour(b, story) {
   let lensFlying = false;
   function lensAlign(at) {
     if (!mapReady || !lens || active !== 0 || lensFlying) return;
-    const v = lens.querySelector("video"), c = lensCam(at != null ? at : v ? v.currentTime : 0);
+    const v = lens.querySelector("video"), c = lensCam(Number.isFinite(at) ? at : v ? v.currentTime : 0);
     if (c) map.jumpTo(c);
   }
   function lensFly() {
@@ -2154,7 +2155,6 @@ function countryTour(b, story) {
         lv.requestVideoFrameCallback(step);
       });
       for (const ev of ["seeked", "timeupdate", "pause", "loadeddata"]) lv.addEventListener(ev, () => { if (lv.paused) lensAlign(); });
-      for (const ev of ["seeked", "timeupdate", "pause"]) lv.addEventListener(ev, lensAlign);
       requestAnimationFrame(placeLens);
     } else if (c.video) {
       ov.classList.add("cbc-vidcard");
