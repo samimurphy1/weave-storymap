@@ -1095,6 +1095,14 @@
      "id": "n-Q8hmZc-p0",
      "kind": "prompt-ask",
      "html": "Pick one of the women in this list. How might the same flood play out differently for her than for her neighbour?"
+    },
+    {
+     "t": "text",
+     "id": "n-gl-box",
+     "kind": "paragraph",
+     "size": "medium",
+     "align": null,
+     "html": "<span class=\"gl-a\">In South Asia, climate change doesn&apos;t create inequality between men and women. It moves through inequality that already exists.</span><span class=\"gl-b\">To effectively strengthen Climate, Peace and Security, we must approach it through a gendered lens.</span>"
     }
    ],
    "video": {
@@ -1132,14 +1140,6 @@
     "size": null,
     "align": null
    }
-  },
-  {
-   "t": "text",
-   "id": "n-gl-box",
-   "kind": "paragraph",
-   "size": "medium",
-   "align": null,
-   "html": "<span class=\"gl-a\">In South Asia, climate change doesn&apos;t create inequality between men and women. It moves through inequality that already exists.</span><span class=\"gl-b\">To effectively strengthen Climate, Peace and Security, we must approach it through a gendered lens.</span>"
   },
   {
    "t": "text",
@@ -7722,7 +7722,9 @@
   {
    "t": "highlight",
    "id": "n-empower",
-   "kicker": "Highlight · Bangladesh",
+   "kicker": "In practice",
+   "place": "Bangladesh",
+   "date": "April 2025",
    "title": "EmPower: when climate plans and finance reach women",
    "lead": "UN Women and UNEP's EmPower project shows what linking climate policy with women's leadership looks like in practice.",
    "img": {
@@ -7771,7 +7773,8 @@
    "source": {
     "label": "UN Women Asia and the Pacific, From the Ground Up (April 2025)",
     "url": "https://asiapacific.unwomen.org/en/stories/feature-story/2025/06/from-the-ground-up"
-   }
+   },
+   "segue": "Here's what it could look like in practice"
   },
   {
    "t": "text",
@@ -8669,7 +8672,7 @@
      "t": "text",
      "id": "n-APCsQK",
      "kind": "h3",
-     "html": "What comes next",
+     "html": "Take this further",
      "size": null,
      "align": null
     },

@@ -266,8 +266,11 @@ function ratings(b) {
   b.groups.forEach((g, gi) => {
     const ge = el("div", "rt-group");
     ge.dataset.g = String(gi + 1);
-    const gname = el("div", "rt-gname");
-    gname.append(el("h4", null, g.name), el("p", "rt-ask", g.ask));
+    const gname = el("button", "rt-gname rt-toggle"); gname.type = "button";
+    gname.setAttribute("aria-expanded", String(gi === 0)); gname.setAttribute("aria-controls", b.id + "-g" + gi);
+    const gt = el("span", "rt-gtext"); gt.append(el("h4", null, g.name), el("span", "rt-ask", g.ask));
+    const chev = el("span", "rt-chev"); chev.setAttribute("aria-hidden", "true");
+    gname.append(gt, el("span", "rt-gcount", g.rows.length + " statements"), chev);
     ge.append(gname);
     const ul = el("ul", "rt-rows");
     for (const r of g.rows) {
@@ -332,6 +335,10 @@ function ratings(b) {
       update();
     }
     ge.append(ul);
+    ul.id = b.id + "-g" + gi;
+    const setOpen = o => { gname.setAttribute("aria-expanded", String(o)); ul.hidden = !o; ge.classList.toggle("open", o); };
+    setOpen(gi === 0);
+    gname.addEventListener("click", () => setOpen(gname.getAttribute("aria-expanded") !== "true"));
     groupsEl.append(ge);
   });
   sec.append(groupsEl);
@@ -366,6 +373,7 @@ function ratings(b) {
     youBtn.setAttribute("aria-pressed", String(on));
     youBtn.textContent = on ? "Hide my ratings" : "Add your own ratings";
     for (const x of rowsAll) { x.yourRow.hidden = !on; x.update(); }
+    if (on) groupsEl.querySelectorAll(".rt-toggle[aria-expanded=false]").forEach(t => t.click());
     submitRow.hidden = !on;
     summary();
   });
@@ -2739,7 +2747,9 @@ function explorerGrid(b) {
   sec.append(el("p", "exg-how", "Choose a story below or a point on the map to read it on the map."));
   const mapBox = el("div", "map-box exg-map"), box = el("div", "map"); mapBox.append(box);
   const grid = el("ol", "exg-tiles"); grid.setAttribute("aria-label", b.places.length + " stories");
-  sec.append(mapBox, grid);
+  const side = el("div", "exg-side"); side.append(el("p", "exg-side-k", b.places.length + " stories · scroll to see them all"), grid);
+  const lay = el("div", "exg-lay"); lay.append(mapBox, side);
+  sec.append(lay);
   let map = null, mks = [], pop = null, want = -1;
   const firstImg = p => ((p.media && p.media.items) || [p.media]).find(m => m && m.t === "image");
   const story = (p, i) => {
@@ -2759,7 +2769,8 @@ function explorerGrid(b) {
     want = i;
     tiles.forEach((t, j) => { t.classList.toggle("on", j === i); t.querySelector("button").setAttribute("aria-pressed", String(j === i)); });
     mks.forEach((m, j) => m.classList.toggle("on", j === i));
-    if (fromTile) mapBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    if (fromTile) { const r = mapBox.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) mapBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
+    else { const t = tiles[i]; grid.scrollTo({ top: t.offsetTop - grid.offsetTop - 8, behavior: reduceMotion ? "auto" : "smooth" }); }
     if (!map) return;
     if (pop) { pop.remove(); pop = null; }
     const p = b.places[i];
@@ -2825,7 +2836,11 @@ function highlightBox(b) {
   const sec = el("section", "hlbox"); sec.id = b.id;
   const fig = el("figure", "hl-fig"); const im = el("img"); im.src = b.img.src; im.alt = b.img.alt; im.loading = "lazy";
   fig.append(im, el("figcaption", null, b.img.caption + " Photo: " + b.img.credit));
-  const hd = el("div", "hl-head"); hd.append(el("p", "hl-k", b.kicker), el("h3", "hl-h", b.title), el("p", "hl-lead", b.lead));
+  const hd = el("div", "hl-head"); const meta = el("div", "hl-meta");
+  const pinEl = el("span", "hl-place"); pinEl.innerHTML = "<svg viewBox='0 0 24 24' aria-hidden='true' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>"; pinEl.append(b.place);
+  const dt = el("span", "hl-date"); dt.innerHTML = "<svg viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>"; dt.append("Reported " + b.date);
+  meta.append(el("span", "hl-k", b.kicker), pinEl, dt);
+  hd.append(meta, el("h3", "hl-h", b.title), el("p", "hl-lead", b.lead));
   const lb = listenBtn(sec, "this highlight"); if (lb) hd.prepend(lb);
   const st = el("ul", "hl-stats");
   for (const [n, t] of b.stats) { const li = el("li"); li.append(el("b", null, n), el("span", null, t)); st.append(li); }
@@ -2837,6 +2852,9 @@ function highlightBox(b) {
   const body = el("div", "hl-body"); body.append(hd, st, pts);
   const side = el("div", "hl-foot"); side.append(q, gap, src);
   sec.append(fig, body, side);
-  return sec;
+  if (!b.segue) return sec;
+  const wrap = el("div", "hl-wrap"); const go = el("p", "hl-go", b.segue); go.id = b.id + "-go";
+  wrap.append(go, sec);
+  return wrap;
 }
 }
