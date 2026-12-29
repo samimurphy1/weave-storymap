@@ -5,6 +5,7 @@ const { el, store } = W;
 const CFG = window.STORY_CONFIG || {};
 const KEY = "weave-participant";
 const WIDE = matchMedia("(min-width: 1180px)");
+const SIDE = matchMedia("(min-width: 760px)");
 const uid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const fresh = () => ({ id: uid(), mode: null, profile: {}, guide: null, emailCopy: false, answers: {}, sections: {}, ratings: null, finished: false, startedAt: null });
 
@@ -320,7 +321,7 @@ function buildPanel() {
   toggle.addEventListener("click", () => openPanel(!document.body.classList.contains("cp-open")));
   document.body.append(panel, toggle);
   panel.addEventListener("focusout", () => setTimeout(() => { if (pending && !panel.contains(document.activeElement)) { const p = pending; pending = null; showSection(p); } }, 0));
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !WIDE.matches && document.body.classList.contains("cp-open")) openPanel(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !SIDE.matches && document.body.classList.contains("cp-open")) openPanel(false); });
 }
 function setPanelVisible() {
   document.body.classList.toggle("has-companion", !!S.mode);
@@ -476,7 +477,7 @@ function fillSection(sid) {
     const inv = el("div", "cp-invite");
     inv.append(el("p", null, S.mode === "read" ? "You're reading without polls. Want to take part? It's optional and you can stay anonymous." : "Answer these as you read. Join in first so your answers can be collected."));
     const j = el("button", "cp-mini", "Join in"); j.type = "button";
-    j.addEventListener("click", () => { if (!WIDE.matches) openPanel(false); jump("how-to-read"); });
+    j.addEventListener("click", () => { if (!SIDE.matches) openPanel(false); jump("how-to-read"); });
     inv.append(j);
     card.append(inv);
   }
@@ -499,7 +500,7 @@ function fillSection(sid) {
       if (!c) return;
       const you = c.querySelector(".rt-you");
       if (you && you.getAttribute("aria-pressed") !== "true") you.click();
-      if (!WIDE.matches) openPanel(false);
+      if (!SIDE.matches) openPanel(false);
       c.scrollIntoView({ behavior: W.reduceMotion ? "auto" : "smooth", block: "start" });
     });
     r.append(go);
@@ -529,7 +530,7 @@ function fillSection(sid) {
   const msg = el("p", "cp-msg");
   msg.setAttribute("role", "status");
   saveB.addEventListener("click", async () => {
-    if (!joined()) { if (!WIDE.matches) openPanel(false); jump("how-to-read"); return; }
+    if (!joined()) { if (!SIDE.matches) openPanel(false); jump("how-to-read"); return; }
     const any = hasAnswers(s);
     if (!any) { msg.textContent = "Answer at least one question, or choose Skip this section."; return; }
     S.sections[s.id] = "done"; save();

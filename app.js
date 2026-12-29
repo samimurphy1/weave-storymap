@@ -583,6 +583,8 @@ function audio(m) {
 }
 
 function embed(m) {
+  const yt = /(?:youtu\.be\/|[?&]v=)([\w-]{11})/.exec(m.url || "");
+  if (yt && typeof ytCard === "function") return ytCard({ id: yt[1], title: "Watch: " + decode(m.title || m.caption || "the video"), credit: m.credit || "YouTube" });
   const a = el("a", "embed");
   a.href = m.url; a.target = "_blank"; a.rel = "noopener";
   a.append(el("strong", null, "▶ " + decode(m.title || m.caption || "Watch the video")));
@@ -1468,6 +1470,8 @@ function render(story) {
     else if (b.t === "naptimeline") block(napTimeline(b));
     else if (b.t === "compound") block(compoundBox(b));
     else if (b.t === "highlight") block(highlightBox(b));
+    else if (b.t === "dsgap") block(dsGap(b));
+    else if (b.t === "watchshelf") block(watchShelf(b));
     else if (b.t === "lackpolicy") block(lackPolicy(b));
     else if (b.t === "tour") block(b.subtype && b.subtype.startsWith("explorer") ? explorerGrid(b) : guidedTour(b));
   }
@@ -1819,7 +1823,7 @@ function countryTour(b, story) {
     if (can) { e.preventDefault(); p.scrollTop += e.deltaY; }
   }, { passive: false });
   tourPanels.addEventListener("scroll", () => { if (tourPanels.scrollTop > 60) hint.classList.add("gone"); }, { passive: true });
-  const padL = () => Math.min(tourPanels.clientWidth * 0.5, ((tourPanels.querySelector(".cbc-stop") || {}).offsetWidth || 0) + 50);
+  const padL = () => { const c = tourPanels.querySelector(".cbc-stop"); if (!c) return 0; const r = c.getBoundingClientRect(), p = tourPanels.getBoundingClientRect(); return Math.min(tourPanels.clientWidth * 0.5, (r.width ? r.right - p.left : c.offsetWidth) + 40); };
 
   const dlg = el("dialog", "cbc-dlg");
   sec.append(dlg);
@@ -1908,15 +1912,15 @@ function countryTour(b, story) {
     const s = stops[i];
     mks.forEach((m, j) => m.classList.toggle("on", j === i));
     if (!s && lens && cur.video && cur.video.cam) { lensFly(); return; }
-    if (!s) return fitCountry();
+    if (!s || s === "seg") return fitCountry();
     travel([s.lng, s.lat], Math.min(s.zoom ?? 7, MAX_ZOOM));
   };
   function placeTour() {
     if (!mapReady || !cur) return;
     mks.forEach(m => m.remove()); mks = [];
     stops.forEach((s, i) => {
-      if (!s) { mks.push(el("span")); return; }
-      const mk = el("button", "marker", String(i)); mk.type = "button";
+      if (!s || s === "seg") { mks.push(el("span")); return; }
+      const mk = el("button", "marker", String(stops.slice(1, i + 1).filter(x => x && x !== "seg").length)); mk.type = "button";
       mk.addEventListener("click", ev => { ev.stopPropagation(); const c = tourPanels.querySelectorAll(".cbc-stop")[i]; if (c) tourPanels.scrollTo({ top: c.offsetTop - tourPanels.clientHeight * 0.3, behavior: reduceMotion ? "auto" : "smooth" }); });
       new maplibregl.Marker({ element: mk }).setLngLat([s.lng, s.lat]).addTo(map);
       mks.push(mk);
@@ -1951,7 +1955,7 @@ function countryTour(b, story) {
     const img = ((p.media && p.media.items) || [p.media]).find(m => m && m.t === "image");
     if (img) { const f = el("figure", "cbc-dimg"); const i = el("img"); i.src = img.src; i.alt = decode(img.alt || ""); f.append(i); if (img.attribution) f.append(el("figcaption", null, "Photo: " + decode(img.attribution))); dlg.append(f); }
     const body = el("div", "cbc-dbody");
-    body.append(el("span", "ct-flag", "Living Signals"), el("h3", null, what), el("p", "ct-where", where));
+    body.append(el("p", "ls-when", [p.date, (p.place || where).replace(/^National, /, "")].filter(Boolean).join(" \u00b7 ")), el("h3", null, what));
     for (const blk of p.blocks || []) { const n = text(blk); if (n) { if (blk.id.endsWith("-src")) n.classList.add("ct-src"); body.append(n); } }
     const pp = pillarPills(p.pillar); if (pp) body.append(pp);
     dlg.append(body);
@@ -2071,7 +2075,7 @@ function countryTour(b, story) {
       x1 = Math.min(x1, ox + (X - B[0]) * ppm - mw / 2 - 2); x0 = Math.max(x0, ox + (X - B[2]) * ppm + mw / 2 + 2);
       y1 = Math.min(y1, oy + (B[3] - Y) * ppm - mh / 2 - 2); y0 = Math.max(y0, oy + (B[1] - Y) * ppm + mh / 2 + 2);
     }
-    return [Math.min(Math.max(x, x0), x1), Math.min(Math.max(y, y0), y1)];
+    return [x, y];
   }
   // Where the map must sit so that what the clip shows at time t lies exactly under the frame. Before the clip reaches
   // Nepal it is zoomed out wider than the map can go without showing the image's edge, so for those first seconds the
@@ -2087,24 +2091,27 @@ function countryTour(b, story) {
     const gx = cx + (half - k.ox) / s, gy = cy + (half - k.oy) / s;
     const X = k.bounds[0] + gx * (k.bounds[2] - k.bounds[0]) / k.iw, Y = k.bounds[3] - gy * (k.bounds[3] - k.bounds[1]) / k.ih;
     const mPerGrid = (k.bounds[2] - k.bounds[0]) / k.iw, W = 2 * Math.PI * R;
-    const z = Math.max(Math.log2(s * inner / k.stage / mPerGrid * W / 512), zFloor());
+    const zRaw = Math.log2(s * inner / k.stage / mPerGrid * W / 512), z = Math.max(zRaw, zFloor() - 1);
     const ppm = 512 * Math.pow(2, z) / W;
     const tb = tourBox.getBoundingClientRect(), tm = tourMap.getBoundingClientRect();
     const dx = tb.left + parseFloat(lens.style.left) + size / 2 - (tm.left + tm.width / 2);
     const dy = tb.top + parseFloat(lens.style.top) + size / 2 - (tm.top + tm.height / 2);
-    return { center: [toLng(X - dx / ppm), toLat(Y + dy / ppm)], zoom: z, padding: { left: 0, top: 0, right: 0, bottom: 0 } };
+    return { center: [toLng(X - dx / ppm), toLat(Y + dy / ppm)], zoom: z, padding: { left: 0, top: 0, right: 0, bottom: 0 }, mag: Math.pow(2, z - zRaw) };
   }
   let lensFlying = false;
   function lensAlign(at) {
     if (!mapReady || !lens || active !== 0 || lensFlying) return;
     const v = lens.querySelector("video"), c = lensCam(Number.isFinite(at) ? at : v ? v.currentTime : 0);
-    if (c) map.jumpTo(c);
+    if (!c) return;
+    if (v) v.style.transform = c.mag > 1.001 ? "scale(" + c.mag.toFixed(4) + ")" : "";
+    map.jumpTo({ center: c.center, zoom: c.zoom, padding: c.padding });
   }
   function lensFly() {
     const v = lens.querySelector("video"), c = lensCam(v ? v.currentTime : 0); if (!c) return;
+    if (v) v.style.transform = c.mag > 1.001 ? "scale(" + c.mag.toFixed(4) + ")" : "";
     lensFlying = true;
     map.once("moveend", () => { lensFlying = false; lensAlign(); });
-    map.flyTo({ ...c, duration: reduceMotion ? 1600 : 2600, curve: 1.5, essential: true });
+    map.flyTo({ center: c.center, zoom: c.zoom, padding: c.padding, duration: reduceMotion ? 1600 : 2600, curve: 1.5, essential: true });
   }
   function lensLoop() { const v = lens && lens.querySelector("video"); if (!v || v.paused) return; lensAlign(); requestAnimationFrame(lensLoop); }
   const pin = el("span", "cbc-lens-pin"); pin.setAttribute("aria-hidden", "true");
@@ -2133,7 +2140,8 @@ function countryTour(b, story) {
     hint.classList.remove("gone");
     for (const [n, t] of Object.entries(tabBtn)) { t.setAttribute("aria-selected", String(n === name)); t.classList.toggle("on", n === name); }
 
-    stops = [null, ...c.places];
+    const firstLs = c.places.findIndex(p => p.ls);
+    stops = [null, ...(firstLs > 0 || firstLs === 0 ? [...c.places.slice(0, firstLs), "seg", ...c.places.slice(firstLs)] : c.places)];
     tourPanels.replaceChildren();
     tourPanels.scrollTop = 0;
     const ov = el("div", "card cbc-stop cbc-profile");
@@ -2143,6 +2151,7 @@ function countryTour(b, story) {
       ov.classList.add("cbc-lenscard");
       lens = el("div", "cbc-lens");
       const fr = el("div", "cbc-lens-frame"); fr.append(clipPlayer(c));
+      { const lv0 = fr.querySelector(".clip-v"), wrap = el("div", "clip-vw"); lv0.replaceWith(wrap); wrap.append(lv0); }
       lens.append(fr, el("span", "cbc-lens-handle"));
       tourBox.append(pin, lens);
       ov.append(el("p", "cbc-lens-lead", "Watch the one-minute overview in the magnifier on the map, then scroll to follow the tour."));
@@ -2175,10 +2184,23 @@ function countryTour(b, story) {
     } else if (c.profile) profile(c, ov);
     tourPanels.append(ov);
     for (const p of c.places) {
+      if (p.ls && p === c.places.find(q => q.ls)) {
+        const seg = el("div", "card cbc-stop cbc-seg");
+        seg.append(el("p", "cbc-seg-k", c.name), el("p", "cbc-seg-t", "We\u2019ll now look at contemporary developments through Living Signals."));
+        tourPanels.append(seg);
+      }
       const card = el("div", "card cbc-stop");
-      if (p.ls) card.append(el("span", "ct-flag", "Living Signals"));
-      const h = p.title && text(p.title); if (h) card.append(h);
-      for (const x of p.blocks || []) { const n = inline(x); if (n) card.append(n); }
+      let h;
+      if (p.ls) {
+        const { what, where } = p.place ? { what: decode(p.title.html), where: "" } : splitTitle(p.title.html);
+        card.append(el("p", "ls-when", [p.date, (p.place || where).replace(/^National, /, "")].filter(Boolean).join(" \u00b7 ")));
+        h = el("h3", null, what);
+      } else h = p.title && text(p.title);
+      if (h) card.append(h);
+      for (const x of p.blocks || []) {
+        if (x.t === "stats") { const ul = el("ul", "cbc-stats"); for (const [n2, t2] of x.items) { const li = el("li"); li.append(el("b", null, n2), el("span", null, t2)); ul.append(li); } card.append(ul); continue; }
+        const n = inline(x); if (n) { if (x.id && x.id.endsWith("-src")) n.classList.add("ct-src"); card.append(n); }
+      }
       const m = inline(p.media); if (m) card.append(m);
       tourPanels.append(card);
     }
@@ -2198,7 +2220,7 @@ function countryTour(b, story) {
       const t = el("button", "cbc-tile"); t.type = "button";
       const img = ((p.media && p.media.items) || [p.media]).find(m => m && m.t === "image");
       if (img) { const i = el("img"); i.src = img.src; i.alt = ""; i.loading = "lazy"; t.append(i); }
-      const cap = el("span", "cbc-tile-t"); cap.append(el("span", "cbc-tile-w", where), el("span", "cbc-tile-h", what));
+      const cap = el("span", "cbc-tile-t"); cap.append(el("span", "cbc-tile-w", [p.date, (p.place || where).replace(/^National, /, "")].filter(Boolean).join(" \u00b7 ")), el("span", "cbc-tile-h", what));
       t.append(cap);
       t.addEventListener("click", () => openStory(p));
       row.append(t);
@@ -2692,15 +2714,17 @@ function beyondMap(b) {
   const head = el("div", "by-head");
   head.append(el("p", "by-kicker", b.kicker), el("h3", "by-title", b.title), el("p", "by-lead", b.lead));
   sec.append(head);
+  const plain = !!b.noEvidence;
   const step = (i, s) => {
-    const st = el("div", "by-step"); st.dataset.n = i + 1;
-    const sh = el("div", "by-sh"); sh.append(el("span", "by-n", String(i + 1)), el("h4", null, s.h));
+    const st = el("div", "by-step" + (plain ? " by-plain" : "")); if (!plain) st.dataset.n = i + 1;
+    const sh = el("div", "by-sh"); if (!plain) sh.append(el("span", "by-n", String(i + 1))); sh.append(el("h4", null, s.h));
     st.append(sh);
     const body = el("div", "by-body"); st.append(body);
     sec.append(st);
     return body;
   };
-  // 1: the briefs and the download
+  // 1: the briefs and the download (hidden on the live site until the custom reports are ready)
+  if (!plain) {
   const s1 = step(0, b.steps[0]);
   s1.append(el("p", "by-p", b.steps[0].p));
   const sh = briefShelf({ ...b, cta: null });
@@ -2710,6 +2734,7 @@ function beyondMap(b) {
   const a = el("a", "bs-btn ghost", b.steps[0].csv.label); a.href = b.steps[0].csv.href; a.setAttribute("download", "weave-stories.csv");
   dl.append(a, el("p", null, b.steps[0].csv.note));
   s1.append(dl);
+  }
   // 2: what Living Signals does beyond this sample
   const s2b = b.steps[1], s2 = step(1, s2b);
   const cols = el("div", "by-cols");
@@ -2723,7 +2748,7 @@ function beyondMap(b) {
   if (s2b.video) cols.append(video(s2b.video));
   s2.append(cols);
   // 3: pilot first, series as the lighter option
-  const c = b.cta, s3 = step(2, b.steps[2]);
+  const c = b.cta, s3 = plain ? s2 : step(2, b.steps[2]);
   const row = el("div", "by-pilot");
   const pm = el("div", "bs-cta-c monitor");
   pm.append(el("p", "bs-cta-k", c.monitor.k), el("h4", null, c.monitor.h), el("p", null, c.monitor.p2));
@@ -2895,6 +2920,49 @@ function compoundBox(b) {
 }
 
 
+function ytCard(v) {
+  const fig = el("figure", "yt");
+  const btn = el("button", "yt-play"); btn.type = "button"; btn.setAttribute("aria-label", "Play video: " + v.title);
+  const im = el("img"); im.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; im.alt = ""; im.loading = "lazy";
+  const ic = el("span", "yt-ic"); ic.innerHTML = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5v14l11-7z' fill='currentColor'/></svg>";
+  btn.append(im, ic);
+  btn.addEventListener("click", () => {
+    const fr = el("iframe"); fr.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0"; fr.title = v.title;
+    fr.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; fr.allowFullscreen = true; fr.referrerPolicy = "strict-origin-when-cross-origin";
+    btn.replaceWith(fr);
+  });
+  const cap = el("figcaption"); cap.append(el("b", null, v.title)); if (v.credit) cap.append(el("span", null, " · " + v.credit));
+  fig.append(btn, cap);
+  return fig;
+}
+function dsGap(b) {
+  const sec = el("section", "dsg"); sec.id = b.id;
+  const hd = el("div", "dsg-head"); hd.append(el("p", "dsg-k", b.kicker), el("h3", "dsg-h", b.title), el("p", "dsg-lead", b.lead));
+  const lb = listenBtn(sec, "this panel"); if (lb) hd.prepend(lb);
+  const paper = el("div", "dsg-col"); paper.append(el("p", "dsg-sub", "On paper"));
+  const ul = el("ul", "dsg-paper"); for (const [n, t] of b.paper) { const li = el("li"); li.append(el("b", null, n), el("span", null, t)); ul.append(li); } paper.append(ul);
+  const money = el("div", "dsg-col"); money.append(el("p", "dsg-sub", "In the budget"));
+  const pct = Math.round(b.money.have / b.money.need * 100);
+  const bar = el("div", "dsg-bar"); bar.setAttribute("role", "img"); bar.setAttribute("aria-label", pct + "% of the yearly need is funded");
+  const fill = el("span", "dsg-fill"); fill.style.width = pct + "%"; fill.append(el("em", null, pct + "% funded")); bar.append(fill);
+  money.append(bar, el("p", "dsg-ml", b.money.label), el("p", "dsg-note", b.money.note));
+  const grid = el("div", "dsg-grid"); grid.append(paper, money);
+  const asks = el("div", "dsg-asks"); asks.append(el("p", "dsg-sub", b.asksTitle));
+  const ol = el("ol"); for (const a of b.asks) ol.append(el("li", null, a)); asks.append(ol);
+  const main = el("div", "dsg-main"); main.append(hd, grid, asks);
+  const side = el("div", "dsg-side"); side.append(ytCard(b.video));
+  const src = el("p", "learn-more dsg-src"); src.append("Source: "); const a = el("a", null, b.src.label); a.href = b.src.url; a.target = "_blank"; a.rel = "noopener"; src.append(a, ". ");
+  const m = el("a", null, b.more.label + " \u2197"); m.href = b.more.url; m.target = "_blank"; m.rel = "noopener"; src.append(m);
+  sec.append(main, side, src);
+  return sec;
+}
+function watchShelf(b) {
+  const sec = el("section", "wsh"); sec.id = b.id;
+  sec.append(el("p", "dsg-k", b.kicker), el("h3", "wsh-h", b.title), el("p", "wsh-lead", b.lead));
+  const row = el("div", "wsh-row"); for (const v of b.videos) row.append(ytCard(v)); sec.append(row);
+  const src = el("p", "learn-more"); src.append(b.credit + ". "); const m = el("a", null, b.more.label + " \u2197"); m.href = b.more.url; m.target = "_blank"; m.rel = "noopener"; src.append(m); sec.append(src);
+  return sec;
+}
 function highlightBox(b) {
   const sec = el("section", "hlbox"); sec.id = b.id;
   const fig = el("figure", "hl-fig"); const im = el("img"); im.src = b.img.src; im.alt = b.img.alt; im.loading = "lazy";

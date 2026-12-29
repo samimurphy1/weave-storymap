@@ -1202,11 +1202,9 @@
         },
         {
          "t": "text",
-         "id": "n-8Si3ZT",
+         "id": "n-8Si3ZT-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://progressive.international/wire/2026-08-18-nepals-rising-ranks-of-women-farmers/en/\" rel=\"noopener noreferrer\" target=\"_blank\">Progressive international</a> ",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://progressive.international/wire/2026-08-18-nepals-rising-ranks-of-women-farmers/en/\" rel=\"noopener noreferrer\" target=\"_blank\">Progressive International</a>"
         }
        ],
        "media": {
@@ -1242,34 +1240,36 @@
        },
        "blocks": [
         {
-         "t": "text",
-         "id": "n-xd46Er",
-         "kind": "paragraph",
-         "html": "<span class=\"sm-text-color-bodyMutedColor\">7 out of every 10 farmers in Nepal are women. </span><span class=\"sm-text-color-bodyMutedColor\"><strong>Yet, only 20% of women hold land ownership rights.</strong></span><span class=\"sm-text-color-bodyMutedColor\"> </span>",
-         "size": null,
-         "align": null
+         "t": "stats",
+         "id": "n-land-stats",
+         "items": [
+          [
+           "7 in 10",
+           "farmers in Nepal are women"
+          ],
+          [
+           "20%",
+           "of women hold land ownership rights"
+          ]
+         ]
         },
         {
          "t": "text",
-         "id": "n-pldgJi",
+         "id": "n-land-p1",
          "kind": "paragraph",
-         "html": "<span class=\"sm-text-color-bodyMutedColor\">To push against this, national policies discount women&apos;s land registration fees by  25-30%. While this is increasing women&apos;s land ownership on paper, social inequalities de facto keep land management decisions and access to fuel, machinery, and irrigation under a man&apos;s authority.</span>",
-         "size": null,
-         "align": null
+         "html": "<strong>Policy is trying to close the gap.</strong> Women pay 25&ndash;30% less to register land in their name."
         },
         {
          "t": "text",
-         "id": "n-pldgJi-p0",
-         "kind": "prompt-ask",
-         "html": "What is the difference between owning land on paper and deciding how it is used?"
+         "id": "n-land-p2",
+         "kind": "paragraph",
+         "html": "That is raising ownership on paper. In practice, men still decide how the land is used, and control fuel, machinery and irrigation."
         },
         {
          "t": "text",
-         "id": "n-jeHi3Y",
+         "id": "n-jeHi3Y-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://globalpressjournal.com/asia/nepal/women-land-nepal-husbands-still-charge/index.html\" rel=\"noopener noreferrer\" target=\"_blank\">Global Press Journal</a> <a href=\"https://news.mongabay.com/2026/09/in-nepal-women-seek-ownership-rights-to-the-lands-they-tend/\" rel=\"noopener noreferrer\" target=\"_blank\">Mongabay</a> <a href=\"https://reliefweb.int/report/world/brief-women-peace-and-climate-security-asia-and-pacific\" rel=\"noopener noreferrer\" target=\"_blank\">Relief Web</a> <a href=\"https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1654941/full\" rel=\"noopener noreferrer\" target=\"_blank\">(Begho et. al, 2025)</a> ",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://globalpressjournal.com/asia/nepal/women-land-nepal-husbands-still-charge/index.html\" rel=\"noopener noreferrer\" target=\"_blank\">Global Press Journal</a> · <a href=\"https://news.mongabay.com/2026/09/in-nepal-women-seek-ownership-rights-to-the-lands-they-tend/\" rel=\"noopener noreferrer\" target=\"_blank\">Mongabay</a> · <a href=\"https://reliefweb.int/report/world/brief-women-peace-and-climate-security-asia-and-pacific\" rel=\"noopener noreferrer\" target=\"_blank\">ReliefWeb</a> · <a href=\"https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1654941/full\" rel=\"noopener noreferrer\" target=\"_blank\">Begho et al., 2025</a>"
         }
        ],
        "media": {
@@ -1314,11 +1314,9 @@
         },
         {
          "t": "text",
-         "id": "n-bS4SBM",
+         "id": "n-bS4SBM-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.fao.org/woman-farmer-2026/en\" rel=\"noopener noreferrer\" target=\"_blank\">FAO</a> <a href=\"https://reliefweb.int/report/world/brief-women-peace-and-climate-security-asia-and-pacific\" rel=\"noopener noreferrer\" target=\"_blank\">Relief Web</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.fao.org/woman-farmer-2026/en\" rel=\"noopener noreferrer\" target=\"_blank\">FAO</a> · <a href=\"https://reliefweb.int/report/world/brief-women-peace-and-climate-security-asia-and-pacific\" rel=\"noopener noreferrer\" target=\"_blank\">ReliefWeb</a>"
         }
        ],
        "media": null
@@ -1340,11 +1338,9 @@
        "blocks": [
         {
          "t": "text",
-         "id": "n-nh72xt",
+         "id": "n-nh72xt-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://zcralliance.org/resources/item/the-silent-suffering/\" rel=\"noopener noreferrer\" target=\"_blank\">Zurich Climate Resilience Alliance</a> ",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://zcralliance.org/resources/item/the-silent-suffering/\" rel=\"noopener noreferrer\" target=\"_blank\">Zurich Climate Resilience Alliance</a>"
         }
        ],
        "media": {
@@ -1356,9 +1352,9 @@
           "id": "n-A0q5D2",
           "url": "https://youtu.be/Sd1W0zyjZuY?si=mZC05hr32kR_ItyC&t=6",
           "title": "The Silent Suffering",
-          "description": "In the plains of Madhesh Province, rising temperatures and frequent heatwaves are becoming a harsh reality. While entire communities are affected, women often carry the heaviest burden, continuing their daily work such as cooking, collecting water, caring for families, and working outdoors despite the extreme heat.",
           "caption": "The Silent Suffering",
-          "thumb": "https://i.ytimg.com/vi/Sd1W0zyjZuY/hqdefault.jpg"
+          "thumb": "https://i.ytimg.com/vi/Sd1W0zyjZuY/hqdefault.jpg",
+          "credit": "Prosper Global, on YouTube"
          }
         ]
        }
@@ -1628,11 +1624,9 @@
         },
         {
          "t": "text",
-         "id": "n-gAthgB",
+         "id": "n-gAthgB-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://pulitzercenter.org/stories/sri-lanka-climate-change-traps-women-farmers-exploitative-cycle-economic-violence\" rel=\"noopener noreferrer\" target=\"_blank\">Pulitzer Center</a> <a href=\"https://foreignpolicy.com/2025/04/08/sri-lanka-climate-change-agriculture-women-farmers-migration-middle-east/\" rel=\"noopener noreferrer\" target=\"_blank\">Foreign Policy</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://pulitzercenter.org/stories/sri-lanka-climate-change-traps-women-farmers-exploitative-cycle-economic-violence\" rel=\"noopener noreferrer\" target=\"_blank\">Pulitzer Center</a> · <a href=\"https://foreignpolicy.com/2025/04/08/sri-lanka-climate-change-agriculture-women-farmers-migration-middle-east/\" rel=\"noopener noreferrer\" target=\"_blank\">Foreign Policy</a>"
         }
        ],
        "media": {
@@ -1685,11 +1679,9 @@
         },
         {
          "t": "text",
-         "id": "n-kSNSsg",
+         "id": "n-kSNSsg-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://pulitzercenter.org/stories/sri-lanka-climate-change-traps-women-farmers-exploitative-cycle-economic-violence\" rel=\"noopener noreferrer\" target=\"_blank\">Pulitzer Center</a> ",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://pulitzercenter.org/stories/sri-lanka-climate-change-traps-women-farmers-exploitative-cycle-economic-violence\" rel=\"noopener noreferrer\" target=\"_blank\">Pulitzer Center</a>"
         }
        ],
        "media": {
@@ -1742,11 +1734,9 @@
         },
         {
          "t": "text",
-         "id": "n-FMCmNC",
+         "id": "n-FMCmNC-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://srilanka.un.org/sites/default/files/2025-09/WR-ClimateSecurityAssessment-PRINT_FINAL_English%20%281%29_compressed.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">UNDP-DPPA</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://srilanka.un.org/sites/default/files/2025-09/WR-ClimateSecurityAssessment-PRINT_FINAL_English%20%281%29_compressed.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">UNDP-DPPA</a>"
         }
        ],
        "media": null
@@ -1787,9 +1777,7 @@
          "t": "text",
          "id": "ls-104-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.lankanewspapers.com/2026/12/10/navy-rescues-ten-garment-workers-after-bus-swept-off-road-by-deduru-oya-floodwaters-in-puttalam\" rel=\"noopener noreferrer\" target=\"_blank\">Lanka Newspapers</a>, 9 December 2026",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.lankanewspapers.com/2026/12/10/navy-rescues-ten-garment-workers-after-bus-swept-off-road-by-deduru-oya-floodwaters-in-puttalam\" rel=\"noopener noreferrer\" target=\"_blank\">Lanka Newspapers</a>"
         }
        ],
        "media": {
@@ -1807,7 +1795,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "9 December 2026"
       }
      ],
      "signals": [],
@@ -2054,11 +2043,9 @@
         },
         {
          "t": "text",
-         "id": "n-B5cJ2B",
+         "id": "n-B5cJ2B-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.unwomen.org/en/news-stories/press-briefing/2025/09/press-briefing-by-un-women-on-urgent-aid-for-afghan-women\" rel=\"noopener noreferrer\" target=\"_blank\">UN Women</a> <a href=\"https://unhabitat.org/gender-based-adaptation-to-climate-change-in-afghanistan\" rel=\"noopener noreferrer\" target=\"_blank\">UN Habitat</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.unwomen.org/en/news-stories/press-briefing/2025/09/press-briefing-by-un-women-on-urgent-aid-for-afghan-women\" rel=\"noopener noreferrer\" target=\"_blank\">UN Women</a> · <a href=\"https://unhabitat.org/gender-based-adaptation-to-climate-change-in-afghanistan\" rel=\"noopener noreferrer\" target=\"_blank\">UN Habitat</a>"
         }
        ],
        "media": {
@@ -2103,11 +2090,9 @@
         },
         {
          "t": "text",
-         "id": "n-uGcUrz",
+         "id": "n-uGcUrz-src",
          "kind": "paragraph",
-         "html": "<em> </em><a href=\"https://unhabitat.org/sites/default/files/2026/04/gender-based_adaptation_to_climate_change_in_afghanistan_final_1.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">UN Habitat</a> <a href=\"https://multimedia.unwomen.org/asset-management/2AE5S91ZKE2?&WS=AssetManagement&Flat=FP\" rel=\"noopener noreferrer\" target=\"_blank\">UN Women</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://unhabitat.org/sites/default/files/2026/04/gender-based_adaptation_to_climate_change_in_afghanistan_final_1.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">UN Habitat</a> · <a href=\"https://multimedia.unwomen.org/asset-management/2AE5S91ZKE2?&WS=AssetManagement&Flat=FP\" rel=\"noopener noreferrer\" target=\"_blank\">UN Women</a>"
         }
        ],
        "media": {
@@ -2147,15 +2132,7 @@
          "t": "text",
          "id": "ls-17-p0",
          "kind": "paragraph",
-         "html": "In Badghis province, drought has destroyed crops and livestock and left families in debt. Some are marrying off their daughters early. Zarin TV reported this in a news bulletin, drawing on accounts girls gave the Afghan outlet 8am and on reporting by The Guardian.",
-         "size": null,
-         "align": null
-        },
-        {
-         "t": "text",
-         "id": "ls-17-p1",
-         "kind": "paragraph",
-         "html": "It shows how drought can turn into harm for girls when families run out of money.",
+         "html": "In Badghis province, drought has destroyed crops and livestock and left families in debt. Some are marrying off their daughters early.",
          "size": null,
          "align": null
         },
@@ -2163,9 +2140,7 @@
          "t": "text",
          "id": "ls-17-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://zarintv.com/2026101762790\" rel=\"noopener noreferrer\" target=\"_blank\">Zarin TV</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://zarintv.com/2026101762790\" rel=\"noopener noreferrer\" target=\"_blank\">Zarin TV</a>"
         }
        ],
        "media": {
@@ -2183,7 +2158,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "17 October 2026"
       },
       {
        "id": "ls-114",
@@ -2213,9 +2189,7 @@
          "t": "text",
          "id": "ls-114-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://swn.af/water-shortage-the-cause-behind-the-drying-up-of-cucumber-greenhouses-in-jawzjan/\" rel=\"noopener noreferrer\" target=\"_blank\">Salam Watandar</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://swn.af/water-shortage-the-cause-behind-the-drying-up-of-cucumber-greenhouses-in-jawzjan/\" rel=\"noopener noreferrer\" target=\"_blank\">Salam Watandar</a>"
         }
        ],
        "media": {
@@ -2233,7 +2207,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "11 November 2026"
       },
       {
        "id": "ls-heat",
@@ -2262,21 +2237,12 @@
         },
         {
          "t": "text",
-         "id": "ls-heat-p1",
-         "kind": "paragraph",
-         "html": "It shows how heat reaches women's health in pregnancy when the power fails.",
-         "size": null,
-         "align": null
-        },
-        {
-         "t": "text",
          "id": "ls-heat-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://swn.af/a-story-of-the-battle-against-the-heat-from-wet-tents-to-handheld-fans/\" rel=\"noopener noreferrer\" target=\"_blank\">Salam Watandar</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://swn.af/a-story-of-the-battle-against-the-heat-from-wet-tents-to-handheld-fans/\" rel=\"noopener noreferrer\" target=\"_blank\">Salam Watandar</a>"
         }
-       ]
+       ],
+       "date": "26 July 2026"
       }
      ],
      "signals": [],
@@ -2550,11 +2516,9 @@
         },
         {
          "t": "text",
-         "id": "n-hzQTYo",
+         "id": "n-hzQTYo-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.aljazeera.com/features/2025/3/8/my-childhood-just-slipped-away-pakistans-monsoon\" rel=\"noopener noreferrer\" target=\"_blank\">Al Jazeera </a> <a href=\"https://www.france24.com/en/live-news/20240816-monsoon-brides-extreme-weather-fuels-pakistan-child-marriages\" rel=\"noopener noreferrer\" target=\"_blank\">France 24</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.aljazeera.com/features/2025/3/8/my-childhood-just-slipped-away-pakistans-monsoon\" rel=\"noopener noreferrer\" target=\"_blank\">Al Jazeera</a> · <a href=\"https://www.france24.com/en/live-news/20240816-monsoon-brides-extreme-weather-fuels-pakistan-child-marriages\" rel=\"noopener noreferrer\" target=\"_blank\">France 24</a>"
         }
        ],
        "media": {
@@ -2599,11 +2563,9 @@
         },
         {
          "t": "text",
-         "id": "n-x2EAG0",
+         "id": "n-x2EAG0-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.aljazeera.com/features/2025/3/8/my-childhood-just-slipped-away-pakistans-monsoon\" rel=\"noopener noreferrer\" target=\"_blank\">Al Jazeera </a> <a href=\"https://www.france24.com/en/live-news/20240816-monsoon-brides-extreme-weather-fuels-pakistan-child-marriages\" rel=\"noopener noreferrer\" target=\"_blank\">France 24</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.aljazeera.com/features/2025/3/8/my-childhood-just-slipped-away-pakistans-monsoon\" rel=\"noopener noreferrer\" target=\"_blank\">Al Jazeera</a> · <a href=\"https://www.france24.com/en/live-news/20240816-monsoon-brides-extreme-weather-fuels-pakistan-child-marriages\" rel=\"noopener noreferrer\" target=\"_blank\">France 24</a>"
         }
        ],
        "media": {
@@ -2659,9 +2621,7 @@
          "t": "text",
          "id": "ls-108-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.dawn.com/news/2043154/heatwaves-in-punjab-threaten-agriculture-food-security-un\" rel=\"noopener noreferrer\" target=\"_blank\">DAWN</a>, 8 November 2026",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.dawn.com/news/2043154/heatwaves-in-punjab-threaten-agriculture-food-security-un\" rel=\"noopener noreferrer\" target=\"_blank\">DAWN</a>"
         }
        ],
        "media": {
@@ -2679,7 +2639,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "8 November 2026"
       }
      ],
      "signals": [],
@@ -2943,11 +2904,9 @@
         },
         {
          "t": "text",
-         "id": "n-HudX6i",
+         "id": "n-HudX6i-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.ifpri.org/blog/how-rural-women-in-odisha-india-are-navigating-climate-change/\" rel=\"noopener noreferrer\" target=\"_blank\">IFPRI</a> <a href=\"https://features.csis.org/climate-crisis-jeopardizes-health-in-india/\" rel=\"noopener noreferrer\" target=\"_blank\">CSIS</a> <a href=\"https://www.etvbharat.com/en/!state/koraput-women-lead-forest-revival-efforts-in-odisha-receive-recognition-enn24110702056\" rel=\"noopener noreferrer\" target=\"_blank\">ETV Bharat</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.ifpri.org/blog/how-rural-women-in-odisha-india-are-navigating-climate-change/\" rel=\"noopener noreferrer\" target=\"_blank\">IFPRI</a> · <a href=\"https://features.csis.org/climate-crisis-jeopardizes-health-in-india/\" rel=\"noopener noreferrer\" target=\"_blank\">CSIS</a> · <a href=\"https://www.etvbharat.com/en/!state/koraput-women-lead-forest-revival-efforts-in-odisha-receive-recognition-enn24110702056\" rel=\"noopener noreferrer\" target=\"_blank\">ETV Bharat</a>"
         }
        ],
        "media": {
@@ -3000,11 +2959,9 @@
         },
         {
          "t": "text",
-         "id": "n-mFBEqu",
+         "id": "n-mFBEqu-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.environmentandsociety.org/arcadia/bonbibi-religion-forest-sundarbans\" rel=\"noopener noreferrer\" target=\"_blank\">Environment &amp; Society</a> <a href=\"https://conservewildcats.org/2026/01/08/tiger-widows-of-the-sundarbans/\" rel=\"noopener noreferrer\" target=\"_blank\">Wildcats Conservation Alliance</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.environmentandsociety.org/arcadia/bonbibi-religion-forest-sundarbans\" rel=\"noopener noreferrer\" target=\"_blank\">Environment &amp; Society</a> · <a href=\"https://conservewildcats.org/2026/01/08/tiger-widows-of-the-sundarbans/\" rel=\"noopener noreferrer\" target=\"_blank\">Wildcats Conservation Alliance</a>"
         }
        ],
        "media": {
@@ -3063,11 +3020,9 @@
         },
         {
          "t": "text",
-         "id": "n-FBHOl3",
+         "id": "n-FBHOl3-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://theclimatewatch.com/coastal-women-in-shyamnagar-turn-hardship-into-a-force-for-resilience/\" rel=\"noopener noreferrer\" target=\"_blank\">The Climate Watch</a> <a href=\"https://thewire.in/news/tiger-widows-sunderbans-lockdown-amphan\" rel=\"noopener noreferrer\" target=\"_blank\">The Wire</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://theclimatewatch.com/coastal-women-in-shyamnagar-turn-hardship-into-a-force-for-resilience/\" rel=\"noopener noreferrer\" target=\"_blank\">The Climate Watch</a> · <a href=\"https://thewire.in/news/tiger-widows-sunderbans-lockdown-amphan\" rel=\"noopener noreferrer\" target=\"_blank\">The Wire</a>"
         }
        ],
        "media": {
@@ -3115,9 +3070,7 @@
          "t": "text",
          "id": "ls-109-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://www.thehindu.com/news/national/maharashtra/drought-stricken-beed-land-of-parched-fields-and-broken-promises/article71689837.ece\" rel=\"noopener noreferrer\" target=\"_blank\">The Hindu</a>, 14 November 2026",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.thehindu.com/news/national/maharashtra/drought-stricken-beed-land-of-parched-fields-and-broken-promises/article71689837.ece\" rel=\"noopener noreferrer\" target=\"_blank\">The Hindu</a>"
         }
        ],
        "media": {
@@ -3135,7 +3088,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "14 November 2026"
       }
      ],
      "signals": [],
@@ -3359,33 +3313,13 @@
          "t": "text",
          "id": "ls-20-p0",
          "kind": "paragraph",
-         "html": "Early findings from an ActionAid Bangladesh study in eight climate-vulnerable areas, on the coast, in the haor wetlands, on floodplains and in the Chittagong Hill Tracts, show that disasters make gender-based violence worse. Lost income, high-interest informal loans, displacement and unsafe shelters raise the risk of child marriage, trafficking and harassment, especially during recovery.",
-         "size": null,
-         "align": null
-        },
-        {
-         "t": "text",
-         "id": "ls-20-p1",
-         "kind": "paragraph",
-         "html": "Women's collective action and cash aid paid before disasters struck helped in Kalapara, Shyamnagar and Tahirpur. The study asks for women to get cash grants instead of loans and a real say on disaster committees.",
-         "size": null,
-         "align": null
-        },
-        {
-         "t": "text",
-         "id": "ls-20-lim",
-         "kind": "paragraph",
-         "html": "<strong>Limits the report mentions:</strong> The findings are preliminary. The study notes that women still have little say where disaster decisions are made, and that safe shelters and sanitation are lacking.",
-         "size": null,
-         "align": null
+         "html": "Early findings from an ActionAid Bangladesh study in eight climate-vulnerable areas, on the coast, in the haor wetlands, on floodplains and in the Chittagong Hill Tracts, show that disasters make gender-based violence worse."
         },
         {
          "t": "text",
          "id": "ls-20-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://todaysomoysangbad.com/archives/30447\" rel=\"noopener noreferrer\" target=\"_blank\">Today Somoy Sangbad</a>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://todaysomoysangbad.com/archives/30447\" rel=\"noopener noreferrer\" target=\"_blank\">Today Somoy Sangbad</a>"
         }
        ],
        "media": {
@@ -3403,7 +3337,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "5 December 2026"
       },
       {
        "id": "ls-115",
@@ -3433,9 +3368,7 @@
          "t": "text",
          "id": "ls-115-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://sokalersongbad.com/archives/37675\" rel=\"noopener noreferrer\" target=\"_blank\">Sokaler Songbad</a>, 25 October 2026",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://sokalersongbad.com/archives/37675\" rel=\"noopener noreferrer\" target=\"_blank\">Sokaler Songbad</a>"
         }
        ],
        "media": {
@@ -3453,7 +3386,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "25 October 2026"
       },
       {
        "id": "shyamnagar-water-workload",
@@ -3474,33 +3408,19 @@
          "t": "text",
          "id": "shyamnagar-water-workload-p0",
          "kind": "paragraph",
-         "html": "On Bangladesh's southwest coast, salinity, river erosion, waterlogging and a lack of safe drinking water are adding to women's workloads <sup>1</sup>. Speakers at a public dialogue in Satkhira in December 2026 said women now spend more time fetching drinking water, managing food, farming and caring for children <sup>1</sup>.",
-         "size": null,
-         "align": null
+         "html": "Salt, erosion and floods are spoiling water on Bangladesh's southwest coast. Women now spend more time fetching water, farming and caring for children."
         },
         {
          "t": "text",
          "id": "shyamnagar-water-workload-p1",
          "kind": "paragraph",
-         "html": "A paper presented there drew on 65 women in nine village assemblies in Shyamnagar, and found that water shortages were increasing women's labour in water collection, food production and family care <sup>1</sup>. It also linked worsening conditions to health risks, insecurity and lost jobs <sup>1</sup>.",
-         "size": null,
-         "align": null
-        },
-        {
-         "t": "text",
-         "id": "shyamnagar-water-workload-p2",
-         "kind": "paragraph",
-         "html": "Where ponds and wells have turned salty, families in Satkhira now have to buy drinking water, which adds to both costs and health burdens <sup>2</sup>. Women get little recognition for this unpaid work and are underrepresented in adaptation planning <sup>1</sup>.",
-         "size": null,
-         "align": null
+         "html": "Where wells have turned salty, families must buy drinking water."
         },
         {
          "t": "text",
          "id": "shyamnagar-water-workload-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://theclimatewatch.com/womens-workload-rises-as-climate-change-hits-bangladeshs-coastal-belt/\" rel=\"noopener noreferrer\" target=\"_blank\">1. The Climate Watch</a> · <a href=\"https://sangbad.net/news/25652/\" rel=\"noopener noreferrer\" target=\"_blank\">2. Sangbad</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://theclimatewatch.com/womens-workload-rises-as-climate-change-hits-bangladeshs-coastal-belt/\" rel=\"noopener noreferrer\" target=\"_blank\">The Climate Watch</a> · <a href=\"https://sangbad.net/news/25652/\" rel=\"noopener noreferrer\" target=\"_blank\">Sangbad</a>"
         }
        ],
        "media": {
@@ -3538,7 +3458,10 @@
          "url": "https://sangbad.net/news/25652/",
          "note": "claim 4551260"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "24 December 2026",
+       "place": "Satkhira coast, Bangladesh"
       },
       {
        "id": "koyra-salinity-health",
@@ -3559,25 +3482,19 @@
          "t": "text",
          "id": "koyra-salinity-health-p0",
          "kind": "paragraph",
-         "html": "A study by icddr,b and Imperial College London found salt in 55.3% of drinking water sources in Koyra and 23.3% in Assasuni, on the southwest coast <sup>1</sup>. Women who wash, cook and work in saline water report urinary infections, menstrual problems, gynaecological conditions and pregnancy complications <sup>2</sup>.",
-         "size": null,
-         "align": null
+         "html": "Salt is in more than half of Koyra's drinking water sources, an icddr,b and Imperial College London study found. Women who wash and cook with it report infections and pregnancy problems."
         },
         {
          "t": "text",
          "id": "koyra-salinity-health-p1",
          "kind": "paragraph",
-         "html": "Those health problems reach into marriage: in a culture where a sick girl may be seen as hard to marry, girls on the southern coast are being married even younger <sup>2</sup>. A population-based study also found high levels of psychological stress and high blood pressure among women of reproductive age, linked to drinking-water salinity and climate stress <sup>3</sup>.",
-         "size": null,
-         "align": null
+         "html": "A sick girl may be seen as hard to marry, so girls on the southern coast are being married younger."
         },
         {
          "t": "text",
          "id": "koyra-salinity-health-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://theclimatewatch.com/from-negotiations-to-diplomacy-bangladeshi-youth-make-their-voices-heard-at-cop31/\" rel=\"noopener noreferrer\" target=\"_blank\">1. The Climate Watch</a> · <a href=\"https://www.20minutes.fr/planete/cop/4263522-20261122-comment-changement-climatique-augmente-mariages-forces-mineures\" rel=\"noopener noreferrer\" target=\"_blank\">2. 20 Minutes</a> · <a href=\"https://theclimatewatch.com/coastal-bangladesh-women-face-severe-stress-and-hypertension-risks/\" rel=\"noopener noreferrer\" target=\"_blank\">3. The Climate Watch</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://theclimatewatch.com/from-negotiations-to-diplomacy-bangladeshi-youth-make-their-voices-heard-at-cop31/\" rel=\"noopener noreferrer\" target=\"_blank\">icddr,b and Imperial College London (via The Climate Watch)</a> · <a href=\"https://www.20minutes.fr/planete/cop/4263522-20261122-comment-changement-climatique-augmente-mariages-forces-mineures\" rel=\"noopener noreferrer\" target=\"_blank\">20 Minutes</a>"
         }
        ],
        "media": {
@@ -3601,7 +3518,7 @@
          "n": 1,
          "kind": "living-signals",
          "title": "From negotiations to diplomacy, Bangladeshi youth make their voices heard at COP31",
-         "publisher": "The Climate Watch",
+         "publisher": "The Climate Watch (reporting an icddr,b and Imperial College London study)",
          "year": 2026,
          "url": "https://theclimatewatch.com/from-negotiations-to-diplomacy-bangladeshi-youth-make-their-voices-heard-at-cop31/",
          "note": "claim 3458267 (reports icddr,b and Imperial College London study)"
@@ -3614,17 +3531,11 @@
          "year": 2026,
          "url": "https://www.20minutes.fr/planete/cop/4263522-20261122-comment-changement-climatique-augmente-mariages-forces-mineures",
          "note": "claim 3497002 (signal 660cf2d2-a95e-43c9-b5f0-4514c6e23659); reporting from Ruhita on the southern coast with a photographer working for CARE"
-        },
-        {
-         "n": 3,
-         "kind": "living-signals",
-         "title": "Coastal Bangladesh women face severe stress and hypertension risks",
-         "publisher": "The Climate Watch",
-         "year": 2026,
-         "url": "https://theclimatewatch.com/coastal-bangladesh-women-face-severe-stress-and-hypertension-risks/",
-         "note": "claim 434942"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "22 November 2026",
+       "place": "Southern coast, Bangladesh"
       }
      ],
      "signals": [],
@@ -3839,7 +3750,7 @@
          "t": "text",
          "id": "bumthang-women-left-behind-p0",
          "kind": "paragraph",
-         "html": "A national study on gender and climate change found that, to cope, Bhutanese men are more likely to seek other work or migrate <sup>1</sup>. This has left women with more responsibilities, greater exposure to violence and sexual violence, and poorer working conditions <sup>1</sup>.",
+         "html": "A national study on gender and climate change found that, to cope, Bhutanese men are more likely to seek other work or migrate. This has left women with more responsibilities, greater exposure to violence and sexual violence, and poorer working conditions.",
          "size": null,
          "align": null
         },
@@ -3847,17 +3758,21 @@
          "t": "text",
          "id": "bumthang-women-left-behind-p1",
          "kind": "paragraph",
-         "html": "Farming leans on women: 58.8% of working women are in agriculture, compared with 41.7% of working men <sup>1</sup>. In Bumthang, 64.6% of households are headed by women, the highest share in the country, which UNDP says makes the district more sensitive to climate hazards <sup>1</sup>. Women-headed households often have weaker access to land, credit and insurance, and fewer ways to recover after a climate shock <sup>1</sup>.",
+         "html": "In Bumthang, 64.6% of households are headed by women, the highest share in the country, which UNDP says makes the district more sensitive to climate hazards. Women-headed households often have weaker access to land, credit and insurance, and fewer ways to recover after a climate shock.",
          "size": null,
          "align": null
         },
         {
          "t": "text",
+         "id": "bumthang-ask",
+         "kind": "prompt-ask",
+         "html": "When men leave to find work, who decides how the farm and the money are managed?"
+        },
+        {
+         "t": "text",
          "id": "bumthang-women-left-behind-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://www.undp.org/sites/g/files/zskgke326/files/2022-08/Climate%20change%20vulnerability%20analyses%20_%20mapping.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">1. UNDP Bhutan</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.undp.org/sites/g/files/zskgke326/files/2022-08/Climate%20change%20vulnerability%20analyses%20_%20mapping.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">UNDP Bhutan</a>"
         }
        ],
        "media": {
@@ -3907,7 +3822,7 @@
          "t": "text",
          "id": "paro-sources-drying-p0",
          "kind": "paragraph",
-         "html": "A government inventory of springs and streams in Paro and Thimphu found that in Paro, 16 have dried up completely and 117 more are drying <sup>1</sup>. The first works to revive springs are planned in Paro's Dogar and Lamgong gewogs <sup>1</sup>.",
+         "html": "A government inventory of springs and streams in Paro and Thimphu found that in Paro, 16 have dried up completely and 117 more are drying. The first works to revive springs are planned in Paro's Dogar and Lamgong gewogs.",
          "size": null,
          "align": null
         },
@@ -3915,9 +3830,7 @@
          "t": "text",
          "id": "paro-sources-drying-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://thebhutanese.bt/paros-shrinking-springs-and-moenrs-mitigation-strategies/\" rel=\"noopener noreferrer\" target=\"_blank\">1. The Bhutanese</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://thebhutanese.bt/paros-shrinking-springs-and-moenrs-mitigation-strategies/\" rel=\"noopener noreferrer\" target=\"_blank\">The Bhutanese</a>"
         }
        ],
        "sources": [
@@ -3930,7 +3843,10 @@
          "url": "https://thebhutanese.bt/paros-shrinking-springs-and-moenrs-mitigation-strategies/",
          "note": "claim 296667"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "12 September 2026",
+       "place": "Paro, Bhutan"
       },
       {
        "id": "tili-wetland-dry",
@@ -3951,7 +3867,7 @@
          "t": "text",
          "id": "tili-wetland-dry-p0",
          "kind": "paragraph",
-         "html": "In Tili, in Shaba, Paro, all 48 farming households are short of water. Most of the village's wetland paddy has gone dry, and families rely on rain-filled pits for drinking and cooking <sup>1</sup>.",
+         "html": "In Tili, in Shaba, Paro, all 48 farming households are short of water. Most of the village's wetland paddy has gone dry, and families rely on rain-filled pits for drinking and cooking.",
          "size": null,
          "align": null
         },
@@ -3959,7 +3875,7 @@
          "t": "text",
          "id": "tili-wetland-dry-p1",
          "kind": "paragraph",
-         "html": "A 70-year-old resident says the shortages began several years ago <sup>1</sup>.",
+         "html": "A 70-year-old resident says the shortages began several years ago.",
          "size": null,
          "align": null
         },
@@ -3967,9 +3883,7 @@
          "t": "text",
          "id": "tili-wetland-dry-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://bhutanmirror.com/water-shortage-is-drying-up-farms-and-daily-life-in-tili/\" rel=\"noopener noreferrer\" target=\"_blank\">1. Bhutan Mirror</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://bhutanmirror.com/water-shortage-is-drying-up-farms-and-daily-life-in-tili/\" rel=\"noopener noreferrer\" target=\"_blank\">Bhutan Mirror</a>"
         }
        ],
        "sources": [
@@ -3982,7 +3896,10 @@
          "url": "https://bhutanmirror.com/water-shortage-is-drying-up-farms-and-daily-life-in-tili/",
          "note": "claim 1089025"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "2 October 2026",
+       "place": "Tili village, Paro, Bhutan"
       },
       {
        "id": "bhutan-water-women",
@@ -4003,7 +3920,7 @@
          "t": "text",
          "id": "bhutan-water-women-p0",
          "kind": "paragraph",
-         "html": "Nearly 2,000 water sources across Bhutan are reported to be drying up <sup>1</sup>. Because women depend more on natural resources for their livelihoods, UNDP finds they bear more of the extra work this brings, such as walking for hours to fetch water, along with health risks and lost income <sup>2</sup>.",
+         "html": "Nearly 2,000 water sources across Bhutan are reported to be drying up. Because women depend more on natural resources for their livelihoods, UNDP finds they bear more of the extra work this brings, such as walking for hours to fetch water, along with health risks and lost income.",
          "size": null,
          "align": null
         },
@@ -4011,9 +3928,7 @@
          "t": "text",
          "id": "bhutan-water-women-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://dailybhutantimes.com/bhutan-receives-earthshot-prize-for-protecting-himalayan-ecosystems-and-freshwater-sources/\" rel=\"noopener noreferrer\" target=\"_blank\">1. Daily Bhutan Times</a> · <a href=\"https://www.undp.org/sites/g/files/zskgke326/files/2022-08/Climate%20change%20vulnerability%20analyses%20_%20mapping.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">2. UNDP Bhutan</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://dailybhutantimes.com/bhutan-receives-earthshot-prize-for-protecting-himalayan-ecosystems-and-freshwater-sources/\" rel=\"noopener noreferrer\" target=\"_blank\">Daily Bhutan Times</a> · <a href=\"https://www.undp.org/sites/g/files/zskgke326/files/2022-08/Climate%20change%20vulnerability%20analyses%20_%20mapping.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">UNDP Bhutan</a>"
         }
        ],
        "media": {
@@ -4051,7 +3966,10 @@
          "url": "https://www.undp.org/sites/g/files/zskgke326/files/2022-08/Climate%20change%20vulnerability%20analyses%20_%20mapping.pdf",
          "note": "p. 21"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "19 November 2026",
+       "place": "Bhutan"
       },
       {
        "id": "southern-lowlands-heat",
@@ -4072,7 +3990,7 @@
          "t": "text",
          "id": "southern-lowlands-heat-p0",
          "kind": "paragraph",
-         "html": "Heat is intensifying in Bhutan's southern lowlands and spreading inland, bringing growing risks to health and work <sup>1</sup>. More than 19 million potential working hours are lost to heat each year, and farming bears most of the lost income <sup>1</sup>.",
+         "html": "Heat is intensifying in Bhutan's southern lowlands and spreading inland, bringing growing risks to health and work. More than 19 million potential working hours are lost to heat each year, and farming bears most of the lost income.",
          "size": null,
          "align": null
         },
@@ -4080,7 +3998,7 @@
          "t": "text",
          "id": "southern-lowlands-heat-p1",
          "kind": "paragraph",
-         "html": "The risks fall unevenly, and women are among the groups facing the heaviest health and economic toll, alongside older people and outdoor workers <sup>1</sup>. Bhutan has no heat action plan or working heat early warning yet to protect them <sup>1</sup>.",
+         "html": "The risks fall unevenly, and women are among the groups facing the heaviest health and economic toll, alongside older people and outdoor workers. Bhutan has no heat action plan or working heat early warning yet to protect them.",
          "size": null,
          "align": null
         },
@@ -4088,9 +4006,7 @@
          "t": "text",
          "id": "southern-lowlands-heat-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://www.preventionweb.net/publication/documents-and-publications/living-heat-bhutan-heat-health-risks-vulnerability-and\" rel=\"noopener noreferrer\" target=\"_blank\">1. PreventionWeb</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://www.preventionweb.net/publication/documents-and-publications/living-heat-bhutan-heat-health-risks-vulnerability-and\" rel=\"noopener noreferrer\" target=\"_blank\">PreventionWeb</a>"
         }
        ],
        "media": {
@@ -4119,7 +4035,10 @@
          "url": "https://www.preventionweb.net/publication/documents-and-publications/living-heat-bhutan-heat-health-risks-vulnerability-and",
          "note": "claims 4316677, 4316678, 4316679 (signal 20ed322e-0c19-443a-928d-38c01a5ac4b1)"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "11 December 2026",
+       "place": "Southern lowlands, Bhutan"
       }
      ],
      "signals": [],
@@ -4338,9 +4257,7 @@
          "t": "text",
          "id": "ls-112-src",
          "kind": "paragraph",
-         "html": "<a href=\"https://timesofmaldives.com/13297/\" rel=\"noopener noreferrer\" target=\"_blank\">The Times of Maldives Media</a>, 20 November 2026",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://timesofmaldives.com/13297/\" rel=\"noopener noreferrer\" target=\"_blank\">The Times of Maldives Media</a>"
         }
        ],
        "media": {
@@ -4358,7 +4275,8 @@
           "size": null
          }
         ]
-       }
+       },
+       "date": "20 November 2026"
       },
       {
        "id": "kulhudhuffushi-floods-women-at-home",
@@ -4379,7 +4297,7 @@
          "t": "text",
          "id": "kulhudhuffushi-floods-women-at-home-p0",
          "kind": "paragraph",
-         "html": "Heavy rain in October 2026 flooded the northern Maldives, displacing more than 140 people in Kulhudhuffushi City and flooding 95% of homes in Nolhivaram <sup>1</sup>.",
+         "html": "Heavy rain in October 2026 flooded the northern Maldives, displacing more than 140 people in Kulhudhuffushi City and flooding 95% of homes in Nolhivaram.",
          "size": null,
          "align": null
         },
@@ -4387,17 +4305,21 @@
          "t": "text",
          "id": "kulhudhuffushi-floods-women-at-home-p1",
          "kind": "paragraph",
-         "html": "On the atolls there are only 93 men for every 100 women, because many men work away for long periods in tourism and fisheries while women stay home with most of the household and care work <sup>2</sup>. The government's own review finds that women make up most of the island population, where floods typically strike, and that climate change and environmental damage fall disproportionately on them <sup>2</sup>.",
+         "html": "On the atolls there are only 93 men for every 100 women, because many men work away for long periods in tourism and fisheries while women stay home with most of the household and care work. The government's own review finds that women make up most of the island population, where floods typically strike, and that climate change and environmental damage fall disproportionately on them.",
          "size": null,
          "align": null
         },
         {
          "t": "text",
+         "id": "kulhudhuffushi-ask",
+         "kind": "prompt-ask",
+         "html": "If most people at home when the water rises are women, who should be planning the island's response?"
+        },
+        {
+         "t": "text",
          "id": "kulhudhuffushi-floods-women-at-home-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://maldivesindependent.com/news-in-brief/tax-offsets-abuse-arrests-and-northern-flooding-25d1\" rel=\"noopener noreferrer\" target=\"_blank\">1. Maldives Independent</a> · <a href=\"https://www.unwomen.org/sites/default/files/2024-09/b30_report_maldives_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">2. Ministry of Social and Family Development, Maldives (via UN Women)</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://maldivesindependent.com/news-in-brief/tax-offsets-abuse-arrests-and-northern-flooding-25d1\" rel=\"noopener noreferrer\" target=\"_blank\">Maldives Independent</a> · <a href=\"https://www.unwomen.org/sites/default/files/2024-09/b30_report_maldives_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Ministry of Social and Family Development, Maldives (via UN Women)</a>"
         }
        ],
        "media": {
@@ -4435,7 +4357,10 @@
          "url": "https://www.unwomen.org/sites/default/files/2024-09/b30_report_maldives_en.pdf",
          "note": "pp. 14, 66, and section 31 on environment (2022 Census sex ratios)"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "25 October 2026",
+       "place": "Kulhudhuffushi and the northern islands, Maldives"
       },
       {
        "id": "fiyoaree-floods-informal-livelihoods",
@@ -4456,7 +4381,7 @@
          "t": "text",
          "id": "fiyoaree-floods-informal-livelihoods-p0",
          "kind": "paragraph",
-         "html": "In October 2026 overnight rain flooded about 90% of households in Fiyoaree, with water lying across almost the whole island <sup>1</sup>. Across the country, sea-level rise, saltwater intrusion, floods and droughts threaten freshwater supplies <sup>2</sup>.",
+         "html": "In October 2026 overnight rain flooded about 90% of households in Fiyoaree, with water lying across almost the whole island. Across the country, sea-level rise, saltwater intrusion, floods and droughts threaten freshwater supplies.",
          "size": null,
          "align": null
         },
@@ -4464,7 +4389,7 @@
          "t": "text",
          "id": "fiyoaree-floods-informal-livelihoods-p1",
          "kind": "paragraph",
-         "html": "Many economically active Maldivian women work informally, often in jobs that rely on natural resources such as rope and mat weaving, fish processing and food production <sup>3</sup>. The government's review warns that environmental damage severely disrupts these livelihoods, and that women's role as main carers shapes how they use water at home <sup>3</sup>.",
+         "html": "Many economically active Maldivian women work informally, often in jobs that rely on natural resources such as rope and mat weaving, fish processing and food production. The government's review warns that environmental damage severely disrupts these livelihoods, and that women's role as main carers shapes how they use water at home.",
          "size": null,
          "align": null
         },
@@ -4472,9 +4397,7 @@
          "t": "text",
          "id": "fiyoaree-floods-informal-livelihoods-src",
          "kind": "paragraph",
-         "html": "<small><a href=\"https://atolltimes.mv/post/news/17482\" rel=\"noopener noreferrer\" target=\"_blank\">1. Atoll Times</a> · <a href=\"https://corporatemaldives.com/maldives-needs-usd-211-87-million-for-water-and-sewerage-infrastructure-says-vice-president/\" rel=\"noopener noreferrer\" target=\"_blank\">2. Corporate Maldives</a> · <a href=\"https://www.unwomen.org/sites/default/files/2024-09/b30_report_maldives_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">3. Ministry of Social and Family Development, Maldives (via UN Women)</a></small>",
-         "size": null,
-         "align": null
+         "html": "<a href=\"https://atolltimes.mv/post/news/17482\" rel=\"noopener noreferrer\" target=\"_blank\">Atoll Times</a> · <a href=\"https://corporatemaldives.com/maldives-needs-usd-211-87-million-for-water-and-sewerage-infrastructure-says-vice-president/\" rel=\"noopener noreferrer\" target=\"_blank\">Corporate Maldives</a> · <a href=\"https://www.unwomen.org/sites/default/files/2024-09/b30_report_maldives_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Ministry of Social and Family Development, Maldives (via UN Women)</a>"
         }
        ],
        "media": {
@@ -4521,7 +4444,10 @@
          "url": "https://www.unwomen.org/sites/default/files/2024-09/b30_report_maldives_en.pdf",
          "note": "p. 66 and section 31 on environment"
         }
-       ]
+       ],
+       "ls": true,
+       "date": "21 October 2026",
+       "place": "Fiyoaree, Maldives"
       }
      ],
      "signals": [],
@@ -7570,6 +7496,59 @@
      ],
      "lsSignal": "9bf3110e-379b-4929-a56f-3464f1da89b0",
      "climateLink": true
+    },
+    {
+     "id": "ls-20b",
+     "n": 45,
+     "lng": 90.2167,
+     "lat": 21.9833,
+     "zoom": 8,
+     "pillar": [
+      "response"
+     ],
+     "title": {
+      "t": "text",
+      "id": "ls-20b-t",
+      "kind": "h3",
+      "html": "Women's collective action and early cash aid help after disasters - Kalapara, Shyamnagar and Tahirpur, Bangladesh"
+     },
+     "blocks": [
+      {
+       "t": "text",
+       "id": "ls-20b-p0",
+       "kind": "paragraph",
+       "html": "Women's collective action and cash aid paid before disasters struck helped in Kalapara, Shyamnagar and Tahirpur, according to early findings from an ActionAid Bangladesh study."
+      },
+      {
+       "t": "text",
+       "id": "ls-20b-p1",
+       "kind": "paragraph",
+       "html": "The study asks for women to get cash grants instead of loans and a real say on disaster committees."
+      },
+      {
+       "t": "text",
+       "id": "ls-20b-src",
+       "kind": "paragraph",
+       "html": "<a href=\"https://todaysomoysangbad.com/archives/30447\" rel=\"noopener noreferrer\" target=\"_blank\">Today Somoy Sangbad</a>, 5 December 2026"
+      }
+     ],
+     "media": {
+      "t": "carousel",
+      "id": "ls-20b-m",
+      "items": [
+       {
+        "t": "image",
+        "id": "ls-20b-img",
+        "src": "media/ls/ls-20.jpg",
+        "caption": "Speakers at the study's launch in Dhaka",
+        "alt": "Women speakers on stage at a conference in Dhaka",
+        "attribution": "Today Somoy Sangbad",
+        "link": "https://todaysomoysangbad.com/archives/30447",
+        "size": null
+       }
+      ]
+     },
+     "climateLink": true
     }
    ],
    "label": "Story explorer: women-led climate action across South Asia"
@@ -8664,6 +8643,55 @@
    "segue": "Here's what it could look like in practice"
   },
   {
+   "t": "dsgap",
+   "id": "n-ds-gap",
+   "kicker": "Bangladesh · From the roundtable",
+   "title": "Ahead on paper, short on money",
+   "lead": "In June 2026, The Daily Star and UN Women brought ministries, funders, negotiators and women's organisations to one table. Their account matches this story: Bangladesh has the commitments, but not yet the money, data or accountability to carry them to the women they name.",
+   "paper": [
+    [
+     "1 of 10",
+     "countries with targeted gender actions in all six priority areas of its national climate plan"
+    ],
+    [
+     "First",
+     "country to approve a Locally Led Adaptation Framework"
+    ],
+    [
+     "25",
+     "ministries now report climate spending, up from a handful in 2018"
+    ]
+   ],
+   "money": {
+    "have": 317,
+    "need": 742,
+    "label": "Tk 317 billion of the Tk 742 billion a year the National Adaptation Plan needs",
+    "note": "About 70% of current climate spending is raised at home. Most of the rest arrives as loans."
+   },
+   "asksTitle": "What the room asked for",
+   "asks": [
+    "Focal points in ministries to turn policy into action",
+    "Climate finance paid directly to women-led organisations",
+    "Gender-responsive budgets in every sector",
+    "Sex-disaggregated data that connects across systems",
+    "Unpaid care work counted in climate policy",
+    "Accountability, with grassroots groups in the room"
+   ],
+   "video": {
+    "id": "rEHSoMN9Z1E",
+    "title": "Climate change and women: what Bangladesh needs to do",
+    "credit": "The Daily Star"
+   },
+   "src": {
+    "label": "The Daily Star and UN Women roundtable, Advancing the COP28 gender action plan through a feminist climate justice lens, June 2026",
+    "url": "https://www.thedailystar.net/ds/roundtables/news/advancing-the-cop28-gender-action-plan-through-feminist-climate-justice-lens-4261701"
+   },
+   "more": {
+    "label": "Read the Slow Read on The Daily Star",
+    "url": "https://campaign.thedailystar.net/climate-and-gender/"
+   }
+  },
+  {
    "t": "text",
    "id": "n-KbVjxg",
    "kind": "h3",
@@ -8953,7 +8981,34 @@
     {
      "h": "Start with a pilot"
     }
-   ]
+   ],
+   "noEvidence": true
+  },
+  {
+   "t": "watchshelf",
+   "id": "n-ds-watch",
+   "kicker": "Watch",
+   "title": "Voices of resilience from Bangladesh",
+   "lead": "Three short films from The Daily Star on who tells the climate story, who leads on the frontlines, and what keeps women's enterprises alive.",
+   "videos": [
+    {
+     "id": "qZ4uVyYle3c",
+     "title": "Who gets to tell the climate story?"
+    },
+    {
+     "id": "KUKAvgeag_c",
+     "title": "Women leading from the frontlines"
+    },
+    {
+     "id": "TtWiR8gtx44",
+     "title": "Energy, enterprise and women's power"
+    }
+   ],
+   "credit": "Videos: The Daily Star",
+   "more": {
+    "label": "See the full Slow Read",
+    "url": "https://campaign.thedailystar.net/climate-and-gender/"
+   }
   },
   {
    "t": "credits",
